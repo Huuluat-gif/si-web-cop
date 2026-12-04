@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="56" fill="#FAF9F6" stroke="#2C4035" stroke-width="2.5"/>
+  <circle cx="60" cy="60" r="49" stroke="#B8432E" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M60 22C47 31 42 44 45 55C54 53 64 46 70 35C73 46 70 57 60 64C74 60 82 47 78 33C75 26 67 22 60 22Z" fill="#2C4035"/>
+  <path d="M60 64V36" stroke="#FAF9F6" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="60" y="82" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.8" fill="#141413">GLOBALG.A.P.</text>
+  <text x="60" y="95" text-anchor="middle" font-family="monospace" font-size="8" font-weight="700" fill="#B8432E">CERTIFIED</text>
+</svg>

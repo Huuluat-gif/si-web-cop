@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Semantic Editorial Palette */
+  --bg-canvas: #F3F1EC;
+  --bg-surface: #EAE6DF;
+  --bg-card: #FAF9F6;
+  --border-hairline: #D5CFC4;
+
+  --ink-primary: #141413;
+  --ink-secondary: #5E5B54;
+  --ink-muted: #8A857C;
+
+  --accent-primary: #B8432E;
+  --accent-hover: #963220;
+  --status-organic: #2C4035;
+
+  /* Dynamic Tailwind Token Bindings */
+  --bg: var(--bg-canvas);
+  --bg-rgb: 243 241 236;
+  --card: var(--bg-card);
+  --card-rgb: 250 249 246;
+  --primary: var(--status-organic);
+  --primary-rgb: 44 64 53;
+  --primary-fg: #FAF9F6;
+  --accent: var(--accent-primary);
+  --accent-rgb: 184 67 46;
+  --accent-fg: #FAF9F6;
+  --text: var(--ink-primary);
+  --text-rgb: 20 20 19;
+  --muted: var(--ink-secondary);
+  --muted-rgb: 94 91 84;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.tabular-data {
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle architectural shimmer on primary CTAs */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  transition: transform 0.65s ease;
+}
+
+.btn-shimmer:hover::after {
+  transform: translateX(100%);
+}
+
+/* Pause marquee on hover */
+.marquee-track:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Crisp custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}

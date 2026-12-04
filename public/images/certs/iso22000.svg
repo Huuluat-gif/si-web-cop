@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="56" fill="#FAF9F6" stroke="#141413" stroke-width="2.5"/>
+  <circle cx="60" cy="60" r="47" fill="#2C4035"/>
+  <circle cx="60" cy="60" r="42" stroke="#FAF9F6" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="60" y="47" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="800" letter-spacing="2" fill="#FAF9F6">ISO</text>
+  <rect x="28" y="54" width="64" height="1.5" fill="#B8432E"/>
+  <text x="60" y="72" text-anchor="middle" font-family="monospace" font-size="15" font-weight="800" fill="#FAF9F6">22000</text>
+  <text x="60" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" font-weight="700" letter-spacing="1.2" fill="#D5CFC4">FOOD SAFETY</text>
+</svg>

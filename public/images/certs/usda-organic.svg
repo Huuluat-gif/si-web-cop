@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="55" fill="#2C4035" stroke="#141413" stroke-width="2"/>
+  <path d="M12 64H108" stroke="#FAF9F6" stroke-width="2"/>
+  <path d="M14 66C14 91 34 110 60 110C86 110 106 91 106 66H14Z" fill="#B8432E"/>
+  <text x="60" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" letter-spacing="2" fill="#FAF9F6">USDA</text>
+  <text x="60" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" letter-spacing="1.5" fill="#FAF9F6">ORGANIC</text>
+</svg>
