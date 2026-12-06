@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  /* Semantic Editorial Palette */
+  /* Raw Earth & Swiss Trade Palette */
   --bg-canvas: #F3F1EC;
   --bg-surface: #EAE6DF;
   --bg-card: #FAF9F6;
@@ -17,7 +17,10 @@
   --accent-hover: #963220;
   --status-organic: #2C4035;
 
-  /* Dynamic Tailwind Token Bindings */
+  /* Editorial Easing */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Dynamic Tailwind Token Bindings (synced with /admin CMS) */
   --bg: var(--bg-canvas);
   --bg-rgb: 243 241 236;
   --card: var(--bg-card);
@@ -46,11 +49,28 @@ body {
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  transition: background-color 0.35s ease, color 0.35s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.tabular-data {
-  font-variant-numeric: tabular-nums;
+@layer utilities {
+  .font-editorial {
+    font-family: var(--font-newsreader), Georgia, serif;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+
+  .swiss-label {
+    font-family: var(--font-ibm-mono), ui-monospace, monospace;
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-data {
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 button,
@@ -66,30 +86,6 @@ a {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-/* Subtle architectural shimmer on primary CTAs */
-.btn-shimmer {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-shimmer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  transform: translateX(-100%);
-  background: linear-gradient(
-    110deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.22) 50%,
-    transparent 80%
-  );
-  transition: transform 0.65s ease;
-}
-
-.btn-shimmer:hover::after {
-  transform: translateX(100%);
 }
 
 /* Pause marquee on hover */

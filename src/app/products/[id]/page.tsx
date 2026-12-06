@@ -277,11 +277,11 @@ export default function ProductDetailPage() {
                 </span>
               </div>
 
-              <h1 className="mt-4 text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-3xl">
+              <h1 className="font-editorial mt-4 text-3xl font-normal text-[var(--ink-primary)] sm:text-4xl">
                 {title}
               </h1>
 
-              <p className="mt-3 text-sm font-bold text-primary">
+              <p className="mt-3 font-mono text-xs font-medium text-[var(--status-organic)]">
                 {product.priceLabel}
               </p>
 
@@ -370,26 +370,23 @@ export default function ProductDetailPage() {
                   className="w-full border border-[var(--border-hairline)] bg-bg px-4 py-3 text-sm text-ink focus:border-accent focus:outline-none"
                 />
 
-                <motion.button
+                <button
                   type="button"
-                  whileHover={{ y: -1 }}
-                  whileTap={{ scale: 0.97 }}
                   onClick={handleAdd}
-                  className="btn-shimmer flex w-full items-center justify-center gap-2 bg-primary py-3.5 text-xs font-bold uppercase tracking-[0.16em] shadow-md"
-                  style={{ color: "var(--primary-fg)" }}
+                  className="flex w-full items-center justify-center gap-2 rounded-none bg-[var(--accent-primary)] py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAF9F6] transition-colors hover:bg-[var(--accent-hover)] active:scale-[0.98]"
                 >
                   {justAdded ? (
                     <>
-                      <Check className="h-4 w-4" />
+                      <Check className="h-4 w-4" strokeWidth={1.5} />
                       <span>{t.collections.added}</span>
                     </>
                   ) : (
                     <>
-                      <ShoppingBag className="h-4 w-4" />
+                      <ShoppingBag className="h-4 w-4" strokeWidth={1.5} />
                       <span>{t.collections.modalAddBtn}</span>
                     </>
                   )}
-                </motion.button>
+                </button>
 
                 {config.brand.socials.whatsapp && (
                   <a
@@ -673,26 +670,24 @@ export default function ProductDetailPage() {
         )}
       </AnimatePresence>
 
-      {/* Sticky Mobile Bottom Conversion Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-[var(--border-hairline)] bg-surface/95 p-3 shadow-2xl backdrop-blur-md lg:hidden">
-        <motion.button
+      {/* Sticky Mobile Bottom Conversion Bar — Flat 1px Swiss Border */}
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-[var(--border-hairline)] bg-[var(--bg-card)] p-3 lg:hidden">
+        <button
           type="button"
-          whileTap={{ scale: 0.97 }}
           onClick={handleAdd}
-          className="btn-shimmer flex flex-1 items-center justify-center gap-2 bg-primary py-3 text-xs font-bold uppercase tracking-wider"
-          style={{ color: "var(--primary-fg)" }}
+          className="flex flex-1 items-center justify-center gap-2 rounded-none bg-[var(--accent-primary)] py-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#FAF9F6] transition-colors hover:bg-[var(--accent-hover)] active:scale-[0.98]"
         >
-          <ShoppingBag className="h-4 w-4" />
+          <ShoppingBag className="h-4 w-4" strokeWidth={1.5} />
           <span>{justAdded ? t.collections.added : t.collections.addToCart}</span>
-        </motion.button>
+        </button>
         {config.brand.socials.whatsapp && (
           <a
             href={config.brand.socials.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-11 items-center justify-center gap-1.5 bg-[#128C7E] px-4 text-xs font-bold uppercase tracking-wider text-white"
+            className="flex h-11 items-center justify-center gap-1.5 rounded-none bg-[var(--status-organic)] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#FAF9F6] active:scale-[0.98]"
           >
-            <MessageCircle className="h-4 w-4" />
+            <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
             <span>WhatsApp</span>
           </a>
         )}

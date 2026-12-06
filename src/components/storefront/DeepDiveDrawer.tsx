@@ -37,40 +37,35 @@ export function DeepDiveDrawer({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/55 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#141413]/55"
           />
 
           <motion.aside
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{ type: "spring", stiffness: 320, damping: 32 }}
-            className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-[var(--border-hairline)] bg-surface shadow-2xl"
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 flex h-full w-full max-w-2xl flex-col border-l border-[var(--border-hairline)] bg-[var(--bg-card)]"
           >
-            {/* Sticky Editorial Top Bar */}
-            <div className="flex items-start justify-between gap-4 border-b border-[var(--border-hairline)] bg-bg px-6 py-5 sm:px-8">
+            <div className="flex items-start justify-between gap-4 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-6 py-5 sm:px-8">
               <div>
-                <div className="flex items-center gap-2.5">
-                  <span className="h-[1px] w-7 bg-accent" />
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
-                    {eyebrow}
-                  </span>
-                </div>
-                <h3 className="mt-2 text-xl font-semibold leading-snug text-ink sm:text-2xl">
+                <span className="swiss-label text-[var(--accent-primary)]">
+                  {eyebrow}
+                </span>
+                <h3 className="font-editorial mt-1.5 text-2xl font-normal text-[var(--ink-primary)] sm:text-3xl">
                   {title}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--border-hairline)] bg-surface text-ink transition-colors hover:border-accent hover:bg-accent hover:text-white"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[#FAF9F6]"
                 aria-label="Close"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" strokeWidth={1.5} />
               </button>
             </div>
 
-            {/* Scrollable Deep-Dive Content */}
             <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-8 sm:py-8">
               {children}
             </div>

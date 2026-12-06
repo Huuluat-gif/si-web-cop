@@ -8,6 +8,8 @@ import { MARKET_NEWS } from "@/data/defaults";
 import { getText } from "@/data/i18n";
 import { DeepDiveDrawer } from "./DeepDiveDrawer";
 
+const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export function MarketNews() {
   const { config, locale, setCartOpen } = useSiteConfig();
   const t = getText(locale);
@@ -21,66 +23,65 @@ export function MarketNews() {
   return (
     <section
       id="news"
-      className="scroll-mt-20 border-t border-[var(--border-hairline)] bg-surface py-24 sm:py-32"
+      className="scroll-mt-20 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
           className="border-b border-[var(--border-hairline)] pb-8"
         >
-          <div className="flex items-center gap-3">
-            <span className="h-[1px] w-10 bg-accent" />
-            <span className="text-xs font-bold uppercase tracking-[0.22em] text-accent">
-              {t.news.eyebrow}
-            </span>
-          </div>
-          <h2 className="mt-4 text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-4xl">
+          <span className="swiss-label text-[var(--accent-primary)]">
+            06 / {t.news.eyebrow}
+          </span>
+          <h2 className="font-editorial mt-3 text-3xl font-normal text-[var(--ink-primary)] sm:text-5xl">
             {t.news.title}
           </h2>
         </motion.div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {MARKET_NEWS.map((item, idx) => (
-            <motion.article
+        <div className="mt-10 grid border-l border-t border-[var(--border-hairline)] bg-[var(--bg-card)] md:grid-cols-3">
+          {MARKET_NEWS.map((item) => (
+            <article
               key={item.id}
               onClick={() => setSelectedNewsId(item.id)}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="group flex cursor-pointer flex-col border border-[var(--border-hairline)] bg-bg transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-lg"
+              className="group flex cursor-pointer flex-col border-b border-r border-[var(--border-hairline)] transition-colors hover:bg-[var(--bg-canvas)]"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-ink/5">
+              <div className="relative aspect-[16/9] overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
                 <img
                   src={item.imageUrl}
                   alt={locale === "vi" ? item.titleVi : item.titleEn}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <span className="absolute left-4 top-4 border border-white/25 bg-black/55 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+                <span className="swiss-label absolute left-3 top-3 border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-1 text-[var(--ink-primary)]">
                   {locale === "vi" ? item.tagVi : item.tagEn}
                 </span>
               </div>
 
               <div className="flex flex-1 flex-col p-6">
-                <div className="flex items-center gap-3 font-mono text-xs text-muted tabular-data">
+                <div className="swiss-label flex items-center gap-3 text-[var(--ink-muted)]">
                   <span>{item.date}</span>
-                  <span>•</span>
+                  <span>/</span>
                   <span>{item.readTime}</span>
                 </div>
-                <h3 className="mt-2.5 text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-accent">
+                <h3 className="mt-3 text-lg font-medium leading-snug text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent-primary)]">
                   {locale === "vi" ? item.titleVi : item.titleEn}
                 </h3>
-                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">
+                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
                   {locale === "vi" ? item.summaryVi : item.summaryEn}
                 </p>
-                <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary transition-colors group-hover:text-accent">
+                <div className="swiss-label mt-5 inline-flex items-center gap-1.5 text-[var(--status-organic)] transition-colors group-hover:text-[var(--accent-primary)]">
                   <span>{t.news.readMore}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 text-[var(--accent-primary)]"
+                    strokeWidth={1.5}
+                  />
                 </div>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>
@@ -106,13 +107,19 @@ export function MarketNews() {
       >
         {activeArticle && (
           <div className="space-y-6">
-            <div className="flex flex-wrap items-center gap-4 text-xs text-muted tabular-data">
+            <div className="swiss-label flex flex-wrap items-center gap-4 text-[var(--ink-muted)]">
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5 text-accent" />
+                <Calendar
+                  className="h-3.5 w-3.5 text-[var(--accent-primary)]"
+                  strokeWidth={1.5}
+                />
                 {activeArticle.date}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-accent" />
+                <Clock
+                  className="h-3.5 w-3.5 text-[var(--accent-primary)]"
+                  strokeWidth={1.5}
+                />
                 {activeArticle.readTime}
               </span>
             </div>
@@ -132,7 +139,7 @@ export function MarketNews() {
               ).map((paragraph, idx) => (
                 <p
                   key={idx}
-                  className="text-sm leading-[1.85] text-ink/90 sm:text-base"
+                  className="text-sm leading-[1.85] text-[var(--ink-primary)]/90 sm:text-base"
                 >
                   {paragraph}
                 </p>
@@ -146,10 +153,9 @@ export function MarketNews() {
                   setSelectedNewsId(null);
                   setCartOpen(true);
                 }}
-                className="btn-shimmer inline-flex w-full items-center justify-center gap-2 bg-accent py-3.5 text-xs font-bold uppercase tracking-[0.16em]"
-                style={{ color: "var(--accent-fg)" }}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-none bg-[var(--accent-primary)] py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAF9F6] transition-colors hover:bg-[var(--accent-hover)] active:scale-[0.98]"
               >
-                <FileText className="h-4 w-4" />
+                <FileText className="h-4 w-4" strokeWidth={1.5} />
                 <span>
                   {locale === "vi"
                     ? "Nhận báo giá cập nhật theo thị trường hiện tại"

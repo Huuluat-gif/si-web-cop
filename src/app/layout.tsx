@@ -1,18 +1,28 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, Cormorant_Garamond } from "next/font/google";
+import { Be_Vietnam_Pro, Newsreader, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteConfigProvider } from "@/context/SiteConfigContext";
 
 const beVietnam = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
   variable: "--font-be-vietnam",
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
+const newsreader = Newsreader({
   subsets: ["latin", "vietnamese"],
-  variable: "--font-cormorant",
-  weight: ["500", "600", "700"],
+  variable: "--font-newsreader",
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-ibm-mono",
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -29,10 +39,10 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${beVietnam.variable} ${cormorant.variable}`}
+      className={`${beVietnam.variable} ${newsreader.variable} ${ibmPlexMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="font-sans antialiased selection:bg-accent/25 selection:text-ink">
+      <body className="font-sans antialiased selection:bg-[var(--accent-primary)]/20 selection:text-[var(--ink-primary)]">
         <SiteConfigProvider>{children}</SiteConfigProvider>
       </body>
     </html>

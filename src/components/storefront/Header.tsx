@@ -78,8 +78,8 @@ export function Header({ onFocusSearch }: HeaderProps) {
     <header
       className={`fixed left-0 right-0 top-0 z-50 transition-colors duration-200 ${
         scrolled
-          ? "border-b border-[var(--border-hairline)] bg-surface py-3 text-ink shadow-sm"
-          : "border-b border-white/15 bg-[#111512]/80 py-4 text-white"
+          ? "border-b border-[var(--border-hairline)] bg-[var(--bg-card)] py-3 text-[var(--ink-primary)]"
+          : "border-b border-white/15 bg-[#141413]/75 py-4 text-[#FAF9F6]"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -87,7 +87,7 @@ export function Header({ onFocusSearch }: HeaderProps) {
           <BrandLogo variant={scrolled ? "dark" : "light"} />
         </Link>
 
-        {/* Clean Architectural Navigation (Zero layoutId jank) */}
+        {/* Swiss Hairline Navigation */}
         <nav className="hidden items-center gap-7 lg:flex">
           {navItems.map((item) => {
             const isActive =
@@ -97,76 +97,78 @@ export function Header({ onFocusSearch }: HeaderProps) {
               <Link
                 key={item.id}
                 href={item.href}
-                className={`relative py-1 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
+                className={`relative py-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] transition-colors ${
                   scrolled
                     ? isActive
-                      ? "text-accent"
-                      : "text-ink/75 hover:text-accent"
+                      ? "text-[var(--accent-primary)]"
+                      : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                     : isActive
-                    ? "text-white"
-                    : "text-white/75 hover:text-white"
+                    ? "text-[#FAF9F6]"
+                    : "text-[#FAF9F6]/70 hover:text-[#FAF9F6]"
                 }`}
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute -bottom-1 left-0 right-0 h-[2px] bg-accent" />
+                  <span className="absolute -bottom-1 left-0 right-0 h-[1.5px] bg-[var(--accent-primary)]" />
                 )}
               </Link>
             );
           })}
         </nav>
 
-        {/* Right Controls */}
+        {/* Right Controls — Flat 1px Hairline Geometry */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={handleSearchClick}
             title={t.collections.searchPlaceholder}
-            className={`flex h-9 w-9 items-center justify-center border transition-colors ${
+            className={`flex h-9 w-9 items-center justify-center rounded-none border transition-colors active:scale-[0.98] ${
               scrolled
-                ? "border-[var(--border-hairline)] text-ink hover:border-accent hover:text-accent"
-                : "border-white/25 text-white hover:border-accent hover:text-accent"
+                ? "border-[var(--border-hairline)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                : "border-white/25 text-[#FAF9F6] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
             }`}
           >
-            <Search className="h-4 w-4" />
+            <Search className="h-4 w-4" strokeWidth={1.5} />
           </button>
 
           <button
             type="button"
             onClick={toggleLocale}
-            className={`flex h-9 items-center gap-1.5 border px-3 text-[11px] font-bold uppercase tracking-wider transition-colors ${
+            className={`flex h-9 items-center gap-1.5 rounded-none border px-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em] transition-colors active:scale-[0.98] ${
               scrolled
-                ? "border-[var(--border-hairline)] text-ink hover:border-accent"
-                : "border-white/25 text-white hover:border-accent"
+                ? "border-[var(--border-hairline)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
+                : "border-white/25 text-[#FAF9F6] hover:border-[var(--accent-primary)]"
             }`}
           >
-            <Globe className="h-3.5 w-3.5 text-accent" />
+            <Globe
+              className="h-3.5 w-3.5 text-[var(--accent-primary)]"
+              strokeWidth={1.5}
+            />
             <span>{locale === "vi" ? "VI" : "EN"}</span>
           </button>
 
           <Link
             href="/admin"
             title={t.nav.admin}
-            className={`hidden h-9 items-center gap-1.5 border px-3 text-[11px] font-bold uppercase tracking-wider transition-colors sm:flex ${
+            className={`hidden h-9 items-center gap-1.5 rounded-none border px-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em] transition-colors sm:flex ${
               scrolled
-                ? "border-[var(--border-hairline)] text-muted hover:border-accent hover:text-accent"
-                : "border-white/25 text-white/85 hover:border-accent hover:text-white"
+                ? "border-[var(--border-hairline)] text-[var(--ink-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                : "border-white/25 text-[#FAF9F6]/80 hover:border-[var(--accent-primary)] hover:text-[#FAF9F6]"
             }`}
           >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>CMS</span>
           </Link>
 
           <button
             type="button"
             onClick={() => setCartOpen(true)}
-            className="btn-shimmer relative flex h-9 items-center gap-2 bg-accent px-4 text-[11px] font-bold uppercase tracking-wider shadow-sm transition-transform active:scale-95"
-            style={{ color: "var(--accent-fg)" }}
+            className="flex h-9 items-center gap-2 rounded-none bg-[var(--accent-primary)] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#FAF9F6] transition-colors hover:bg-[var(--accent-hover)] active:scale-[0.98]"
           >
-            <ShoppingBag className="h-3.5 w-3.5" />
+            <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span className="hidden sm:inline">RFQ</span>
             {cart.length > 0 && (
-              <span className="flex h-4 min-w-[16px] items-center justify-center bg-black/25 px-1 font-mono text-[10px] font-bold text-white">
+              <span className="flex h-4 min-w-[16px] items-center justify-center bg-[#141413]/25 px-1 font-mono text-[10px] font-semibold text-[#FAF9F6] tabular-data">
                 {cart.length}
               </span>
             )}
@@ -175,32 +177,32 @@ export function Header({ onFocusSearch }: HeaderProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className={`flex h-9 w-9 items-center justify-center border lg:hidden ${
+            className={`flex h-9 w-9 items-center justify-center rounded-none border lg:hidden ${
               scrolled
-                ? "border-[var(--border-hairline)] text-ink"
-                : "border-white/25 text-white"
+                ? "border-[var(--border-hairline)] text-[var(--ink-primary)]"
+                : "border-white/25 text-[#FAF9F6]"
             }`}
             aria-label="Toggle Menu"
           >
             {mobileOpen ? (
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" strokeWidth={1.5} />
             ) : (
-              <Menu className="h-4 w-4" />
+              <Menu className="h-4 w-4" strokeWidth={1.5} />
             )}
           </button>
         </div>
       </div>
 
-      {/* Lightweight Mobile Dropdown */}
+      {/* Flat Mobile Menu */}
       {mobileOpen && (
-        <div className="border-t border-[var(--border-hairline)] bg-surface text-ink shadow-lg lg:hidden">
+        <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--ink-primary)] lg:hidden">
           <div className="flex flex-col divide-y divide-[var(--border-hairline)] px-4 py-2">
             {navItems.map((item) => (
               <Link
                 key={item.id}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:text-accent"
+                className="py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-primary)]"
               >
                 {item.label}
               </Link>
@@ -208,9 +210,9 @@ export function Header({ onFocusSearch }: HeaderProps) {
             <Link
               href="/admin"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-2 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-primary"
+              className="flex items-center gap-2 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--status-organic)]"
             >
-              <SlidersHorizontal className="h-3.5 w-3.5" />
+              <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.5} />
               <span>{t.nav.admin} (/admin)</span>
             </Link>
           </div>

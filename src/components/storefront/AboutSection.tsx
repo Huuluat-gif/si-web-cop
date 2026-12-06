@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import {
   ArrowUpRight,
   MessageCircle,
@@ -17,6 +17,8 @@ import {
 import { useSiteConfig } from "@/context/SiteConfigContext";
 import { getText } from "@/data/i18n";
 import { DeepDiveDrawer } from "./DeepDiveDrawer";
+
+const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 function RollingCounter({
   target,
@@ -141,14 +143,20 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="scroll-mt-20 border-y border-[var(--border-hairline)] bg-surface py-20 sm:py-28"
+      className="scroll-mt-20 border-y border-[var(--border-hairline)] bg-[var(--bg-surface)] py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* PART 1: Executive Corporate Story + Dual-Photo Collage */}
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
+          className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16"
+        >
           <div className="relative lg:col-span-5">
-            <div className="border border-[var(--border-hairline)] bg-bg p-3">
-              <div className="aspect-[4/4] overflow-hidden">
+            <div className="border border-[var(--border-hairline)] bg-[var(--bg-card)] p-3">
+              <div className="aspect-[4/3] overflow-hidden border border-[var(--border-hairline)]">
                 <img
                   src={about.imageUrl || "/images/prod-coffee.jpg"}
                   alt={brand.name}
@@ -158,7 +166,7 @@ export function AboutSection() {
                 />
               </div>
               <div className="mt-3 grid grid-cols-2 gap-3">
-                <div className="aspect-[16/10] overflow-hidden border border-[var(--border-hairline)]">
+                <div className="aspect-[4/3] overflow-hidden border border-[var(--border-hairline)]">
                   <img
                     src="/images/prod-coconut.jpg"
                     alt="Coconut export"
@@ -167,7 +175,7 @@ export function AboutSection() {
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <div className="aspect-[16/10] overflow-hidden border border-[var(--border-hairline)]">
+                <div className="aspect-[4/3] overflow-hidden border border-[var(--border-hairline)]">
                   <img
                     src="/images/prod-pepper.jpg"
                     alt="Spices QC"
@@ -179,53 +187,52 @@ export function AboutSection() {
               </div>
             </div>
 
-            <div className="mt-3 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+            <div className="swiss-label mt-3 flex items-center justify-between text-[var(--ink-muted)]">
               <span>{brand.name}</span>
-              <span className="font-mono text-accent">VIETNAM</span>
+              <span className="text-[var(--accent-primary)]">VIETNAM</span>
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="flex items-center gap-3">
-              <span className="h-[1px] w-10 bg-accent" />
-              <span className="text-xs font-bold uppercase tracking-[0.22em] text-accent">
-                {locale === "vi" ? about.eyebrowVi : about.eyebrowEn}
-              </span>
-            </div>
+            <span className="swiss-label text-[var(--accent-primary)]">
+              02 / {locale === "vi" ? about.eyebrowVi : about.eyebrowEn}
+            </span>
 
-            <h2 className="mt-4 text-3xl font-semibold leading-[1.2] tracking-[-0.02em] text-ink sm:text-4xl">
+            <h2 className="font-editorial mt-3 text-3xl font-normal text-[var(--ink-primary)] sm:text-5xl">
               {locale === "vi" ? about.titleVi : about.titleEn}
             </h2>
 
-            <p className="mt-5 text-sm leading-[1.85] text-muted sm:text-base">
+            <p className="mt-6 text-sm leading-[1.85] text-[var(--ink-secondary)] sm:text-base">
               {locale === "vi" ? about.bodyVi : about.bodyEn}
             </p>
 
-            <div className="mt-6 border-l-2 border-accent bg-bg p-5 sm:p-6">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary">
+            <div className="mt-7 border border-[var(--border-hairline)] border-l-2 border-l-[var(--accent-primary)] bg-[var(--bg-card)] p-6">
+              <p className="swiss-label text-[var(--status-organic)]">
                 {t.about.missionTitle}
               </p>
-              <p className="mt-2 font-serif text-xl italic leading-relaxed text-ink sm:text-2xl">
+              <p className="font-editorial mt-2.5 text-xl italic leading-snug text-[var(--ink-primary)] sm:text-2xl">
                 &ldquo;
                 {locale === "vi" ? about.missionVi : about.missionEn}
                 &rdquo;
               </p>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => setDrawerOpen(true)}
-                className="btn-shimmer group inline-flex items-center gap-2.5 bg-primary px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] transition-transform active:scale-95"
-                style={{ color: "var(--primary-fg)" }}
+                className="group inline-flex items-center gap-2.5 rounded-none bg-[var(--status-organic)] px-6 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#FAF9F6] transition-colors hover:bg-[var(--ink-primary)] active:scale-[0.98]"
               >
-                <BookOpen className="h-4 w-4" />
+                <BookOpen className="h-4 w-4" strokeWidth={1.5} />
                 <span>
                   {locale === "vi"
                     ? "Xem thêm Hồ sơ Năng lực"
                     : "Read Full Company Profile"}
                 </span>
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.5}
+                />
               </button>
 
               {brand.socials.whatsapp && (
@@ -233,51 +240,52 @@ export function AboutSection() {
                   href={brand.socials.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-[var(--border-hairline)] bg-bg px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ink transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex items-center gap-2 rounded-none border border-[var(--border-hairline)] bg-[var(--bg-card)] px-6 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] active:scale-[0.98]"
                 >
-                  <MessageCircle className="h-4 w-4 text-accent" />
+                  <MessageCircle
+                    className="h-4 w-4 text-[var(--accent-primary)]"
+                    strokeWidth={1.5}
+                  />
                   <span>WhatsApp Direct</span>
                 </a>
               )}
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* PART 2: 4 Core Competitive Pillars */}
         <div className="mt-20 border-t border-[var(--border-hairline)] pt-14">
-          <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
-                {locale === "vi" ? "Lợi thế cạnh tranh" : "Core Capabilities"}
-              </span>
-              <h3 className="mt-1.5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-                {locale === "vi"
-                  ? "Tại sao đối tác quốc tế chọn SI IMPORT & EXPORT"
-                  : "Why Global Importers Partner With Us"}
-              </h3>
-            </div>
+          <div className="mb-8">
+            <span className="swiss-label text-[var(--accent-primary)]">
+              {locale === "vi" ? "02.1 / Lợi thế cạnh tranh" : "02.1 / Core Capabilities"}
+            </span>
+            <h3 className="font-editorial mt-2 text-2xl font-normal text-[var(--ink-primary)] sm:text-4xl">
+              {locale === "vi"
+                ? "Tại sao đối tác quốc tế chọn SI IMPORT & EXPORT"
+                : "Why Global Importers Partner With Us"}
+            </h3>
           </div>
 
-          <div className="grid border border-[var(--border-hairline)] bg-bg sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid border-l border-t border-[var(--border-hairline)] bg-[var(--bg-card)] sm:grid-cols-2 lg:grid-cols-4">
             {pillars.map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <div
                   key={pillar.num}
-                  className="flex flex-col border-b border-r border-[var(--border-hairline)] p-6 transition-colors hover:bg-surface sm:[&:nth-child(2n)]:border-r-0 lg:border-b-0 lg:[&:nth-child(2n)]:border-r lg:last:border-r-0"
+                  className="flex flex-col border-b border-r border-[var(--border-hairline)] p-6 transition-colors hover:bg-[var(--bg-canvas)]"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center border border-[var(--border-hairline)] bg-surface text-primary">
-                      <Icon className="h-5 w-5" />
+                    <div className="flex h-10 w-10 items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--status-organic)]">
+                      <Icon className="h-5 w-5" strokeWidth={1.5} />
                     </div>
-                    <span className="font-mono text-xs font-bold text-accent tabular-data">
+                    <span className="swiss-label text-[var(--accent-primary)]">
                       {pillar.num}
                     </span>
                   </div>
-                  <h4 className="mt-5 text-base font-bold text-ink">
+                  <h4 className="mt-5 text-base font-medium text-[var(--ink-primary)]">
                     {locale === "vi" ? pillar.titleVi : pillar.titleEn}
                   </h4>
-                  <p className="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
                     {locale === "vi" ? pillar.descVi : pillar.descEn}
                   </p>
                 </div>
@@ -287,33 +295,36 @@ export function AboutSection() {
         </div>
 
         {/* PART 3: 5 Strategic Sourcing Zones Nationwide */}
-        <div className="mt-14 border border-[var(--border-hairline)] bg-bg p-6 sm:p-8">
+        <div className="mt-14 border border-[var(--border-hairline)] bg-[var(--bg-card)] p-6 sm:p-8">
           <div className="flex flex-col justify-between gap-2 border-b border-[var(--border-hairline)] pb-4 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primary">
-              <MapPin className="h-4 w-4 text-accent" />
+            <div className="swiss-label flex items-center gap-2 text-[var(--status-organic)]">
+              <MapPin
+                className="h-4 w-4 text-[var(--accent-primary)]"
+                strokeWidth={1.5}
+              />
               <span>
                 {locale === "vi"
-                  ? "Mạng lưới 5 Vùng Nguyên Liệu Trọng Điểm Toàn Quốc"
-                  : "Nationwide 5 Strategic Sourcing Regions"}
+                  ? "02.2 / Mạng lưới 5 Vùng Nguyên Liệu Trọng Điểm"
+                  : "02.2 / Nationwide 5 Strategic Sourcing Regions"}
               </span>
             </div>
-            <span className="font-mono text-[11px] text-muted">
+            <span className="swiss-label text-[var(--ink-muted)]">
               100% Direct Traceability
             </span>
           </div>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {sourcingZones.map((zone, idx) => (
               <div
                 key={zone.region}
-                className="border-l-2 border-accent/60 pl-3.5"
+                className="border-l border-[var(--border-hairline)] pl-3.5 transition-colors hover:border-l-[var(--accent-primary)]"
               >
-                <p className="font-mono text-[10px] font-bold text-muted">
+                <p className="swiss-label text-[var(--ink-muted)]">
                   ZONE 0{idx + 1}
                 </p>
-                <p className="mt-0.5 text-sm font-bold text-ink">
+                <p className="mt-1 text-sm font-medium text-[var(--ink-primary)]">
                   {zone.region}
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-muted">
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
                   {locale === "vi" ? zone.focusVi : zone.focusEn}
                 </p>
               </div>
@@ -321,33 +332,33 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* PART 4: Architectural Rolling Number Counters Band */}
+        {/* PART 4: Swiss Tabular Rolling Number Counters */}
         <div className="mt-14">
           <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
-                {t.about.statsEyebrow}
+              <span className="swiss-label text-[var(--accent-primary)]">
+                02.3 / {t.about.statsEyebrow}
               </span>
-              <h3 className="mt-1.5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+              <h3 className="font-editorial mt-2 text-2xl font-normal text-[var(--ink-primary)] sm:text-4xl">
                 {t.about.statsTitle}
               </h3>
             </div>
-            <span className="font-mono text-xs text-muted tabular-data">
+            <span className="swiss-label text-[var(--ink-muted)]">
               {brand.taxOrLicense}
             </span>
           </div>
 
-          <div className="grid grid-cols-2 border border-[var(--border-hairline)] bg-bg lg:grid-cols-4">
+          <div className="grid grid-cols-2 border-l border-t border-[var(--border-hairline)] bg-[var(--bg-card)] lg:grid-cols-4">
             {about.stats.map((stat, idx) => (
               <div
                 key={stat.id}
-                className="group border-b border-r border-[var(--border-hairline)] p-6 transition-colors hover:bg-surface sm:p-8 [&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(4n)]:border-r-0 lg:border-b-0"
+                className="group border-b border-r border-[var(--border-hairline)] p-6 transition-colors hover:bg-[var(--bg-canvas)] sm:p-8"
               >
-                <span className="font-mono text-[11px] font-semibold text-muted/70 tabular-data">
+                <span className="swiss-label text-[var(--ink-muted)]">
                   0{idx + 1}
                 </span>
 
-                <div className="mt-3 text-3xl font-bold tracking-tight text-primary sm:text-5xl">
+                <div className="font-editorial mt-3 text-4xl font-normal text-[var(--status-organic)] sm:text-5xl">
                   <RollingCounter
                     target={stat.value}
                     suffix={stat.suffix}
@@ -355,9 +366,9 @@ export function AboutSection() {
                   />
                 </div>
 
-                <div className="mt-4 h-[2px] w-12 bg-accent transition-all duration-300 group-hover:w-20" />
+                <div className="mt-4 h-[1px] w-12 bg-[var(--accent-primary)] transition-all duration-300 ease-editorial group-hover:w-20" />
 
-                <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted sm:text-[13px]">
+                <p className="swiss-label mt-3 text-[var(--ink-secondary)]">
                   {locale === "vi" ? stat.labelVi : stat.labelEn}
                 </p>
               </div>
@@ -386,32 +397,38 @@ export function AboutSection() {
             />
           </div>
 
-          <p className="text-sm leading-[1.85] text-muted">
+          <p className="text-sm leading-[1.85] text-[var(--ink-secondary)]">
             {locale === "vi" ? about.bodyVi : about.bodyEn}
           </p>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="border border-[var(--border-hairline)] bg-bg p-4">
-              <Ship className="h-5 w-5 text-accent" />
-              <p className="mt-2 text-xs font-bold uppercase tracking-wider text-ink">
+            <div className="border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
+              <Ship
+                className="h-5 w-5 text-[var(--accent-primary)]"
+                strokeWidth={1.5}
+              />
+              <p className="swiss-label mt-2.5 text-[var(--ink-primary)]">
                 {locale === "vi"
                   ? "Container Ghép & Nguyên Chuyến"
                   : "Consolidated & Full FCL"}
               </p>
-              <p className="mt-1 text-xs text-muted">
+              <p className="mt-1.5 text-xs text-[var(--ink-secondary)]">
                 {locale === "vi"
                   ? "Hỗ trợ ghép nhiều mã SKU trong 1 container 20ft/40ft giúp tối ưu chi phí nhập khẩu."
                   : "Multi-SKU 20ft/40ft FCL consolidation to minimize landed freight cost."}
               </p>
             </div>
-            <div className="border border-[var(--border-hairline)] bg-bg p-4">
-              <ShieldCheck className="h-5 w-5 text-primary" />
-              <p className="mt-2 text-xs font-bold uppercase tracking-wider text-ink">
+            <div className="border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
+              <ShieldCheck
+                className="h-5 w-5 text-[var(--status-organic)]"
+                strokeWidth={1.5}
+              />
+              <p className="swiss-label mt-2.5 text-[var(--ink-primary)]">
                 {locale === "vi"
                   ? "OEM / Private Label Trọn Gói"
                   : "Turnkey OEM / Private Label"}
               </p>
-              <p className="mt-1 text-xs text-muted">
+              <p className="mt-1.5 text-xs text-[var(--ink-secondary)]">
                 {locale === "vi"
                   ? "Thiết kế bao bì, khắc laser logo, in nhãn dinh dưỡng chuẩn EU/FDA/Nhật Bản."
                   : "Custom retail pouches, laser logo engraving & compliant export labeling."}
@@ -420,8 +437,11 @@ export function AboutSection() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-primary">
-              <CheckCircle2 className="h-4 w-4 text-accent" />
+            <div className="swiss-label flex items-center gap-2 text-[var(--status-organic)]">
+              <CheckCircle2
+                className="h-4 w-4 text-[var(--accent-primary)]"
+                strokeWidth={1.5}
+              />
               <span>{brand.taxOrLicense}</span>
             </div>
             <button
@@ -430,8 +450,7 @@ export function AboutSection() {
                 setDrawerOpen(false);
                 setCartOpen(true);
               }}
-              className="btn-shimmer bg-accent px-5 py-2.5 text-xs font-bold uppercase tracking-wider"
-              style={{ color: "var(--accent-fg)" }}
+              className="rounded-none bg-[var(--accent-primary)] px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#FAF9F6] transition-colors hover:bg-[var(--accent-hover)] active:scale-[0.98]"
             >
               {locale === "vi"
                 ? "Gửi Yêu Cầu Hợp Tác (RFQ)"

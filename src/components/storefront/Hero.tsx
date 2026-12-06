@@ -7,6 +7,8 @@ import { ArrowRight, ArrowDown, FileText } from "lucide-react";
 import { useSiteConfig } from "@/context/SiteConfigContext";
 import { getText } from "@/data/i18n";
 
+const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export function Hero() {
   const { config, locale, setCartOpen } = useSiteConfig();
   const t = getText(locale);
@@ -19,9 +21,9 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[92vh] flex-col justify-between overflow-hidden bg-[#111512] text-white"
+      className="relative flex min-h-[90vh] flex-col justify-between overflow-hidden border-b border-[var(--border-hairline)] bg-[#141413] text-[#FAF9F6]"
     >
-      {/* Clean GPU-friendly static full-bleed editorial image (zero scroll jank) */}
+      {/* Full-bleed Hero with Restrained Editorial Scrim */}
       <div className="pointer-events-none absolute inset-0">
         <img
           src={config.brand.heroImageUrl || "/images/hero-agri.jpg"}
@@ -29,7 +31,8 @@ export function Hero() {
           fetchPriority="high"
           className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-[#111512]/90" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#141413]/80 via-[#141413]/45 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/75 via-[#141413]/25 to-transparent" />
       </div>
 
       {/* Main Content */}
@@ -38,29 +41,29 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="flex items-center gap-4"
+            transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+            className="flex items-center gap-3"
           >
-            <span className="h-[1px] w-10 bg-accent" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-accent sm:text-xs">
-              {config.brand.name}
+            <span className="h-[1px] w-8 bg-[var(--accent-primary)]" />
+            <span className="swiss-label text-[#FAF9F6]/85">
+              00 / {config.brand.name}
             </span>
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            className="mt-6 text-3xl font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-5xl lg:text-[60px]"
+            transition={{ duration: 0.65, delay: 0.08, ease: EDITORIAL_EASE }}
+            className="font-editorial mt-6 text-4xl font-normal text-[#FAF9F6] sm:text-6xl lg:text-[68px]"
           >
             {headline}
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.16 }}
-            className="mt-6 max-w-2xl border-l-2 border-accent pl-5 text-sm font-light leading-relaxed text-white/85 sm:text-base lg:text-lg"
+            transition={{ duration: 0.6, delay: 0.16, ease: EDITORIAL_EASE }}
+            className="mt-7 max-w-2xl border-l border-[var(--accent-primary)] pl-5 text-sm font-normal leading-relaxed text-[#FAF9F6]/85 sm:text-base"
           >
             {subtitle}
           </motion.p>
@@ -68,47 +71,49 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.24 }}
-            className="mt-9 flex flex-wrap items-center gap-4"
+            transition={{ duration: 0.55, delay: 0.24, ease: EDITORIAL_EASE }}
+            className="mt-10 flex flex-wrap items-center gap-3.5"
           >
             <Link
               href="/collections"
-              className="btn-shimmer group inline-flex items-center gap-3 bg-accent px-8 py-4 text-xs font-bold uppercase tracking-[0.18em] shadow-lg transition-transform active:scale-[0.98]"
-              style={{ color: "var(--accent-fg)" }}
+              className="group inline-flex items-center gap-3 rounded-none bg-[var(--accent-primary)] px-7 py-4 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAF9F6] transition-colors hover:bg-[var(--accent-hover)] active:scale-[0.98]"
             >
               <span>{t.hero.ctaPrimary}</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-300 ease-editorial group-hover:translate-x-1"
+                strokeWidth={1.5}
+              />
             </Link>
 
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="inline-flex items-center gap-3 border border-white/40 bg-black/25 px-8 py-4 text-xs font-bold uppercase tracking-[0.18em] text-white transition-colors hover:border-accent hover:bg-black/45 active:scale-[0.98]"
+              className="inline-flex items-center gap-3 rounded-none border border-[#FAF9F6]/40 bg-[#141413]/35 px-7 py-4 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAF9F6] transition-colors hover:border-[#FAF9F6] hover:bg-[#FAF9F6] hover:text-[#141413] active:scale-[0.98]"
             >
-              <FileText className="h-4 w-4 text-accent" />
+              <FileText className="h-4 w-4" strokeWidth={1.5} />
               <span>{t.hero.ctaSecondary}</span>
             </button>
           </motion.div>
         </div>
       </div>
 
-      {/* Bottom Architectural Bar */}
-      <div className="relative z-10 border-t border-white/15 bg-black/45">
+      {/* Bottom Swiss Metadata Bar */}
+      <div className="relative z-10 border-t border-white/15 bg-[#141413]/65">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-6 text-[11px] uppercase tracking-[0.18em] text-white/70">
-            <span>GlobalG.A.P</span>
-            <span className="hidden sm:inline">•</span>
+          <div className="swiss-label flex items-center gap-5 text-[#FAF9F6]/70">
+            <span>GLOBALG.A.P</span>
+            <span className="hidden sm:inline">/</span>
             <span className="hidden sm:inline">ISO 22000</span>
-            <span className="hidden md:inline">•</span>
-            <span className="hidden md:inline">EUDR Traceable</span>
+            <span className="hidden md:inline">/</span>
+            <span className="hidden md:inline">EUDR TRACEABLE</span>
           </div>
 
           <a
             href="#featured"
-            className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85 transition-colors hover:text-accent"
+            className="swiss-label inline-flex items-center gap-2 text-[#FAF9F6]/85 transition-colors hover:text-[var(--accent-primary)]"
           >
             <span>{t.hero.scrollLabel}</span>
-            <ArrowDown className="h-3.5 w-3.5 text-accent" />
+            <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.5} />
           </a>
         </div>
       </div>
