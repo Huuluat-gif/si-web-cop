@@ -3,14 +3,12 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   Search,
   MapPin,
   Package,
   Plus,
   Check,
-  Scale,
   Layers,
   SlidersHorizontal,
   LayoutGrid,
@@ -109,8 +107,8 @@ function CollectionsCatalogContent() {
       <SmoothScroll />
       <Header onFocusSearch={() => searchInputRef.current?.focus()} />
 
-      {/* Dark Architectural Page Banner */}
-      <section className="relative overflow-hidden bg-[#141413] pt-32 pb-16 text-white sm:pt-36 sm:pb-20">
+      {/* Clean Architectural Page Banner */}
+      <section className="relative overflow-hidden bg-[#141413] pt-28 pb-14 text-white sm:pt-32 sm:pb-16">
         <div className="pointer-events-none absolute inset-0 opacity-25">
           <img
             src={
@@ -121,11 +119,11 @@ function CollectionsCatalogContent() {
             alt="Collections Banner"
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#141413] via-[#141413]/70 to-black/50" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#141413] via-[#141413]/75 to-black/50" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/65">
+          <nav className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/65">
             <Link href="/" className="hover:text-accent">
               {t.nav.home}
             </Link>
@@ -143,7 +141,7 @@ function CollectionsCatalogContent() {
             )}
           </nav>
 
-          <div className="mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="mt-5 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
               <h1 className="text-3xl font-semibold tracking-[-0.02em] text-white sm:text-5xl">
                 {activeCollection
@@ -152,7 +150,7 @@ function CollectionsCatalogContent() {
                     : activeCollection.nameEn
                   : t.collections.title}
               </h1>
-              <p className="mt-4 text-sm leading-relaxed text-white/75 sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-white/75 sm:text-base">
                 {activeCollection
                   ? locale === "vi"
                     ? activeCollection.descriptionVi
@@ -162,7 +160,7 @@ function CollectionsCatalogContent() {
             </div>
 
             <div className="flex items-center gap-3 font-mono text-xs tabular-data">
-              <span className="border border-white/20 bg-white/10 px-4 py-2 text-white backdrop-blur-sm">
+              <span className="border border-white/20 bg-white/10 px-4 py-2 text-white">
                 {config.collections.length}{" "}
                 {locale === "vi" ? "Bộ sưu tập" : "Collections"}
               </span>
@@ -175,10 +173,10 @@ function CollectionsCatalogContent() {
       </section>
 
       {/* Main Catalog Workspace */}
-      <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        {/* Framed Product & Filter Toolbar */}
+      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        {/* Framed Product & Filter Toolbar (0ms instant response, zero layout lag) */}
         <div className="border border-[var(--border-hairline)] bg-surface shadow-sm">
-          <div className="flex flex-col gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/55 p-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/60 p-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center border border-[var(--border-hairline)] bg-surface text-accent">
                 <SlidersHorizontal className="h-4 w-4" />
@@ -198,7 +196,7 @@ function CollectionsCatalogContent() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="relative min-w-[220px] flex-1 sm:w-64 sm:flex-none">
+              <div className="relative min-w-[200px] flex-1 sm:w-64 sm:flex-none">
                 <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
                 <input
                   ref={searchInputRef}
@@ -206,7 +204,7 @@ function CollectionsCatalogContent() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={t.collections.searchPlaceholder}
-                  className="w-full border border-[var(--border-hairline)] bg-surface py-2 pl-10 pr-8 text-xs text-ink placeholder:text-muted/70 transition-all focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15"
+                  className="w-full border border-[var(--border-hairline)] bg-surface py-2 pl-10 pr-8 text-xs text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none"
                 />
                 {query && (
                   <button
@@ -253,22 +251,13 @@ function CollectionsCatalogContent() {
                       type="button"
                       onClick={() => setViewMode(mode.id)}
                       title={mode.label}
-                      className={`relative flex h-8 w-8 items-center justify-center transition-colors ${
-                        active ? "text-white" : "text-muted hover:text-ink"
+                      className={`flex h-8 w-8 items-center justify-center transition-colors ${
+                        active
+                          ? "bg-primary text-white"
+                          : "text-muted hover:text-ink"
                       }`}
                     >
-                      {active && (
-                        <motion.span
-                          layoutId="catalogViewModeBox"
-                          transition={{
-                            type: "spring",
-                            stiffness: 420,
-                            damping: 32,
-                          }}
-                          className="absolute inset-0 bg-primary"
-                        />
-                      )}
-                      <Icon className="relative z-10 h-3.5 w-3.5" />
+                      <Icon className="h-3.5 w-3.5" />
                     </button>
                   );
                 })}
@@ -278,64 +267,42 @@ function CollectionsCatalogContent() {
 
           {/* Framed Collection Filter Tabs — horizontal swipe on mobile, wrapped on desktop */}
           <div className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto p-3.5 sm:flex-wrap sm:p-4">
-            <motion.button
+            <button
               type="button"
-              whileHover={{ y: -1 }}
-              whileTap={{ scale: 0.96 }}
               onClick={() => setSelectedCollectionId("all")}
-              className={`relative shrink-0 border px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors ${
+              className={`shrink-0 border px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors active:scale-95 ${
                 selectedCollectionId === "all"
-                  ? "border-accent text-white"
+                  ? "border-accent bg-accent text-white"
                   : "border-[var(--border-hairline)] bg-bg text-ink/80 hover:border-accent/60 hover:text-ink"
               }`}
             >
-              {selectedCollectionId === "all" && (
-                <motion.span
-                  layoutId="catalogCollectionPill"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  className="absolute inset-0 bg-accent"
-                />
-              )}
-              <span className="relative z-10 inline-flex items-center gap-1.5">
+              <span className="inline-flex items-center gap-1.5">
                 <Layers className="h-3.5 w-3.5" />
                 {t.collections.allCollections} ({config.products.length})
               </span>
-            </motion.button>
+            </button>
 
             {config.collections.map((col) => {
               const active = selectedCollectionId === col.id;
               const count = productCountByCollection[col.id] || 0;
               return (
-                <motion.button
+                <button
                   key={col.id}
                   type="button"
-                  whileHover={{ y: -1 }}
-                  whileTap={{ scale: 0.96 }}
                   onClick={() => setSelectedCollectionId(col.id)}
-                  className={`relative shrink-0 border px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] transition-colors ${
+                  className={`shrink-0 border px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] transition-colors active:scale-95 ${
                     active
-                      ? "border-primary text-white"
+                      ? "border-primary bg-primary text-white"
                       : "border-[var(--border-hairline)] bg-bg text-ink/80 hover:border-primary/60 hover:text-ink"
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="catalogCollectionPill"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 30,
-                      }}
-                      className="absolute inset-0 bg-primary"
-                    />
-                  )}
-                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1.5">
                     <span>{locale === "vi" ? col.nameVi : col.nameEn}</span>
                     <span className="font-mono text-[10px] opacity-75 tabular-data">
                       ({count})
                     </span>
                   </span>
-                </motion.button>
+                </button>
               );
             })}
           </div>
@@ -370,7 +337,7 @@ function CollectionsCatalogContent() {
           </div>
         )}
 
-        {/* Product List / Grid */}
+        {/* Clean Studio B2B Product Grid / List (Zero layout jank) */}
         {filteredProducts.length === 0 ? (
           <div className="mt-10 border border-dashed border-[var(--border-hairline)] bg-surface p-16 text-center">
             <p className="text-lg font-semibold text-ink">
@@ -379,158 +346,150 @@ function CollectionsCatalogContent() {
             <p className="mt-2 text-sm text-muted">{t.collections.emptySub}</p>
           </div>
         ) : (
-          <motion.div
-            layout
+          <div
             className={
               viewMode === "grid"
                 ? "mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
                 : "mt-8 flex flex-col gap-4"
             }
           >
-            <AnimatePresence mode="popLayout">
-              {filteredProducts.map((product, index) => {
-                const isAdded = inCartIds.has(product.id);
-                const title =
-                  locale === "en" && product.nameEn
-                    ? product.nameEn
-                    : product.name;
-                const desc =
-                  locale === "en" && product.descriptionEn
-                    ? product.descriptionEn
-                    : product.description;
-                const photoCount = 1 + (product.gallery?.length ?? 0);
+            {filteredProducts.map((product) => {
+              const isAdded = inCartIds.has(product.id);
+              const title =
+                locale === "en" && product.nameEn
+                  ? product.nameEn
+                  : product.name;
+              const desc =
+                locale === "en" && product.descriptionEn
+                  ? product.descriptionEn
+                  : product.description;
+              const photoCount = 1 + (product.gallery?.length ?? 0);
 
-                return (
-                  <motion.article
-                    key={product.id}
-                    layout
-                    initial={{ opacity: 0, y: 18 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.97 }}
-                    transition={{
-                      duration: 0.35,
-                      delay: Math.min(index * 0.03, 0.2),
-                    }}
-                    className={`group overflow-hidden border border-[var(--border-hairline)] bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/70 hover:shadow-xl ${
+              return (
+                <article
+                  key={product.id}
+                  className={`group overflow-hidden border border-[var(--border-hairline)] bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-lg ${
+                    viewMode === "list"
+                      ? "flex flex-col sm:flex-row"
+                      : "flex flex-col"
+                  }`}
+                >
+                  {/* Unobstructed Studio Product Image */}
+                  <Link
+                    href={`/products/${product.id}`}
+                    className={`relative block overflow-hidden border-[var(--border-hairline)] bg-[var(--bg-surface)] ${
                       viewMode === "list"
-                        ? "flex flex-col sm:flex-row"
-                        : "flex flex-col"
+                        ? "aspect-[16/10] border-b sm:aspect-auto sm:w-64 sm:shrink-0 sm:border-b-0 sm:border-r"
+                        : "aspect-[4/3] border-b"
                     }`}
                   >
+                    <img
+                      src={product.imageUrl || "/images/prod-coffee.jpg"}
+                      alt={title}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                    {photoCount > 1 && (
+                      <span className="absolute right-3 top-3 border border-[var(--border-hairline)] bg-surface/95 px-2 py-0.5 font-mono text-[10px] font-bold text-ink tabular-data">
+                        {photoCount} ảnh
+                      </span>
+                    )}
+                  </Link>
+
+                  {/* Structured B2B Spec Body */}
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <div className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-[0.14em]">
+                      <span className="truncate text-accent">
+                        {getColName(product.collectionId)}
+                      </span>
+                      {product.specs?.hsCode && (
+                        <span className="shrink-0 font-mono text-muted tabular-data">
+                          HS {product.specs.hsCode}
+                        </span>
+                      )}
+                    </div>
+
                     <Link
                       href={`/products/${product.id}`}
-                      className={`relative block overflow-hidden bg-ink/5 ${
-                        viewMode === "list"
-                          ? "aspect-[16/10] sm:aspect-auto sm:w-64 sm:shrink-0"
-                          : "aspect-[4/3]"
-                      }`}
+                      className="mt-2 block text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-accent"
                     >
-                      <img
-                        src={product.imageUrl || "/images/prod-coffee.jpg"}
-                        alt={title}
-                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
-                      <div className="absolute left-3.5 right-3.5 top-3.5 flex items-center justify-between gap-2">
-                        <span className="border border-white/25 bg-black/50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
-                          {getColName(product.collectionId)}
-                        </span>
-                        {photoCount > 1 && (
-                          <span className="bg-black/60 px-2 py-0.5 font-mono text-[10px] text-white">
-                            {photoCount} ảnh
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="absolute bottom-3 left-3.5">
-                        <span className="inline-flex items-center gap-1.5 bg-black/65 px-2.5 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-sm tabular-data">
-                          <Scale className="h-3 w-3 text-accent" />
-                          {t.collections.moq}: {product.moq}
-                        </span>
-                      </div>
+                      {title}
                     </Link>
 
-                    <div className="flex flex-1 flex-col p-6">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
-                          <MapPin className="h-3.5 w-3.5" />
-                          <span>{product.origin}</span>
+                    <p className="mt-1.5 flex items-center gap-1.5 text-xs text-muted">
+                      <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" />
+                      <span>{product.origin}</span>
+                    </p>
+
+                    <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-muted sm:text-sm">
+                      {desc}
+                    </p>
+
+                    {/* Structured Hairline Specs */}
+                    <div className="mt-4 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] text-xs">
+                      <div className="flex items-center justify-between gap-2 py-2">
+                        <span className="text-muted">{t.collections.moq}</span>
+                        <span className="font-mono font-semibold text-ink tabular-data">
+                          {product.moq}
                         </span>
-                        {product.specs?.hsCode && (
-                          <span className="font-mono text-[11px] text-muted tabular-data">
-                            HS: {product.specs.hsCode}
-                          </span>
-                        )}
                       </div>
-
-                      <Link
-                        href={`/products/${product.id}`}
-                        className="mt-2 block text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-accent"
-                      >
-                        {title}
-                      </Link>
-
-                      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
-                        {desc}
-                      </p>
-
-                      <div className="mt-4 flex items-start gap-2 border-l-2 border-accent/60 bg-bg px-3 py-2.5 text-xs text-ink/85">
-                        <Package className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-                        <span className="line-clamp-2">
-                          <strong>{t.collections.packaging}:</strong>{" "}
+                      <div className="flex items-center justify-between gap-2 py-2">
+                        <span className="inline-flex shrink-0 items-center gap-1 text-muted">
+                          <Package className="h-3 w-3 text-primary" />
+                          {t.collections.packaging}
+                        </span>
+                        <span className="truncate text-right text-ink">
                           {product.packagingSpec}
                         </span>
                       </div>
+                    </div>
 
-                      <div className="mt-auto pt-4">
-                        <div className="border-t border-[var(--border-hairline)] pt-3 text-xs font-semibold text-primary">
-                          {product.priceLabel}
-                        </div>
+                    <div className="mt-auto pt-4">
+                      <p className="text-xs font-semibold text-primary">
+                        {product.priceLabel}
+                      </p>
 
-                        <div className="mt-3.5 grid grid-cols-2 gap-2.5">
-                          <Link
-                            href={`/products/${product.id}`}
-                            className="inline-flex items-center justify-center gap-1.5 border border-[var(--border-hairline)] bg-bg px-3 py-2.5 text-[11px] font-bold uppercase tracking-wider text-ink transition-colors hover:border-accent hover:text-accent"
-                          >
-                            <span>{t.collections.viewDetails}</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" />
-                          </Link>
+                      <div className="mt-3 grid grid-cols-2 gap-2.5">
+                        <Link
+                          href={`/products/${product.id}`}
+                          className="inline-flex items-center justify-center gap-1.5 border border-[var(--border-hairline)] bg-bg px-3 py-2.5 text-[11px] font-bold uppercase tracking-wider text-ink transition-colors hover:border-accent hover:text-accent"
+                        >
+                          <span>{t.collections.viewDetails}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </Link>
 
-                          <motion.button
-                            type="button"
-                            whileHover={{ y: -1 }}
-                            whileTap={{ scale: 0.96 }}
-                            onClick={() => addToCart(product.id)}
-                            className={`btn-shimmer inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-[11px] font-bold uppercase tracking-wider transition-all ${
-                              isAdded ? "bg-accent" : "bg-primary"
-                            }`}
-                            style={{
-                              color: isAdded
-                                ? "var(--accent-fg)"
-                                : "var(--primary-fg)",
-                            }}
-                          >
-                            {isAdded ? (
-                              <>
-                                <Check className="h-3.5 w-3.5" />
-                                <span>{t.collections.added}</span>
-                              </>
-                            ) : (
-                              <>
-                                <Plus className="h-3.5 w-3.5" />
-                                <span>{t.collections.addToCart}</span>
-                              </>
-                            )}
-                          </motion.button>
-                        </div>
+                        <button
+                          type="button"
+                          onClick={() => addToCart(product.id)}
+                          className={`btn-shimmer inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-[11px] font-bold uppercase tracking-wider transition-transform active:scale-95 ${
+                            isAdded ? "bg-accent" : "bg-primary"
+                          }`}
+                          style={{
+                            color: isAdded
+                              ? "var(--accent-fg)"
+                              : "var(--primary-fg)",
+                          }}
+                        >
+                          {isAdded ? (
+                            <>
+                              <Check className="h-3.5 w-3.5" />
+                              <span>{t.collections.added}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Plus className="h-3.5 w-3.5" />
+                              <span>{t.collections.addToCart}</span>
+                            </>
+                          )}
+                        </button>
                       </div>
                     </div>
-                  </motion.article>
-                );
-              })}
-            </AnimatePresence>
-          </motion.div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         )}
       </main>
 

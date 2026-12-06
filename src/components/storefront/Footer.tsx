@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useSiteConfig } from "@/context/SiteConfigContext";
 import { getText } from "@/data/i18n";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 
 export function Footer() {
   const { config, locale, setCartOpen } = useSiteConfig();
@@ -91,33 +92,18 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand Column */}
           <div className="md:col-span-5">
-            <div className="flex items-center gap-3.5">
-              {brand.logoUrl ? (
-                <img
-                  src={brand.logoUrl}
-                  alt={brand.name}
-                  className="h-10 w-10 object-cover ring-1 ring-white/20"
-                />
-              ) : (
-                <div className="flex h-10 w-10 items-center justify-center border border-accent bg-accent/15 text-xs font-extrabold tracking-widest text-accent">
-                  SI
-                </div>
-              )}
-              <div>
-                <p className="text-sm font-bold uppercase tracking-[0.14em] text-white">
-                  {brand.name}
-                </p>
-                <span className="mt-0.5 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-accent">
-                  {brand.mode === "company" ? (
-                    <Building2 className="h-3 w-3" />
-                  ) : (
-                    <UserCheck className="h-3 w-3" />
-                  )}
-                  {brand.mode === "company"
-                    ? t.footer.modeCompany
-                    : t.footer.modePersonal}
-                </span>
-              </div>
+            <BrandLogo variant="light" />
+            <div className="mt-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-accent">
+                {brand.mode === "company" ? (
+                  <Building2 className="h-3 w-3" />
+                ) : (
+                  <UserCheck className="h-3 w-3" />
+                )}
+                {brand.mode === "company"
+                  ? t.footer.modeCompany
+                  : t.footer.modePersonal}
+              </span>
             </div>
 
             <p className="mt-5 max-w-md text-sm leading-relaxed text-white/70">

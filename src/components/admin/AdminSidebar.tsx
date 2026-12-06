@@ -69,10 +69,18 @@ export function AdminSidebar({
     >
       <div className="flex h-16 items-center justify-between border-b border-slate-200 px-4">
         <div className="flex items-center gap-2.5 overflow-hidden">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-emerald-950 text-xs font-extrabold tracking-widest text-amber-400">
-            SI
-          </div>
-          {!collapsed && (
+          {config.brand.logoUrl ? (
+            <img
+              src={config.brand.logoUrl}
+              alt={config.brand.name}
+              className="h-8 max-w-[120px] shrink-0 object-contain"
+            />
+          ) : (
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-800/20 bg-emerald-950/5 text-emerald-900">
+              <Layers className="h-4 w-4" />
+            </div>
+          )}
+          {!collapsed && !config.brand.logoUrl && (
             <div className="min-w-0">
               <p className="truncate text-xs font-bold uppercase tracking-wider text-slate-900">
                 {config.brand.shortName}

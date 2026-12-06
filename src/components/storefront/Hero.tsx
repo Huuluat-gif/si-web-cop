@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import React from "react";
+import Link from "next/link";
+import { motion } from "framer-motion";
 import { ArrowRight, ArrowDown, FileText } from "lucide-react";
 import { useSiteConfig } from "@/context/SiteConfigContext";
 import { getText } from "@/data/i18n";
@@ -9,16 +10,6 @@ import { getText } from "@/data/i18n";
 export function Hero() {
   const { config, locale, setCartOpen } = useSiteConfig();
   const t = getText(locale);
-  const heroRef = useRef<HTMLElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.03, 1.12]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.25]);
 
   const headline =
     locale === "vi" ? config.brand.heroHeadlineVi : config.brand.heroHeadlineEn;
@@ -28,100 +19,83 @@ export function Hero() {
   return (
     <section
       id="top"
-      ref={heroRef}
-      className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#0D1310] text-white"
+      className="relative flex min-h-[92vh] flex-col justify-between overflow-hidden bg-[#111512] text-white"
     >
-      {/* Full-Bleed Architectural Parallax Image */}
-      <motion.div
-        style={{ y: bgY, scale: bgScale }}
-        className="pointer-events-none absolute inset-0"
-      >
+      {/* Clean GPU-friendly static full-bleed editorial image (zero scroll jank) */}
+      <div className="pointer-events-none absolute inset-0">
         <img
           src={config.brand.heroImageUrl || "/images/hero-agri.jpg"}
           alt={config.brand.name}
+          fetchPriority="high"
           className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-[#0D1310]/95" />
-      </motion.div>
-
-      {/* Subtle Architectural Hairline Grid Overlay */}
-      <div className="pointer-events-none absolute inset-0 mx-auto max-w-7xl border-x border-white/10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-[#111512]/90" />
+      </div>
 
       {/* Main Content */}
-      <motion.div
-        style={{ opacity: contentOpacity }}
-        className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pt-32 pb-16 sm:px-6 lg:px-8"
-      >
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pt-32 pb-16 sm:px-6 lg:px-8">
         <div className="max-w-4xl">
-          {/* Eyebrow Line */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
             className="flex items-center gap-4"
           >
-            <span className="h-[1px] w-12 bg-accent" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.26em] text-accent sm:text-xs">
+            <span className="h-[1px] w-10 bg-accent" />
+            <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-accent sm:text-xs">
               {config.brand.name}
             </span>
           </motion.div>
 
-          {/* Architectural Display Headline */}
           <motion.h1
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-7 text-3xl font-semibold leading-[1.14] tracking-[-0.02em] text-white sm:text-5xl lg:text-[62px]"
+            transition={{ duration: 0.55, delay: 0.08 }}
+            className="mt-6 text-3xl font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-5xl lg:text-[60px]"
           >
             {headline}
           </motion.h1>
 
-          {/* Subtitle */}
           <motion.p
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.22 }}
-            className="mt-7 max-w-2xl border-l-2 border-accent/70 pl-5 text-sm font-light leading-relaxed text-white/80 sm:text-base lg:text-lg"
+            transition={{ duration: 0.55, delay: 0.16 }}
+            className="mt-6 max-w-2xl border-l-2 border-accent pl-5 text-sm font-light leading-relaxed text-white/85 sm:text-base lg:text-lg"
           >
             {subtitle}
           </motion.p>
 
-          {/* Sharp Architectural CTAs */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.34 }}
-            className="mt-10 flex flex-wrap items-center gap-4"
+            transition={{ duration: 0.5, delay: 0.24 }}
+            className="mt-9 flex flex-wrap items-center gap-4"
           >
-            <motion.a
-              href="#collections"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              className="btn-shimmer group inline-flex items-center gap-3 bg-accent px-8 py-4 text-xs font-bold uppercase tracking-[0.18em] shadow-xl transition-all"
+            <Link
+              href="/collections"
+              className="btn-shimmer group inline-flex items-center gap-3 bg-accent px-8 py-4 text-xs font-bold uppercase tracking-[0.18em] shadow-lg transition-transform active:scale-[0.98]"
               style={{ color: "var(--accent-fg)" }}
             >
               <span>{t.hero.ctaPrimary}</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </motion.a>
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </Link>
 
-            <motion.button
+            <button
               type="button"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.97 }}
               onClick={() => setCartOpen(true)}
-              className="inline-flex items-center gap-3 border border-white/35 bg-white/5 px-8 py-4 text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm transition-colors hover:border-accent hover:bg-white/15"
+              className="inline-flex items-center gap-3 border border-white/40 bg-black/25 px-8 py-4 text-xs font-bold uppercase tracking-[0.18em] text-white transition-colors hover:border-accent hover:bg-black/45 active:scale-[0.98]"
             >
               <FileText className="h-4 w-4 text-accent" />
               <span>{t.hero.ctaSecondary}</span>
-            </motion.button>
+            </button>
           </motion.div>
         </div>
-      </motion.div>
+      </div>
 
       {/* Bottom Architectural Bar */}
-      <div className="relative z-10 border-t border-white/15 bg-black/30 backdrop-blur-sm">
+      <div className="relative z-10 border-t border-white/15 bg-black/45">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-6 text-[11px] uppercase tracking-[0.18em] text-white/65">
+          <div className="flex items-center gap-6 text-[11px] uppercase tracking-[0.18em] text-white/70">
             <span>GlobalG.A.P</span>
             <span className="hidden sm:inline">•</span>
             <span className="hidden sm:inline">ISO 22000</span>
@@ -131,10 +105,10 @@ export function Hero() {
 
           <a
             href="#featured"
-            className="group inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80 transition-colors hover:text-accent"
+            className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85 transition-colors hover:text-accent"
           >
             <span>{t.hero.scrollLabel}</span>
-            <ArrowDown className="h-3.5 w-3.5 animate-bounce text-accent" />
+            <ArrowDown className="h-3.5 w-3.5 text-accent" />
           </a>
         </div>
       </div>

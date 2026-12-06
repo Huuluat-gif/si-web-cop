@@ -2,8 +2,7 @@
 
 import React, { useMemo } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowUpRight, Plus, Check, MapPin, Scale } from "lucide-react";
+import { ArrowUpRight, Plus, Check, MapPin } from "lucide-react";
 import { useSiteConfig } from "@/context/SiteConfigContext";
 import { getText } from "@/data/i18n";
 
@@ -30,15 +29,10 @@ export function FeaturedProducts() {
   };
 
   return (
-    <section id="featured" className="scroll-mt-20 py-24 sm:py-32">
+    <section id="featured" className="scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col justify-between gap-6 border-b border-[var(--border-hairline)] pb-8 lg:flex-row lg:items-end"
-        >
+        {/* Clean Editorial Header */}
+        <div className="flex flex-col justify-between gap-6 border-b border-[var(--border-hairline)] pb-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-10 bg-accent" />
@@ -46,142 +40,131 @@ export function FeaturedProducts() {
                 {t.featured.eyebrow}
               </span>
             </div>
-            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-4xl lg:text-[42px]">
+            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-4xl">
               {t.featured.title}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+            <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
               {t.featured.subtitle}
             </p>
           </div>
 
           <Link
             href="/collections"
-            className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primary transition-colors hover:text-accent"
+            className="group inline-flex items-center gap-2 border border-[var(--border-hairline)] bg-surface px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-ink transition-colors hover:border-accent hover:text-accent"
           >
             <span>{t.featured.viewAll}</span>
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="h-4 w-4 text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
-        </motion.div>
+        </div>
 
-        {/* Asymmetric Editorial Gallery Grid — Links directly to /products/[id] */}
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-12">
+        {/* Clean Studio B2B 4-Column Product Grid (No dark overlays covering product photography) */}
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {featuredList.map((product, idx) => {
-            const isHeroCard = idx === 0;
             const isAdded = inCartIds.has(product.id);
             const title =
               locale === "en" && product.nameEn ? product.nameEn : product.name;
             const colName = getCollectionName(product.collectionId);
 
             return (
-              <motion.article
+              <article
                 key={product.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{
-                  duration: 0.6,
-                  delay: idx * 0.1,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className={`group relative flex flex-col overflow-hidden border border-[var(--border-hairline)] bg-surface transition-all duration-500 hover:border-accent hover:shadow-xl ${
-                  isHeroCard
-                    ? "lg:col-span-7 lg:row-span-2"
-                    : idx === 1
-                    ? "lg:col-span-5"
-                    : idx === 2
-                    ? "lg:col-span-5"
-                    : "lg:col-span-12"
-                }`}
+                className="group flex flex-col border border-[var(--border-hairline)] bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-lg"
               >
-                <div
-                  className={`relative overflow-hidden bg-ink/5 ${
-                    isHeroCard
-                      ? "aspect-[4/3] lg:h-full lg:min-h-[520px]"
-                      : idx === 3
-                      ? "aspect-[21/9]"
-                      : "aspect-[16/10]"
-                  }`}
+                {/* Unobstructed Studio Product Photo */}
+                <Link
+                  href={`/products/${product.id}`}
+                  className="relative block aspect-[4/3] overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]"
                 >
+                  <img
+                    src={product.imageUrl || "/images/prod-coffee.jpg"}
+                    alt={title}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                  <span className="absolute left-3 top-3 border border-[var(--border-hairline)] bg-surface/95 px-2 py-0.5 font-mono text-[10px] font-bold text-ink tabular-data">
+                    0{idx + 1}
+                  </span>
+                </Link>
+
+                {/* Crisp Architectural Spec Card Body */}
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-[0.14em]">
+                    <span className="truncate text-accent">{colName}</span>
+                    {product.specs?.hsCode && (
+                      <span className="shrink-0 font-mono text-muted tabular-data">
+                        HS {product.specs.hsCode}
+                      </span>
+                    )}
+                  </div>
+
                   <Link
                     href={`/products/${product.id}`}
-                    className="block h-full w-full"
+                    className="mt-2 line-clamp-2 text-base font-semibold leading-snug text-ink transition-colors group-hover:text-accent"
                   >
-                    <img
-                      src={product.imageUrl || "/images/prod-coffee.jpg"}
-                      alt={title}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent transition-opacity duration-500 group-hover:from-black/90" />
+                    {title}
                   </Link>
 
-                  <div className="pointer-events-none absolute left-5 right-5 top-5 flex items-center justify-between">
-                    <span className="border border-white/25 bg-black/45 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
-                      {colName}
-                    </span>
-                    <span className="font-mono text-xs font-bold text-accent tabular-data">
-                      0{idx + 1}
-                    </span>
-                  </div>
+                  <p className="mt-2 flex items-center gap-1.5 text-xs text-muted">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" />
+                    <span className="truncate">{product.origin}</span>
+                  </p>
 
-                  <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-7">
-                    <div className="flex flex-wrap items-center gap-4 text-[11px] uppercase tracking-[0.14em] text-white/75">
-                      <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-accent" />
-                        {product.origin}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 tabular-data">
-                        <Scale className="h-3.5 w-3.5 text-accent" />
-                        MOQ: {product.moq}
+                  {/* Structured Hairline Spec Rows */}
+                  <div className="mt-4 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] text-xs">
+                    <div className="flex items-center justify-between gap-2 py-2">
+                      <span className="text-muted">MOQ</span>
+                      <span className="truncate font-mono font-semibold text-ink tabular-data">
+                        {product.moq}
                       </span>
                     </div>
+                    <div className="flex items-center justify-between gap-2 py-2">
+                      <span className="shrink-0 text-muted">
+                        {locale === "vi" ? "Báo giá" : "Pricing"}
+                      </span>
+                      <span className="truncate font-semibold text-primary">
+                        {product.priceLabel.split("—")[0].trim()}
+                      </span>
+                    </div>
+                  </div>
 
-                    <Link href={`/products/${product.id}`}>
-                      <h3
-                        className={`mt-2.5 font-semibold leading-snug text-white transition-colors group-hover:text-accent ${
-                          isHeroCard
-                            ? "text-2xl sm:text-3xl"
-                            : "text-lg sm:text-xl"
-                        }`}
-                      >
-                        {title}
-                      </h3>
+                  {/* Clean Action Footer */}
+                  <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
+                    <Link
+                      href={`/products/${product.id}`}
+                      className="inline-flex items-center justify-center gap-1 border border-[var(--border-hairline)] bg-bg py-2.5 text-[11px] font-bold uppercase tracking-wider text-ink transition-colors hover:border-accent hover:text-accent"
+                    >
+                      <span>{t.featured.viewDetails}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
                     </Link>
 
-                    <div className="mt-4 flex items-center gap-3 pt-2">
-                      <Link
-                        href={`/products/${product.id}`}
-                        className="inline-flex items-center gap-1.5 border border-white/35 bg-white/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition-colors hover:border-accent hover:bg-accent"
-                      >
-                        <span>{t.featured.viewDetails}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
-
-                      <motion.button
-                        type="button"
-                        whileTap={{ scale: 0.95 }}
-                        onClick={() => addToCart(product.id)}
-                        className={`inline-flex items-center gap-1.5 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] transition-colors ${
-                          isAdded
-                            ? "bg-emerald-700 text-white"
-                            : "bg-accent text-white hover:opacity-90"
-                        }`}
-                      >
-                        {isAdded ? (
-                          <>
-                            <Check className="h-3.5 w-3.5" />
-                            <span>{t.featured.added}</span>
-                          </>
-                        ) : (
-                          <>
-                            <Plus className="h-3.5 w-3.5" />
-                            <span>{t.featured.addToCart}</span>
-                          </>
-                        )}
-                      </motion.button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => addToCart(product.id)}
+                      className={`inline-flex items-center justify-center gap-1 py-2.5 text-[11px] font-bold uppercase tracking-wider transition-transform active:scale-95 ${
+                        isAdded ? "bg-accent" : "bg-primary hover:opacity-95"
+                      }`}
+                      style={{
+                        color: isAdded
+                          ? "var(--accent-fg)"
+                          : "var(--primary-fg)",
+                      }}
+                    >
+                      {isAdded ? (
+                        <>
+                          <Check className="h-3.5 w-3.5" />
+                          <span>{t.featured.added}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Plus className="h-3.5 w-3.5" />
+                          <span>{t.featured.addToCart}</span>
+                        </>
+                      )}
+                    </button>
                   </div>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </div>
