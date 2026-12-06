@@ -202,6 +202,26 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
     }
   },
   {
+    "id": "cat-coconut-milk",
+    "name": "Coconut Milk",
+    "nameEn": "Coconut Milk",
+    "collectionId": "col-coconut",
+    "origin": "Ben Tre, Vietnam",
+    "packagingSpec": "400ml Cans / 1L Tetra Pak / 200kg Aseptic Drum",
+    "moq": "1 x 20ft FCL",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-coconut.jpg",
+    "description": "Rich creamy export coconut milk (17%–22% fat) UHT sterilized for culinary and beverage lines.",
+    "descriptionEn": "Rich creamy export coconut milk (17%–22% fat) UHT sterilized for culinary and beverage lines.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "2009.89",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
     "id": "cat-coconut-milk-powder",
     "name": "Coconut Milk Powder",
     "nameEn": "Coconut Milk Powder",
@@ -218,6 +238,26 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
       "moisture": "Export Standard",
       "shelfLife": "12–24 months",
       "hsCode": "2106.90",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-coconut-shell-bird-nest-with-screw-hook",
+    "name": "Coconut Shell Bird Nest with Screw Hook",
+    "nameEn": "Coconut Shell Bird Nest with Screw Hook",
+    "collectionId": "col-coconut",
+    "origin": "Ben Tre, Vietnam",
+    "packagingSpec": "Export Master Carton",
+    "moq": "1,000 pcs",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-coconut.jpg",
+    "description": "Handcrafted natural coconut shell bird house with metal screw hook for gardens and outdoor decor.",
+    "descriptionEn": "Handcrafted natural coconut shell bird house with metal screw hook for gardens and outdoor decor.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "4421.99",
       "portOfLoading": "Cat Lai / Hai Phong Port"
     }
   },
@@ -378,6 +418,26 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
       "moisture": "Export Standard",
       "shelfLife": "12–24 months",
       "hsCode": "0811.90",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-fresh-banana-leaves",
+    "name": "Fresh Banana Leaves",
+    "nameEn": "Fresh Banana Leaves",
+    "collectionId": "col-eco-friendly",
+    "origin": "Vietnam",
+    "packagingSpec": "500g / 1kg Vacuum Packs — 10kg Carton",
+    "moq": "1 MT (Air / Reefer)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-eco-friendly.jpg",
+    "description": "Cleaned, trimmed natural green banana leaves (fresh or frozen) for eco food wrapping & restaurants.",
+    "descriptionEn": "Cleaned, trimmed natural green banana leaves (fresh or frozen) for eco food wrapping & restaurants.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "36 months",
+      "hsCode": "1404.90",
       "portOfLoading": "Cat Lai / Hai Phong Port"
     }
   },
@@ -882,6 +942,26 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
     }
   },
   {
+    "id": "cat-frozen-ginger",
+    "name": "Frozen Ginger",
+    "nameEn": "Frozen Ginger",
+    "collectionId": "col-frozen-fruit-veg",
+    "origin": "Vietnam",
+    "packagingSpec": "10kg Bulk Carton (-18°C)",
+    "moq": "1 x 20ft Reefer",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-frozen-veg.jpg",
+    "description": "Peeled whole, sliced, or pureed IQF frozen Vietnamese ginger for food processors and retail.",
+    "descriptionEn": "Peeled whole, sliced, or pureed IQF frozen Vietnamese ginger for food processors and retail.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "0710.80",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
     "id": "cat-frozen-lemongrass",
     "name": "Frozen Lemongrass",
     "nameEn": "Frozen Lemongrass",
@@ -1042,6 +1122,46 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
     }
   },
   {
+    "id": "cat-crispy-dried-jackfruit",
+    "name": "Crispy Dried Jackfruit",
+    "nameEn": "Crispy Dried Jackfruit",
+    "collectionId": "col-dried-fruit-veg",
+    "origin": "Vietnam",
+    "packagingSpec": "5kg Bulk Carton or 100g–500g OEM Bags",
+    "moq": "1 MT (LCL / Air)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-dried-fruit.jpg",
+    "description": "Crunchy vacuum-fried ripe Vietnamese jackfruit chips with rich tropical aroma.",
+    "descriptionEn": "Crunchy vacuum-fried ripe Vietnamese jackfruit chips with rich tropical aroma.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "2008.99",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-soft-dried-bananas",
+    "name": "Soft-Dried Bananas",
+    "nameEn": "Soft-Dried Bananas",
+    "collectionId": "col-dried-fruit-veg",
+    "origin": "Vietnam",
+    "packagingSpec": "10kg Bulk Carton or OEM Zip Pouches",
+    "moq": "1 MT (LCL / Air)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-dried-fruit.jpg",
+    "description": "Naturally sweet whole and sliced soft-dried Siamese bananas, no added sugar.",
+    "descriptionEn": "Naturally sweet whole and sliced soft-dried Siamese bananas, no added sugar.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "0803.90",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
     "id": "cat-dried-black-fungus-wood-ear",
     "name": "Dried Black Fungus (Wood Ear)",
     "nameEn": "Dried Black Fungus (Wood Ear)",
@@ -1058,6 +1178,46 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
       "moisture": "Export Standard",
       "shelfLife": "12–24 months",
       "hsCode": "0712.32",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-dragon-fruit",
+    "name": "Dried Dragon Fruit",
+    "nameEn": "Dried Dragon Fruit",
+    "collectionId": "col-dried-fruit-veg",
+    "origin": "Vietnam",
+    "packagingSpec": "10kg Bulk Carton or OEM Pouches",
+    "moq": "1 MT (LCL / Air)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-dried-fruit.jpg",
+    "description": "Low-temp soft-dried red and white dragon fruit rings retaining vibrant color and crunch seeds.",
+    "descriptionEn": "Low-temp soft-dried red and white dragon fruit rings retaining vibrant color and crunch seeds.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "0813.40",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-figs",
+    "name": "Dried Figs",
+    "nameEn": "Dried Figs",
+    "collectionId": "col-dried-fruit-veg",
+    "origin": "Vietnam",
+    "packagingSpec": "10kg PE-Lined Export Carton",
+    "moq": "1 MT (LCL / Air)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-dried-fruit.jpg",
+    "description": "Naturally dehydrated sliced and whole figs for healthy snacks, bakery, and herbal infusions.",
+    "descriptionEn": "Naturally dehydrated sliced and whole figs for healthy snacks, bakery, and herbal infusions.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "0804.20",
       "portOfLoading": "Cat Lai / Hai Phong Port"
     }
   },
@@ -1098,6 +1258,126 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
       "moisture": "Export Standard",
       "shelfLife": "12–24 months",
       "hsCode": "0813.40",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-lychee",
+    "name": "Dried Lychee",
+    "nameEn": "Dried Lychee",
+    "collectionId": "col-dried-fruit-veg",
+    "origin": "Vietnam",
+    "packagingSpec": "10kg / 20kg Export Cartons",
+    "moq": "2 MT (LCL / 20ft FCL)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-dried-fruit.jpg",
+    "description": "Whole-shell kiln-dried Vietnamese lychees with rich honey-sweet chewy flesh inside.",
+    "descriptionEn": "Whole-shell kiln-dried Vietnamese lychees with rich honey-sweet chewy flesh inside.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "0813.40",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-mango-slices",
+    "name": "Dried Mango Slices",
+    "nameEn": "Dried Mango Slices",
+    "collectionId": "col-dried-fruit-veg",
+    "origin": "Vietnam",
+    "packagingSpec": "10kg Bulk Carton or 100g–500g OEM Pouches",
+    "moq": "1 MT (LCL / Air)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-dried-fruit.jpg",
+    "description": "Best-selling soft-dried Vietnamese Cat Chu mango slices, no added sugar or low-sugar OEM options.",
+    "descriptionEn": "Best-selling soft-dried Vietnamese Cat Chu mango slices, no added sugar or low-sugar OEM options.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "0804.50",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-orange-slices",
+    "name": "Dried Orange Slices",
+    "nameEn": "Dried Orange Slices",
+    "collectionId": "col-dried-fruit-veg",
+    "origin": "Vietnam",
+    "packagingSpec": "5kg Moisture-Barrier Cartons",
+    "moq": "500 kg (Air / Sea LCL)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-dried-fruit.jpg",
+    "description": "Cold-dried whole cross-cut orange wheels for specialty tea blends, cocktails, and gourmet garnish.",
+    "descriptionEn": "Cold-dried whole cross-cut orange wheels for specialty tea blends, cocktails, and gourmet garnish.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "0813.40",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-passion-fruit",
+    "name": "Dried Passion Fruit",
+    "nameEn": "Dried Passion Fruit",
+    "collectionId": "col-dried-fruit-veg",
+    "origin": "Vietnam",
+    "packagingSpec": "10kg Bulk Carton / OEM Pouches",
+    "moq": "1 MT (LCL / Air)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-dried-fruit.jpg",
+    "description": "Tangy aromatic soft-dried passion fruit strips with bold tropical flavor.",
+    "descriptionEn": "Tangy aromatic soft-dried passion fruit strips with bold tropical flavor.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "0813.40",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-pineapple-rings",
+    "name": "Dried Pineapple Rings",
+    "nameEn": "Dried Pineapple Rings",
+    "collectionId": "col-dried-fruit-veg",
+    "origin": "Vietnam",
+    "packagingSpec": "10kg Bulk Carton / OEM Retail Pouches",
+    "moq": "1 MT (LCL / Air)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-dried-fruit.jpg",
+    "description": "Naturally sweet golden soft-dried pineapple rings and cores, sulfite-free options available.",
+    "descriptionEn": "Naturally sweet golden soft-dried pineapple rings and cores, sulfite-free options available.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "0804.30",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-pomelo-peel",
+    "name": "Dried Pomelo Peel",
+    "nameEn": "Dried Pomelo Peel",
+    "collectionId": "col-dried-fruit-veg",
+    "origin": "Vietnam",
+    "packagingSpec": "10kg Bulk Carton / OEM Packs",
+    "moq": "1 MT (LCL / Air)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-dried-fruit.jpg",
+    "description": "Aromatic candied and low-sugar dried green pomelo peel strips rich in natural citrus oils.",
+    "descriptionEn": "Aromatic candied and low-sugar dried green pomelo peel strips rich in natural citrus oils.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "2006.00",
       "portOfLoading": "Cat Lai / Hai Phong Port"
     }
   },
@@ -1302,6 +1582,26 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
     }
   },
   {
+    "id": "cat-dried-butterfly-pea-flowers",
+    "name": "Dried Butterfly Pea Flowers",
+    "nameEn": "Dried Butterfly Pea Flowers",
+    "collectionId": "col-herbs",
+    "origin": "Vietnam",
+    "packagingSpec": "5kg / 10kg Moisture-Safe Cartons",
+    "moq": "500 kg (Air / Sea LCL)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-herbs.jpg",
+    "description": "Vibrant blue sun-dried whole butterfly pea flowers (Clitoria ternatea) for natural colorants & teas.",
+    "descriptionEn": "Vibrant blue sun-dried whole butterfly pea flowers (Clitoria ternatea) for natural colorants & teas.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "1211.90",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
     "id": "cat-cascara-tea-coffee-cherry-husk",
     "name": "Cascara Tea (Coffee Cherry Husk)",
     "nameEn": "Cascara Tea (Coffee Cherry Husk)",
@@ -1322,6 +1622,26 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
     }
   },
   {
+    "id": "cat-celery-powder",
+    "name": "Celery Powder",
+    "nameEn": "Celery Powder",
+    "collectionId": "col-herbs",
+    "origin": "Vietnam",
+    "packagingSpec": "10kg / 20kg Foil Bags in Carton",
+    "moq": "500 kg (Air / Sea LCL)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-herbs.jpg",
+    "description": "Fine cold-dried green celery leaf & stalk powder (80–120 Mesh) for superfood smoothies & detox blends.",
+    "descriptionEn": "Fine cold-dried green celery leaf & stalk powder (80–120 Mesh) for superfood smoothies & detox blends.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "0712.90",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
     "id": "cat-cinnamon-essential-oil",
     "name": "Cinnamon Essential Oil",
     "nameEn": "Cinnamon Essential Oil",
@@ -1338,6 +1658,26 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
       "moisture": "Export Standard",
       "shelfLife": "12–24 months",
       "hsCode": "3301.29",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-bitter-melon-slices",
+    "name": "Dried Bitter Melon Slices",
+    "nameEn": "Dried Bitter Melon Slices",
+    "collectionId": "col-herbs",
+    "origin": "Vietnam",
+    "packagingSpec": "10kg PE-Lined Export Cartons",
+    "moq": "1 MT (LCL / Air)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-herbs.jpg",
+    "description": "Thinly sliced low-temp dried bitter melon for herbal infusion teas and wellness supplements.",
+    "descriptionEn": "Thinly sliced low-temp dried bitter melon for herbal infusion teas and wellness supplements.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "1211.90",
       "portOfLoading": "Cat Lai / Hai Phong Port"
     }
   },
@@ -1378,6 +1718,66 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
       "moisture": "Export Standard",
       "shelfLife": "12–24 months",
       "hsCode": "0813.40",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-green-tea-leaves",
+    "name": "Dried Green Tea Leaves",
+    "nameEn": "Dried Green Tea Leaves",
+    "collectionId": "col-herbs",
+    "origin": "Vietnam",
+    "packagingSpec": "25kg / 50kg Foil-Lined Paper Sacks",
+    "moq": "2 MT (LCL / 20ft FCL)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-herbs.jpg",
+    "description": "Thai Nguyen & Lam Dong dried green tea leaves (Whole Leaf / CTC / TBC) for global tea packers.",
+    "descriptionEn": "Thai Nguyen & Lam Dong dried green tea leaves (Whole Leaf / CTC / TBC) for global tea packers.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "0902.20",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-guava-leaves",
+    "name": "Dried Guava Leaves",
+    "nameEn": "Dried Guava Leaves",
+    "collectionId": "col-herbs",
+    "origin": "Vietnam",
+    "packagingSpec": "10kg / 15kg Export Cartons",
+    "moq": "1 MT (LCL / Air)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-herbs.jpg",
+    "description": "Hand-picked whole and tea-bag cut dried guava leaves rich in natural antioxidants.",
+    "descriptionEn": "Hand-picked whole and tea-bag cut dried guava leaves rich in natural antioxidants.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "1211.90",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-hibiscus-flowers",
+    "name": "Dried Hibiscus Flowers",
+    "nameEn": "Dried Hibiscus Flowers",
+    "collectionId": "col-herbs",
+    "origin": "Vietnam",
+    "packagingSpec": "10kg / 20kg Export Cartons",
+    "moq": "1 MT (LCL / 20ft FCL)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-herbs.jpg",
+    "description": "Deep crimson dried hibiscus calyces (Hibiscus sabdariffa) for iced teas, syrups, and botanical extracts.",
+    "descriptionEn": "Deep crimson dried hibiscus calyces (Hibiscus sabdariffa) for iced teas, syrups, and botanical extracts.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "1211.90",
       "portOfLoading": "Cat Lai / Hai Phong Port"
     }
   },
@@ -1442,6 +1842,46 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
     }
   },
   {
+    "id": "cat-dried-mint-leaves",
+    "name": "Dried Mint Leaves",
+    "nameEn": "Dried Mint Leaves",
+    "collectionId": "col-herbs",
+    "origin": "Vietnam",
+    "packagingSpec": "10kg / 15kg Moisture-Barrier Bags",
+    "moq": "1 MT (LCL / Air)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-herbs.jpg",
+    "description": "Crisp green dried peppermint and spearmint leaves rich in natural menthol oil.",
+    "descriptionEn": "Crisp green dried peppermint and spearmint leaves rich in natural menthol oil.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "1211.90",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-orange-peels",
+    "name": "Dried Orange Peels",
+    "nameEn": "Dried Orange Peels",
+    "collectionId": "col-herbs",
+    "origin": "Vietnam",
+    "packagingSpec": "15kg / 20kg PP-PE Bags",
+    "moq": "1 MT (LCL / 20ft FCL)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-herbs.jpg",
+    "description": "Sun-dried orange peel cuts and strips for spiced teas, craft brewing, and botanical extracts.",
+    "descriptionEn": "Sun-dried orange peel cuts and strips for spiced teas, craft brewing, and botanical extracts.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "0814.00",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
     "id": "cat-dried-papaya-leaves",
     "name": "Dried Papaya Leaves",
     "nameEn": "Dried Papaya Leaves",
@@ -1462,6 +1902,26 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
     }
   },
   {
+    "id": "cat-dried-rose-buds",
+    "name": "Dried Rose Buds",
+    "nameEn": "Dried Rose Buds",
+    "collectionId": "col-herbs",
+    "origin": "Vietnam",
+    "packagingSpec": "5kg / 10kg Cartons",
+    "moq": "500 kg (Air / Sea LCL)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-herbs.jpg",
+    "description": "Fragrant low-temp dried whole pink rose buds for floral teas, cosmetics, and potpourri.",
+    "descriptionEn": "Fragrant low-temp dried whole pink rose buds for floral teas, cosmetics, and potpourri.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "1211.90",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
     "id": "cat-dried-soursop-leaves",
     "name": "Dried Soursop Leaves",
     "nameEn": "Dried Soursop Leaves",
@@ -1473,6 +1933,46 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
     "imageUrl": "/images/catalog/cat-dried-soursop-leaves.png",
     "description": "Whole hand-sorted dried graviola (soursop) leaves, chemical-free for herbal wellness teas.",
     "descriptionEn": "Whole hand-sorted dried graviola (soursop) leaves, chemical-free for herbal wellness teas.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "1211.90",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-stevia-leaves",
+    "name": "Dried Stevia Leaves",
+    "nameEn": "Dried Stevia Leaves",
+    "collectionId": "col-herbs",
+    "origin": "Vietnam",
+    "packagingSpec": "15kg / 20kg PP-PE Bags",
+    "moq": "1 MT (LCL / 20ft FCL)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-herbs.jpg",
+    "description": "High-stevioside dried green stevia leaves (whole or cut) for natural zero-calorie sweetening.",
+    "descriptionEn": "High-stevioside dried green stevia leaves (whole or cut) for natural zero-calorie sweetening.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "1211.90",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-yellow-chrysanthemum",
+    "name": "Dried Yellow Chrysanthemum",
+    "nameEn": "Dried Yellow Chrysanthemum",
+    "collectionId": "col-herbs",
+    "origin": "Vietnam",
+    "packagingSpec": "5kg / 10kg Moisture-Safe Cartons",
+    "moq": "500 kg (Air / Sea LCL)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-herbs.jpg",
+    "description": "Golden whole dried chrysanthemum blossoms with delicate cooling floral aroma for herbal teas.",
+    "descriptionEn": "Golden whole dried chrysanthemum blossoms with delicate cooling floral aroma for herbal teas.",
     "featured": false,
     "specs": {
       "moisture": "Export Standard",
@@ -1642,6 +2142,66 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
     }
   },
   {
+    "id": "cat-moringa-leaf-powder",
+    "name": "Moringa Leaf Powder",
+    "nameEn": "Moringa Leaf Powder",
+    "collectionId": "col-herbs",
+    "origin": "Vietnam",
+    "packagingSpec": "10kg / 25kg Foil-Lined Bags",
+    "moq": "500 kg (Air / Sea LCL)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-herbs.jpg",
+    "description": "Vibrant green cold-milled organic moringa oleifera leaf powder (100 Mesh) rich in plant nutrients.",
+    "descriptionEn": "Vibrant green cold-milled organic moringa oleifera leaf powder (100 Mesh) rich in plant nutrients.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "1211.90",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-moringa-leaves",
+    "name": "Dried Moringa Leaves",
+    "nameEn": "Dried Moringa Leaves",
+    "collectionId": "col-herbs",
+    "origin": "Vietnam",
+    "packagingSpec": "10kg / 15kg Export Cartons",
+    "moq": "1 MT (LCL / Air)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-herbs.jpg",
+    "description": "Shade-dried whole and crushed moringa leaves preserving deep green chlorophyll and vitamins.",
+    "descriptionEn": "Shade-dried whole and crushed moringa leaves preserving deep green chlorophyll and vitamins.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "1211.90",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-pandan-leaves",
+    "name": "Dried Pandan Leaves",
+    "nameEn": "Dried Pandan Leaves",
+    "collectionId": "col-herbs",
+    "origin": "Vietnam",
+    "packagingSpec": "10kg Moisture-Barrier Cartons",
+    "moq": "1 MT (LCL / Air)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-herbs.jpg",
+    "description": "Aromatic low-temp dried pandan leaves (whole, cut, or powder) for tea, bakery, and natural flavoring.",
+    "descriptionEn": "Aromatic low-temp dried pandan leaves (whole, cut, or powder) for tea, bakery, and natural flavoring.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "1211.90",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
     "id": "cat-dried-perilla-leaves",
     "name": "Dried Perilla Leaves",
     "nameEn": "Dried Perilla Leaves",
@@ -1658,6 +2218,26 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
       "moisture": "Export Standard",
       "shelfLife": "12–24 months",
       "hsCode": "1211.90",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-pine-essential-oil",
+    "name": "Pine Essential Oil",
+    "nameEn": "Pine Essential Oil",
+    "collectionId": "col-herbs",
+    "origin": "Vietnam",
+    "packagingSpec": "25kg / 180kg Drums",
+    "moq": "50 kg (Air / Sea)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-herbs.jpg",
+    "description": "Pure distilled Vietnamese pine needle essential oil for fragrances, aromatherapy, and eco cleaners.",
+    "descriptionEn": "Pure distilled Vietnamese pine needle essential oil for fragrances, aromatherapy, and eco cleaners.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "3301.29",
       "portOfLoading": "Cat Lai / Hai Phong Port"
     }
   },
@@ -1693,6 +2273,46 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
     "imageUrl": "/images/catalog/cat-polyscias-fruticosa-roots-dinh-lang.webp",
     "description": "Sliced dried Vietnamese Polyscias fruticosa herbal roots rich in natural saponins for botanical extracts.",
     "descriptionEn": "Sliced dried Vietnamese Polyscias fruticosa herbal roots rich in natural saponins for botanical extracts.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "1211.90",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-rosemary-leaves",
+    "name": "Dried Rosemary Leaves",
+    "nameEn": "Dried Rosemary Leaves",
+    "collectionId": "col-herbs",
+    "origin": "Vietnam",
+    "packagingSpec": "10kg / 15kg Cartons",
+    "moq": "1 MT (LCL / Air)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-herbs.jpg",
+    "description": "Highland-grown dried rosemary needles with crisp piney aroma for culinary and extraction use.",
+    "descriptionEn": "Highland-grown dried rosemary needles with crisp piney aroma for culinary and extraction use.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "1211.90",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-sophora-japonica-flower-buds",
+    "name": "Dried Sophora Japonica Flower Buds",
+    "nameEn": "Dried Sophora Japonica Flower Buds",
+    "collectionId": "col-herbs",
+    "origin": "Vietnam",
+    "packagingSpec": "25kg PP-PE Bags",
+    "moq": "2 MT (LCL / 20ft FCL)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-herbs.jpg",
+    "description": "High-rutin (>= 20%) dried Sophora japonica (Hoa Hoe) buds for pharmaceutical extraction & herbal tea.",
+    "descriptionEn": "High-rutin (>= 20%) dried Sophora japonica (Hoa Hoe) buds for pharmaceutical extraction & herbal tea.",
     "featured": false,
     "specs": {
       "moisture": "Export Standard",
@@ -2002,6 +2622,26 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
     }
   },
   {
+    "id": "cat-rattan-serving-tray",
+    "name": "Rattan Serving Tray",
+    "nameEn": "Rattan Serving Tray",
+    "collectionId": "col-rattan",
+    "origin": "Vietnam",
+    "packagingSpec": "Nested Sets in 5-Ply Cartons",
+    "moq": "500 pcs",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-rattan.jpg",
+    "description": "Round and rectangular woven rattan serving trays with handles, food-safe natural finish.",
+    "descriptionEn": "Round and rectangular woven rattan serving trays with handles, food-safe natural finish.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "36 months",
+      "hsCode": "4602.12",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
     "id": "cat-natural-rattan-cane-webbing-roll",
     "name": "Natural Rattan Cane Webbing Roll",
     "nameEn": "Natural Rattan Cane Webbing Roll",
@@ -2042,6 +2682,46 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
     }
   },
   {
+    "id": "cat-dried-gracilaria-powder-agar-powder",
+    "name": "Dried Gracilaria Powder (Agar Powder)",
+    "nameEn": "Dried Gracilaria Powder (Agar Powder)",
+    "collectionId": "col-seaweed",
+    "origin": "Khanh Hoa & Ninh Thuan, Vietnam",
+    "packagingSpec": "25kg PE-Lined Kraft / PP Bags",
+    "moq": "2 MT (LCL / 20ft FCL)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-seaweed.jpg",
+    "description": "Sun-dried finely milled Gracilaria agar powder (Moisture <=10%, Impurity <=3%) for food & gelling.",
+    "descriptionEn": "Sun-dried finely milled Gracilaria agar powder (Moisture <=10%, Impurity <=3%) for food & gelling.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "1302.31",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-gracilaria-seaweed",
+    "name": "Dried Gracilaria Seaweed",
+    "nameEn": "Dried Gracilaria Seaweed",
+    "collectionId": "col-seaweed",
+    "origin": "Khanh Hoa & Ninh Thuan, Vietnam",
+    "packagingSpec": "50kg Pressed Bales",
+    "moq": "10 MT (1 x 20ft FCL)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-seaweed.jpg",
+    "description": "Clean sun-dried raw Gracilaria seaweed harvested from central Vietnam lagoons for agar extraction.",
+    "descriptionEn": "Clean sun-dried raw Gracilaria seaweed harvested from central Vietnam lagoons for agar extraction.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "1212.29",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
     "id": "cat-dried-sargassum-powder",
     "name": "Dried Sargassum Powder",
     "nameEn": "Dried Sargassum Powder",
@@ -2058,6 +2738,66 @@ export const IMPORTED_CATALOG_PRODUCTS: Product[] = [
       "moisture": "Export Standard",
       "shelfLife": "12–24 months",
       "hsCode": "1212.29",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-sargassum-seaweed",
+    "name": "Dried Sargassum Seaweed",
+    "nameEn": "Dried Sargassum Seaweed",
+    "collectionId": "col-seaweed",
+    "origin": "Khanh Hoa & Ninh Thuan, Vietnam",
+    "packagingSpec": "50kg Pressed Bales",
+    "moq": "15 MT (1 x 20ft FCL)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-seaweed.jpg",
+    "description": "Sun-dried whole Sargassum seaweed (<3% sand/impurities) for sodium alginate and agricultural extracts.",
+    "descriptionEn": "Sun-dried whole Sargassum seaweed (<3% sand/impurities) for sodium alginate and agricultural extracts.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "1212.29",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-dried-raw-sea-moss",
+    "name": "Dried Raw Sea Moss",
+    "nameEn": "Dried Raw Sea Moss",
+    "collectionId": "col-seaweed",
+    "origin": "Khanh Hoa & Ninh Thuan, Vietnam",
+    "packagingSpec": "5kg / 10kg Vacuum Packs — OEM Ready",
+    "moq": "500 kg (Air / Sea LCL)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-seaweed.jpg",
+    "description": "Sun-cured golden Vietnamese Eucheuma sea moss rich in natural marine minerals for wellness brands.",
+    "descriptionEn": "Sun-cured golden Vietnamese Eucheuma sea moss rich in natural marine minerals for wellness brands.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "1212.21",
+      "portOfLoading": "Cat Lai / Hai Phong Port"
+    }
+  },
+  {
+    "id": "cat-full-spectrum-multi-colored-raw-sea-moss",
+    "name": "Full Spectrum Multi-Colored Raw Sea Moss",
+    "nameEn": "Full Spectrum Multi-Colored Raw Sea Moss",
+    "collectionId": "col-seaweed",
+    "origin": "Khanh Hoa & Ninh Thuan, Vietnam",
+    "packagingSpec": "5kg / 10kg Vacuum Cartons",
+    "moq": "500 kg (Air / Sea LCL)",
+    "priceLabel": "FOB / CIF — Request Export Quote",
+    "imageUrl": "/images/prod-seaweed.jpg",
+    "description": "Natural blend of gold, purple, and green sun-dried raw sea moss for superfood supplement brands.",
+    "descriptionEn": "Natural blend of gold, purple, and green sun-dried raw sea moss for superfood supplement brands.",
+    "featured": false,
+    "specs": {
+      "moisture": "Export Standard",
+      "shelfLife": "12–24 months",
+      "hsCode": "1212.21",
       "portOfLoading": "Cat Lai / Hai Phong Port"
     }
   },
