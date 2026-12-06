@@ -47,6 +47,12 @@ export interface AboutConfig {
   stats: AboutStat[];
 }
 
+export interface CustomSocialLink {
+  id: string;
+  label: string;
+  url: string;
+}
+
 export interface BrandConfig {
   mode: BrandMode;
   name: string;
@@ -67,6 +73,7 @@ export interface BrandConfig {
   whatsappOrZalo: string;
   taxOrLicense: string;
   socials: SocialLinks;
+  customSocials?: CustomSocialLink[];
 }
 
 export interface SectionVisibility {

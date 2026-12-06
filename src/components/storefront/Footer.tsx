@@ -35,6 +35,10 @@ export function Footer() {
     { label: "Instagram", url: brand.socials.instagram },
     { label: "YouTube", url: brand.socials.youtube },
     { label: "TikTok", url: brand.socials.tiktok },
+    ...(brand.customSocials ?? []).map((c) => ({
+      label: c.label,
+      url: c.url,
+    })),
   ].filter((s) => s.url && s.url.trim().length > 0);
 
   const handleQuickSubmit = (e: React.FormEvent) => {

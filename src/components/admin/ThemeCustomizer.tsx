@@ -15,6 +15,8 @@ import {
   FileText,
   Upload,
   X,
+  Trash2,
+  Plus,
 } from "lucide-react";
 import { useSiteConfig } from "@/context/SiteConfigContext";
 import { THEME_PRESETS, MARKET_NEWS } from "@/data/defaults";
@@ -45,6 +47,8 @@ export function ThemeCustomizer() {
   } = useSiteConfig();
   const [savedToast, setSavedToast] = useState(false);
   const [uploadingSlot, setUploadingSlot] = useState<string | null>(null);
+  const [newSocialLabel, setNewSocialLabel] = useState("");
+  const [newSocialUrl, setNewSocialUrl] = useState("");
 
   const handleUploadHomepageImage = async (
     slotKey: string,
@@ -613,7 +617,7 @@ export function ThemeCustomizer() {
           </div>
         </div>
 
-        {/* 4. Social Media & WhatsApp / Zalo Links */}
+        {/* 4. Social Media & WhatsApp / Zalo Links (With Trash Delete & Add Anytime) */}
         <div className="rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] p-6">
           <div className="flex items-center gap-3 border-b border-[#D5CFC4] pb-4">
             <div className="flex h-9 w-9 items-center justify-center rounded-sm border border-[#D5CFC4] bg-[#EAE6DF] text-[#141413]">
@@ -621,70 +625,239 @@ export function ThemeCustomizer() {
             </div>
             <div>
               <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[#141413]">
-                Liên kết Mạng xã hội, WhatsApp & Zalo
+                Liên kết Mạng xã hội, WhatsApp &amp; Zalo
               </h2>
               <p className="text-xs text-[#5E5B54]">
-                Tự động hiển thị trên Thanh liên hệ nổi (bên phải màn hình) và
-                Footer. Để trống nếu muốn ẩn kênh nào đó.
+                Bấm biểu tượng thùng rác để xóa ẩn kênh ngay lập tức, hoặc thêm
+                lại / thêm kênh mới bất cứ lúc nào.
               </p>
             </div>
           </div>
 
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            {[
+          {(() => {
+            const builtinSocials = [
               {
                 key: "whatsapp" as const,
-                label: "WhatsApp Link",
-                placeholder: "https://wa.me/84909886248",
+                label: "WhatsApp",
+                placeholder: "https://wa.me/84379111224",
+                defaultUrl: "https://wa.me/84379111224",
               },
               {
                 key: "zalo" as const,
-                label: "Zalo Link",
-                placeholder: "https://zalo.me/84909886248",
+                label: "Zalo",
+                placeholder: "https://zalo.me/84379111224",
+                defaultUrl: "https://zalo.me/84379111224",
               },
               {
                 key: "facebook" as const,
-                label: "Facebook Fanpage",
+                label: "Facebook",
                 placeholder: "https://facebook.com/...",
+                defaultUrl: "https://facebook.com",
               },
               {
                 key: "linkedin" as const,
-                label: "LinkedIn Company",
+                label: "LinkedIn",
                 placeholder: "https://linkedin.com/company/...",
+                defaultUrl: "https://linkedin.com",
               },
               {
                 key: "instagram" as const,
                 label: "Instagram",
                 placeholder: "https://instagram.com/...",
+                defaultUrl: "https://instagram.com",
               },
               {
                 key: "youtube" as const,
-                label: "YouTube Channel",
+                label: "YouTube",
                 placeholder: "https://youtube.com/...",
+                defaultUrl: "https://youtube.com",
               },
               {
                 key: "tiktok" as const,
                 label: "TikTok",
                 placeholder: "https://tiktok.com/@...",
+                defaultUrl: "https://tiktok.com",
               },
-            ].map((item) => (
-              <div key={item.key}>
-                <label className="mb-1.5 block text-xs font-medium text-[#5E5B54]">
-                  {item.label}
-                </label>
-                <input
-                  type="url"
-                  value={config.brand.socials[item.key]}
-                  onChange={(e) => {
-                    updateSocials({ [item.key]: e.target.value });
-                    flashSaved();
-                  }}
-                  placeholder={item.placeholder}
-                  className={INPUT_CLASS}
-                />
+            ];
+
+            const activeBuiltins = builtinSocials.filter(
+              (item) => (config.brand.socials[item.key] || "").trim().length > 0
+            );
+            const removedBuiltins = builtinSocials.filter(
+              (item) => (config.brand.socials[item.key] || "").trim().length === 0
+            );
+            const customList = config.brand.customSocials ?? [];
+
+            const handleAddCustomSocial = () => {
+              const label = newSocialLabel.trim();
+              const url = newSocialUrl.trim();
+              if (!label || !url) return;
+              const next = [
+                ...customList,
+                {
+                  id: `soc-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+                  label,
+                  url,
+                },
+              ];
+              updateBrand({ customSocials: next });
+              setNewSocialLabel("");
+              setNewSocialUrl("");
+              flashSaved();
+            };
+
+            const handleDeleteCustomSocial = (id: string) => {
+              updateBrand({
+                customSocials: customList.filter((s) => s.id !== id),
+              });
+              flashSaved();
+            };
+
+            const handleUpdateCustomSocial = (id: string, url: string) => {
+              updateBrand({
+                customSocials: customList.map((s) =>
+                  s.id === id ? { ...s, url } : s
+                ),
+              });
+              flashSaved();
+            };
+
+            return (
+              <div className="mt-5 space-y-5">
+                {/* Active Social Channels */}
+                {activeBuiltins.length === 0 && customList.length === 0 ? (
+                  <p className="rounded-sm border border-dashed border-[#D5CFC4] bg-[#F3F1EC] p-4 text-center text-xs text-[#5E5B54]">
+                    Chưa có kênh mạng xã hội nào đang bật. Chọn thêm nhanh bên
+                    dưới hoặc tạo kênh mới.
+                  </p>
+                ) : (
+                  <div className="grid gap-3.5 sm:grid-cols-2">
+                    {activeBuiltins.map((item) => (
+                      <div
+                        key={item.key}
+                        className="rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] p-3"
+                      >
+                        <div className="mb-1.5 flex items-center justify-between gap-2">
+                          <label className="text-xs font-semibold text-[#141413]">
+                            {item.label}
+                          </label>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              updateSocials({ [item.key]: "" });
+                              flashSaved();
+                            }}
+                            title={`Xóa ${item.label}`}
+                            className="inline-flex items-center gap-1 rounded-sm border border-transparent px-1.5 py-1 text-[11px] font-medium text-[#5E5B54] transition-colors hover:border-[#B8432E]/30 hover:bg-[#B8432E]/10 hover:text-[#B8432E]"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+                            <span>Xóa</span>
+                          </button>
+                        </div>
+                        <input
+                          type="url"
+                          value={config.brand.socials[item.key]}
+                          onChange={(e) => {
+                            updateSocials({ [item.key]: e.target.value });
+                            flashSaved();
+                          }}
+                          placeholder={item.placeholder}
+                          className="w-full rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-3 py-1.5 text-xs text-[#141413] focus:border-[#B8432E] focus:outline-none"
+                        />
+                      </div>
+                    ))}
+
+                    {customList.map((item) => (
+                      <div
+                        key={item.id}
+                        className="rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] p-3"
+                      >
+                        <div className="mb-1.5 flex items-center justify-between gap-2">
+                          <label className="text-xs font-semibold text-[#141413]">
+                            {item.label}
+                          </label>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteCustomSocial(item.id)}
+                            title={`Xóa ${item.label}`}
+                            className="inline-flex items-center gap-1 rounded-sm border border-transparent px-1.5 py-1 text-[11px] font-medium text-[#5E5B54] transition-colors hover:border-[#B8432E]/30 hover:bg-[#B8432E]/10 hover:text-[#B8432E]"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+                            <span>Xóa</span>
+                          </button>
+                        </div>
+                        <input
+                          type="url"
+                          value={item.url}
+                          onChange={(e) =>
+                            handleUpdateCustomSocial(item.id, e.target.value)
+                          }
+                          placeholder="https://..."
+                          className="w-full rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-3 py-1.5 text-xs text-[#141413] focus:border-[#B8432E] focus:outline-none"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Quick Re-Add Removed Built-in Social Channels */}
+                {removedBuiltins.length > 0 && (
+                  <div className="border-t border-[#D5CFC4] pt-4">
+                    <p className="mb-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#5E5B54]">
+                      Thêm lại kênh đã xóa (1 chạm):
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {removedBuiltins.map((item) => (
+                        <button
+                          key={item.key}
+                          type="button"
+                          onClick={() => {
+                            updateSocials({ [item.key]: item.defaultUrl });
+                            flashSaved();
+                          }}
+                          className="inline-flex items-center gap-1 rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] px-2.5 py-1.5 text-xs font-medium text-[#141413] transition-colors hover:border-[#141413] hover:bg-[#141413] hover:text-[#FAF9F6]"
+                        >
+                          <Plus className="h-3.5 w-3.5" strokeWidth={1.6} />
+                          <span>{item.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Add Any Custom Social Channel */}
+                <div className="border-t border-[#D5CFC4] pt-4">
+                  <p className="mb-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#5E5B54]">
+                    Hoặc thêm kênh mạng xã hội khác (WeChat, Telegram, Alibaba...):
+                  </p>
+                  <div className="flex flex-col gap-2 sm:flex-row">
+                    <input
+                      type="text"
+                      value={newSocialLabel}
+                      onChange={(e) => setNewSocialLabel(e.target.value)}
+                      placeholder="Tên kênh (VD: WeChat)"
+                      className="rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] px-3 py-2 text-xs text-[#141413] placeholder:text-[#8A857C] focus:border-[#B8432E] focus:bg-[#FAF9F6] focus:outline-none sm:w-40"
+                    />
+                    <input
+                      type="url"
+                      value={newSocialUrl}
+                      onChange={(e) => setNewSocialUrl(e.target.value)}
+                      placeholder="Đường dẫn URL (https://...)"
+                      className="flex-1 rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] px-3 py-2 text-xs text-[#141413] placeholder:text-[#8A857C] focus:border-[#B8432E] focus:bg-[#FAF9F6] focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleAddCustomSocial}
+                      className="inline-flex items-center justify-center gap-1.5 rounded-sm bg-[#141413] px-4 py-2 text-xs font-medium text-[#FAF9F6] transition-colors hover:bg-[#B8432E] active:scale-[0.97]"
+                    >
+                      <Plus className="h-3.5 w-3.5" strokeWidth={1.6} />
+                      <span>Thêm kênh</span>
+                    </button>
+                  </div>
+                </div>
               </div>
-            ))}
-          </div>
+            );
+          })()}
         </div>
 
         {/* 5. Homepage Media Manager (Hero, About, Logistics 5 Steps, Market News 3 Articles) */}
