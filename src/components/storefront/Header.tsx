@@ -7,22 +7,21 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import {
   Search,
   ShoppingBag,
-  SlidersHorizontal,
   Menu,
   X,
-  Globe,
   ArrowRight,
 } from "lucide-react";
 import { useSiteConfig } from "@/context/SiteConfigContext";
 import { getText } from "@/data/i18n";
 import { BrandLogo } from "@/components/shared/BrandLogo";
+import { GoogleTranslatePicker } from "@/components/shared/GoogleTranslatePicker";
 
 interface HeaderProps {
   onFocusSearch?: () => void;
 }
 
 export function Header({ onFocusSearch }: HeaderProps) {
-  const { config, locale, toggleLocale, cart, setCartOpen } = useSiteConfig();
+  const { config, locale, cart, setCartOpen } = useSiteConfig();
   const t = getText(locale);
   const pathname = usePathname();
   const router = useRouter();
@@ -139,14 +138,7 @@ export function Header({ onFocusSearch }: HeaderProps) {
               <Search className="h-4 w-4" strokeWidth={1.5} />
             </button>
 
-            <button
-              type="button"
-              onClick={toggleLocale}
-              className="flex h-11 items-center gap-1.5 rounded-lg border border-[#E5E2DA] bg-white px-3 font-sans text-xs font-semibold text-[#1B2420] transition-colors hover:border-[#1F4334]/40 hover:text-[#1F4334] active:scale-[0.97] sm:h-9"
-            >
-              <Globe className="h-3.5 w-3.5 text-[#1F4334]" strokeWidth={1.5} />
-              <span>{locale === "vi" ? "VI" : "EN"}</span>
-            </button>
+            <GoogleTranslatePicker />
 
             <button
               type="button"

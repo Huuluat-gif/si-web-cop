@@ -26,9 +26,9 @@ import {
 import { DEFAULT_SITE_CONFIG, THEME_PRESETS } from "@/data/defaults";
 import { deriveSurfaceAndText, hexToRgbString, isDarkHex } from "@/lib/color";
 
-const STORAGE_KEY = "si_export_cms_v12";
+const STORAGE_KEY = "si_export_cms_v13";
 const CART_KEY = "si_export_cart_v6";
-const LOCALE_KEY = "si_export_locale_v6";
+const LOCALE_KEY = "si_export_locale_v7";
 
 interface SubmitRfqPayload {
   buyerName: string;
@@ -126,7 +126,7 @@ export function SiteConfigProvider({
   const [config, setConfig] = useState<SiteConfig>(DEFAULT_SITE_CONFIG);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setCartOpen] = useState(false);
-  const [locale, setLocaleState] = useState<Locale>("vi");
+  const [locale, setLocaleState] = useState<Locale>("en");
   const [hydrated, setHydrated] = useState(false);
   const [lastPublishedAt, setLastPublishedAt] = useState<string | null>(null);
 

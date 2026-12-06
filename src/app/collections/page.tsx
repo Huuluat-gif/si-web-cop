@@ -424,7 +424,7 @@ function CollectionsCatalogContent() {
                     <div className="pointer-events-none absolute inset-0 bg-[#1B2420]/0 transition-colors duration-300 group-hover:bg-[#1B2420]/20" />
                     {photoCount > 1 && (
                       <span className="absolute right-3 top-3 rounded-full bg-white/92 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#1B2420] backdrop-blur-sm">
-                        {photoCount} ảnh
+                        {photoCount} {locale === "vi" ? "ảnh" : "photos"}
                       </span>
                     )}
                     <div className="absolute inset-x-0 bottom-0 translate-y-full bg-[#1B2420]/90 px-4 py-3 text-white opacity-0 backdrop-blur-sm transition-all duration-300 ease-editorial group-hover:translate-y-0 group-hover:opacity-100">

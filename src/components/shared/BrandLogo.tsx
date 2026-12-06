@@ -22,7 +22,7 @@ export function BrandLogo({
   const subTextColor = isLight ? "text-white/70" : "text-[#53605A]";
 
   return (
-    <div className="flex items-center gap-2.5 sm:gap-3">
+    <div className="notranslate flex items-center gap-2.5 sm:gap-3">
       <div
         className={`flex shrink-0 items-center justify-center ${
           isLight
