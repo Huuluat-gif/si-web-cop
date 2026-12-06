@@ -240,7 +240,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     shortName: "SI IMPORT & EXPORT",
     taglineVi: "Xuất Nhập Khẩu Nông Sản, Dừa, Thủ Công Mỹ Nghệ & Chuỗi Cung Ứng Toàn Cầu",
     taglineEn: "Global Vietnamese Agricultural, Coconut, Eco-Handicraft & B2B Export",
-    logoUrl: "",
+    logoUrl: "/images/logo-si.png",
     heroHeadlineVi: "Kiến tạo Chuẩn mực Xuất khẩu Nông sản Việt ra Thế giới",
     heroHeadlineEn: "Defining the Global Standard for Vietnamese Agricultural Export",
     heroSubtitleVi:
