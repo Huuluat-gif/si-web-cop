@@ -414,10 +414,10 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       nameVi: "Hạt & Dầu Sacha Inchi",
       nameEn: "Sacha Inchi",
       descriptionVi:
-        "Hạt Sacha Inchi rang nguyên vị, nhân Sacha Inchi tách vỏ, dầu ép lạnh giàu Omega 3-6-9 và bột đạm thực vật Sacha Inchi.",
+        "Hạt Sacha Inchi tách vỏ nguyên hạt, dầu Sacha Inchi ép lạnh giàu Omega 3-6-9 và bột đạm thực vật Sacha Inchi xuất khẩu.",
       descriptionEn:
-        "Vietnamese Sacha Inchi roasted seeds, raw kernels, cold-pressed extra virgin Omega 3-6-9 oil & plant-based Sacha Inchi protein powder.",
-      imageUrl: "/images/prod-sacha-inchi.jpg",
+        "Direct-factory Vietnamese Sacha Inchi Nuts, cold-pressed Extra Virgin Sacha Inchi Oil (Omega 3-6-9), and vegan Sacha Inchi Protein Powder.",
+      imageUrl: "/images/sacha-nuts-1.jpg",
     },
   ],
   products: [
@@ -881,21 +881,27 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       },
     },
 
-    // 11. SACHA INCHI
+    // 11. SACHA INCHI (3 Dedicated Export Products with Real Factory Galleries)
     {
-      id: "prod-sacha-inchi-seeds",
-      name: "Hạt Sacha Inchi Rang Nguyên Vị & Nhân Tách Vỏ (Omega 3-6-9)",
-      nameEn: "Roasted Sacha Inchi Seeds & Raw Shelled Kernels",
+      id: "prod-sacha-inchi-nuts",
+      name: "Sacha Inchi Nuts (Nhân Hạt Sacha Inchi Tách Vỏ Xuất Khẩu)",
+      nameEn: "Sacha Inchi Nuts (Raw Shelled & Roasted Kernels)",
       collectionId: "col-sacha-inchi",
       origin: "Central Highlands & Northwest, Vietnam",
-      packagingSpec: "5kg / 10kg Vacuum Packs — 20kg Carton (or OEM)",
-      moq: "1 MT (Air / Sea LCL)",
-      priceLabel: "FOB Cat Lai / Hai Phong — Graded Quote",
-      imageUrl: "/images/prod-sacha-inchi.jpg",
+      packagingSpec: "5kg / 10kg Vacuum-Sealed PE Bags — 20kg Export Carton (or OEM)",
+      moq: "1 MT (Air Cargo / Sea LCL)",
+      priceLabel: "FOB Cat Lai / Hai Phong — Factory Direct",
+      imageUrl: "/images/sacha-nuts-1.jpg",
+      gallery: [
+        "/images/sacha-nuts-tray.jpg",
+        "/images/sacha-nuts-crate.jpg",
+        "/images/sacha-nuts-vacuum.jpg",
+        "/images/sacha-nuts-bulk.jpg",
+      ],
       description:
-        "Siêu hạt Sacha Inchi (Plukenetia volubilis) trồng tại vùng cao nguyên Việt Nam, giàu hàm lượng Omega 3-6-9 (> 45% dầu) và đạm thực vật hoàn chỉnh (~28%), tuyển chọn nhân trắng nguyên hạt không đắng.",
+        "Hạt Sacha Inchi (Plukenetia volubilis) tách vỏ sạch nguyên hạt tuyển chọn trực tiếp tại xưởng SI IMPORT & EXPORT, màu trắng ngà tự nhiên, không hư mốc, giàu Omega 3-6-9 (> 45% hàm lượng dầu) và đạm thực vật (~28%), đóng gói hút chân không xuất khẩu.",
       descriptionEn:
-        "Highland-grown Vietnamese Sacha Inchi (Plukenetia volubilis) roasted seeds and raw shelled kernels — naturally rich in Omega 3-6-9 fatty acids and complete plant protein (~28%).",
+        "Premium highland-grown Vietnamese Sacha Inchi Nuts (Plukenetia volubilis), cleanly shelled, hand-graded ivory whole kernels sorted directly at our processing facility. Naturally rich in plant-based Omega 3-6-9 fatty acids (> 45% oil content) and complete protein (~28%), available raw or lightly roasted and vacuum-sealed in 5kg/10kg export packs.",
       featured: true,
       specs: {
         moisture: "Max 5.5%",
@@ -906,23 +912,50 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     },
     {
       id: "prod-sacha-inchi-oil",
-      name: "Dầu Sacha Inchi Ép Lạnh Nguyên Chất & Bột Đạm Thực Vật",
-      nameEn: "Cold-Pressed Extra Virgin Sacha Inchi Oil & Protein Powder",
+      name: "Sacha Inchi Oil (Dầu Sacha Inchi Ép Lạnh Nguyên Chất)",
+      nameEn: "Sacha Inchi Oil (Cold-Pressed Extra Virgin Omega 3-6-9)",
       collectionId: "col-sacha-inchi",
       origin: "Central Highlands, Vietnam",
-      packagingSpec: "20L Jerrycan / 190kg Drum (Oil) or 25kg Bag (60% Protein)",
-      moq: "500 Liters / 1 MT (OEM Ready)",
+      packagingSpec: "5L / 20L Food-Grade Jerrycans in Export Cartons or 190kg Drums",
+      moq: "500 Liters (Air / Sea LCL — OEM Available)",
       priceLabel: "FOB Cat Lai — Full COA & Omega Lab Test",
-      imageUrl: "/images/prod-sacha-inchi.jpg",
+      imageUrl: "/images/sacha-oil-press.jpg",
+      gallery: [
+        "/images/sacha-oil-scale.jpg",
+        "/images/sacha-oil-cartons.jpg",
+      ],
       description:
-        "Dầu Sacha Inchi ép lạnh nguyên chất giữ trọn hàm lượng Omega-3 thực vật (ALA >= 45%) cùng bột đạm thực vật Sacha Inchi (Protein >= 60%, Gluten-Free, Vegan) cho ngành thực phẩm bổ sung và mỹ phẩm.",
+        "Dầu Sacha Inchi nguyên chất 100% ép lạnh thủy lực trực tiếp tại nhà máy SI IMPORT & EXPORT không qua tinh luyện hóa học, giữ trọn hàm lượng Omega-3 thực vật (ALA >= 45%), Omega-6 (~35%) và Vitamin E tự nhiên. Đóng can 5L/20L tiêu chuẩn xuất khẩu cho thực phẩm chức năng, dược phẩm và mỹ phẩm.",
       descriptionEn:
-        "Extra virgin cold-pressed Sacha Inchi oil (>= 45% plant-based Omega-3 ALA) and 60% vegan gluten-free Sacha Inchi protein powder for nutraceutical, health food, and cosmetic brands.",
+        "100% pure Extra Virgin Sacha Inchi Oil mechanically cold-pressed in small batches on stainless-steel hydraulic presses without chemical refining or solvents. Retains >= 45% plant-based Omega-3 (ALA), ~35% Omega-6, and natural tocopherols (Vitamin E). Packed in accurately weighed 5L/20L food-grade jerrycans inside export master cartons or 190kg steel drums.",
       featured: false,
       specs: {
-        moisture: "Omega-3 >= 45% (Oil)",
+        moisture: "Omega-3 (ALA) >= 45%",
         shelfLife: "24 months",
         hsCode: "1515.90",
+        portOfLoading: "Cat Lai Port, HCMC",
+      },
+    },
+    {
+      id: "prod-sacha-inchi-powder",
+      name: "Sacha Inchi Powder (Bột Đạm Thực Vật Sacha Inchi 60% Protein)",
+      nameEn: "Sacha Inchi Powder (60% Plant-Based Vegan Protein Powder)",
+      collectionId: "col-sacha-inchi",
+      origin: "Central Highlands, Vietnam",
+      packagingSpec: "10kg / 25kg Foil-Lined Kraft Bags or Custom OEM Pouches",
+      moq: "500 kg (Air / Sea LCL)",
+      priceLabel: "FOB Cat Lai — Gluten-Free & Non-GMO",
+      imageUrl: "/images/sacha-powder-main.jpg",
+      gallery: ["/images/sacha-powder-mill.jpg"],
+      description:
+        "Bột đạm thực vật Sacha Inchi nghiền mịn 80–100 Mesh từ bánh hạt sau ép lạnh, hàm lượng Protein thực vật đạt 58% – 62%, giàu đầy đủ 9 axit amin thiết yếu, không Gluten, không biến đổi gen (Non-GMO), dễ hòa tan cho ngành đồ uống dinh dưỡng, thực phẩm thuần chay và làm bánh.",
+      descriptionEn:
+        "Finely milled (80–100 Mesh) defatted Sacha Inchi Protein Powder produced from cold-pressed Sacha Inchi kernels. Delivers 58%–62% complete plant-based protein with all 9 essential amino acids, naturally Gluten-Free, Soy-Free, Dairy-Free, and Non-GMO — ideal for vegan sports nutrition, functional smoothies, health bars, and bakery formulations.",
+      featured: false,
+      specs: {
+        moisture: "Protein 58%–62% | Max 7% Moisture",
+        shelfLife: "18 months",
+        hsCode: "2106.10",
         portOfLoading: "Cat Lai Port, HCMC",
       },
     },
@@ -1009,7 +1042,12 @@ const LONG_FORM_APPENDIX_EN =
 
 DEFAULT_SITE_CONFIG.products = DEFAULT_SITE_CONFIG.products.map((p) => ({
   ...p,
-  gallery: (COLLECTION_GALLERIES[p.collectionId] ?? []).filter((url) => url !== p.imageUrl),
+  gallery:
+    p.gallery && p.gallery.length > 0
+      ? p.gallery
+      : (COLLECTION_GALLERIES[p.collectionId] ?? []).filter(
+          (url) => url !== p.imageUrl
+        ),
   description: p.description + LONG_FORM_APPENDIX_VI,
   descriptionEn: p.descriptionEn ? p.descriptionEn + LONG_FORM_APPENDIX_EN : p.descriptionEn,
 }));
