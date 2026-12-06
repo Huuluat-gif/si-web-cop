@@ -975,23 +975,6 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   ],
 };
 
-// ---------------------------------------------------------------------------
-// Sample multi-image galleries per collection (editable per product in /admin)
-// ---------------------------------------------------------------------------
-const COLLECTION_GALLERIES: Record<string, string[]> = {
-  "col-coconut": ["/images/prod-coconut.jpg", "/images/prod-vco-oil.jpg", "/images/hero-agri.jpg"],
-  "col-eco-friendly": ["/images/prod-eco-friendly.jpg", "/images/prod-handicraft.jpg", "/images/hero-agri.jpg"],
-  "col-fruits-vegetables": ["/images/prod-fresh-fruits.jpg", "/images/prod-dried-fruit.jpg", "/images/hero-agri.jpg"],
-  "col-herbs": ["/images/prod-herbs.jpg", "/images/hero-agri.jpg"],
-  "col-incense-raw": ["/images/prod-incense-raw.jpg", "/images/prod-benzoin.jpg", "/images/hero-agri.jpg"],
-  "col-rattan": ["/images/prod-rattan.jpg", "/images/prod-handicraft.jpg", "/images/hero-agri.jpg"],
-  "col-seaweed": ["/images/prod-sea-grapes.jpg", "/images/prod-seaweed.jpg", "/images/hero-agri.jpg"],
-  "col-benzoin": ["/images/prod-benzoin.jpg", "/images/prod-incense-raw.jpg", "/images/hero-agri.jpg"],
-  "col-frozen-fruit-veg": ["/images/prod-frozen-fruit.jpg", "/images/prod-frozen-veg.jpg", "/images/prod-fresh-fruits.jpg"],
-  "col-dried-fruit-veg": ["/images/prod-dried-veg.jpg", "/images/prod-dried-fruit.jpg", "/images/hero-agri.jpg"],
-  "col-sacha-inchi": ["/images/prod-sacha-inchi.jpg", "/images/hero-agri.jpg"],
-};
-
 const LONG_FORM_APPENDIX_VI =
   "\n\nQuy trình sản xuất được giám sát bởi đội ngũ QC tại nhà máy theo tiêu chuẩn ISO 22000 & HACCP. Mỗi lô hàng đều được lấy mẫu lưu, kiểm tra cảm quan, độ ẩm và các chỉ tiêu vi sinh trước khi đóng container.\n\nSI IMPORT & EXPORT hỗ trợ gửi mẫu thử miễn phí, tùy chỉnh quy cách đóng gói theo yêu cầu thị trường đích và cung cấp đầy đủ bộ chứng từ xuất khẩu (C/O, Phytosanitary, Fumigation, COA).";
 const LONG_FORM_APPENDIX_EN =
@@ -1002,12 +985,7 @@ DEFAULT_SITE_CONFIG.products = [
   ...IMPORTED_CATALOG_PRODUCTS,
 ].map((p) => ({
   ...p,
-  gallery:
-    p.gallery && p.gallery.length > 0
-      ? p.gallery
-      : (COLLECTION_GALLERIES[p.collectionId] ?? []).filter(
-          (url) => url !== p.imageUrl
-        ),
+  gallery: p.gallery && p.gallery.length > 0 ? p.gallery : [],
   description: p.description + LONG_FORM_APPENDIX_VI,
   descriptionEn: p.descriptionEn ? p.descriptionEn + LONG_FORM_APPENDIX_EN : p.descriptionEn,
 }));

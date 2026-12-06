@@ -302,10 +302,12 @@ export default function ProductDetailPage() {
                   </motion.div>
                 </AnimatePresence>
 
-                <span className="swiss-label pointer-events-none absolute left-3 top-3 z-10 rounded-xl border border-[#E5E2DA] bg-[#FFFFFF]/95 px-2.5 py-1 text-[#1B2420]">
-                  {String(safeImgIdx + 1).padStart(2, "0")} /{" "}
-                  {String(galleryImages.length).padStart(2, "0")}
-                </span>
+                {galleryImages.length > 1 && (
+                  <span className="swiss-label pointer-events-none absolute left-3 top-3 z-10 rounded-xl border border-[#E5E2DA] bg-[#FFFFFF]/95 px-2.5 py-1 text-[#1B2420]">
+                    {String(safeImgIdx + 1).padStart(2, "0")} /{" "}
+                    {String(galleryImages.length).padStart(2, "0")}
+                  </span>
+                )}
 
                 <button
                   type="button"
