@@ -254,7 +254,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     contactAddressEn: "41 Linh Trung, Linh Xuan Ward, Ho Chi Minh City, Vietnam",
     contactPerson: "Global Export Sales Desk — SI Import & Export",
     whatsappOrZalo: "+84379111224",
-    taxOrLicense: "Enterprise Code / MST: 0318492011",
+    taxOrLicense: "Enterprise Code / Tax ID: 0317504937",
     socials: {
       whatsapp: "https://wa.me/84379111224",
       zalo: "https://zalo.me/84379111224",
