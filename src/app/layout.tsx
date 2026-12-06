@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, Newsreader, IBM_Plex_Mono } from "next/font/google";
+import { Inter, Newsreader, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteConfigProvider } from "@/context/SiteConfigContext";
 
-const beVietnam = Be_Vietnam_Pro({
+const inter = Inter({
   subsets: ["latin", "vietnamese"],
-  variable: "--font-be-vietnam",
+  variable: "--font-inter",
   weight: ["400", "500", "600"],
   display: "swap",
 });
@@ -21,14 +21,14 @@ const newsreader = Newsreader({
 const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin", "vietnamese"],
   variable: "--font-ibm-mono",
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "SI IMPORT & EXPORT COMPANY LIMITED — Xuất Nhập Khẩu Nông Sản B2B",
+  title: "SI IMPORT & EXPORT COMPANY LIMITED — Global B2B Agricultural Export",
   description:
-    "SI IMPORT & EXPORT COMPANY LIMITED — Xuất nhập khẩu nông sản Việt Nam chuẩn quốc tế, bộ sưu tập nông sản chọn lọc và chuỗi cung ứng Farm-to-Port.",
+    "SI IMPORT & EXPORT COMPANY LIMITED — Direct-origin Vietnamese agricultural export catalog, collections, and Farm-to-Port B2B logistics.",
 };
 
 export default function RootLayout({
@@ -39,7 +39,7 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${beVietnam.variable} ${newsreader.variable} ${ibmPlexMono.variable}`}
+      className={`${inter.variable} ${newsreader.variable} ${ibmPlexMono.variable}`}
       suppressHydrationWarning
     >
       <body className="font-sans antialiased selection:bg-[var(--accent-primary)]/20 selection:text-[var(--ink-primary)]">

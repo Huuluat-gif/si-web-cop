@@ -3,13 +3,13 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { motion } from "framer-motion";
 import {
   Search,
   MapPin,
   Package,
   Plus,
   Check,
-  Layers,
   SlidersHorizontal,
   LayoutGrid,
   List,
@@ -103,12 +103,12 @@ function CollectionsCatalogContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+    <div className="min-h-screen overflow-x-clip bg-[#F8F7F3] text-[#1B2420]">
       <SmoothScroll />
       <Header onFocusSearch={() => searchInputRef.current?.focus()} />
 
-      {/* Restrained Editorial Page Banner */}
-      <section className="relative overflow-hidden border-b border-[var(--border-hairline)] bg-[#141413] pt-28 pb-14 text-[#FAF9F6] sm:pt-36 sm:pb-20">
+      {/* Full-Width Natural Editorial Banner */}
+      <section className="relative overflow-hidden bg-[#15251E] py-14 text-white sm:py-20">
         <div className="pointer-events-none absolute inset-0">
           <img
             src={
@@ -119,26 +119,23 @@ function CollectionsCatalogContent() {
             alt="Collections Banner"
             className="h-full w-full object-cover opacity-40"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#141413]/85 via-[#141413]/55 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#13221B]/90 via-[#13221B]/55 to-transparent" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav className="swiss-label flex flex-wrap items-center gap-2 text-[#FAF9F6]/70">
-            <Link href="/" className="hover:text-[var(--accent-primary)]">
+          <nav className="flex flex-wrap items-center gap-2 font-sans text-xs font-medium text-white/75">
+            <Link href="/" className="hover:text-[#DFC4A3]">
               {t.nav.home}
             </Link>
-            <ChevronRight
-              className="h-3.5 w-3.5 text-[var(--accent-primary)]"
-              strokeWidth={1.5}
-            />
-            <span className="text-[#FAF9F6]">{t.nav.collections}</span>
+            <ChevronRight className="h-3.5 w-3.5 text-[#DFC4A3]" strokeWidth={1.75} />
+            <span className="text-white">{t.nav.collections}</span>
             {activeCollection && (
               <>
                 <ChevronRight
-                  className="h-3.5 w-3.5 text-[var(--accent-primary)]"
-                  strokeWidth={1.5}
+                  className="h-3.5 w-3.5 text-[#DFC4A3]"
+                  strokeWidth={1.75}
                 />
-                <span className="text-[var(--accent-primary)]">
+                <span className="text-[#DFC4A3]">
                   {locale === "vi"
                     ? activeCollection.nameVi
                     : activeCollection.nameEn}
@@ -147,16 +144,16 @@ function CollectionsCatalogContent() {
             )}
           </nav>
 
-          <div className="mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="mt-5 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
-              <h1 className="font-editorial text-4xl font-normal text-[#FAF9F6] sm:text-5xl lg:text-6xl">
+              <h1 className="font-editorial text-3xl font-normal text-white sm:text-5xl lg:text-6xl">
                 {activeCollection
                   ? locale === "vi"
                     ? activeCollection.nameVi
                     : activeCollection.nameEn
                   : t.collections.title}
               </h1>
-              <p className="mt-4 text-sm leading-relaxed text-[#FAF9F6]/80 sm:text-base">
+              <p className="mt-4 max-w-[56ch] font-sans text-sm leading-relaxed text-white/80 sm:text-base">
                 {activeCollection
                   ? locale === "vi"
                     ? activeCollection.descriptionVi
@@ -165,12 +162,12 @@ function CollectionsCatalogContent() {
               </p>
             </div>
 
-            <div className="swiss-label flex items-center gap-3">
-              <span className="border border-white/25 bg-[#141413]/60 px-4 py-2 text-[#FAF9F6]">
+            <div className="flex items-center gap-2.5 font-sans text-xs font-medium">
+              <span className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-white backdrop-blur-sm">
                 {config.collections.length}{" "}
                 {locale === "vi" ? "Bộ sưu tập" : "Collections"}
               </span>
-              <span className="border border-[var(--accent-primary)] bg-[var(--accent-primary)]/20 px-4 py-2 text-[#FAF9F6]">
+              <span className="rounded-full bg-[#1F4334] px-4 py-2 text-white">
                 {filteredProducts.length} {t.collections.itemsUnit}
               </span>
             </div>
@@ -179,21 +176,22 @@ function CollectionsCatalogContent() {
       </section>
 
       {/* Main Catalog Workspace */}
-      <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
-        {/* Flat 1px Hairline Control Bar */}
-        <div className="border border-[var(--border-hairline)] bg-[var(--bg-card)]">
-          <div className="flex flex-col gap-3 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 lg:flex-row lg:items-center lg:justify-between">
+      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+        {/* Rounded Filter & Control Card */}
+        <div className="overflow-hidden rounded-2xl border border-[#E5E2DA] bg-white shadow-sm">
+          {/* Top Utility Strip */}
+          <div className="flex flex-col gap-3 border-b border-[#EFECE5] bg-[#F8F7F3] p-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--accent-primary)]">
-                <SlidersHorizontal className="h-4 w-4" strokeWidth={1.5} />
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1F4334]/10 text-[#1F4334]">
+                <SlidersHorizontal className="h-4 w-4" strokeWidth={1.6} />
               </div>
               <div>
-                <p className="swiss-label text-[var(--ink-primary)]">
+                <p className="font-sans text-sm font-semibold text-[#1B2420]">
                   {locale === "vi"
-                    ? "Bộ Lọc & Công Cụ Sản Phẩm"
-                    : "Product Filter & Control Bar"}
+                    ? "Bộ Lọc & Tìm Kiếm Sản Phẩm"
+                    : "Product Filter & Search"}
                 </p>
-                <p className="font-mono text-[11px] text-[var(--ink-secondary)] tabular-data">
+                <p className="font-sans text-xs text-[#53605A]">
                   {locale === "vi"
                     ? `Hiển thị ${filteredProducts.length} / ${config.products.length} sản phẩm`
                     : `Showing ${filteredProducts.length} of ${config.products.length} products`}
@@ -204,8 +202,8 @@ function CollectionsCatalogContent() {
             <div className="flex flex-wrap items-center gap-2.5">
               <div className="relative min-w-[200px] flex-1 sm:w-64 sm:flex-none">
                 <Search
-                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]"
-                  strokeWidth={1.5}
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#808C86]"
+                  strokeWidth={1.6}
                 />
                 <input
                   ref={searchInputRef}
@@ -213,28 +211,28 @@ function CollectionsCatalogContent() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={t.collections.searchPlaceholder}
-                  className="w-full rounded-none border border-[var(--border-hairline)] bg-[var(--bg-card)] py-2 pl-10 pr-8 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                  className="w-full rounded-lg border border-[#D8D4CA] bg-white py-2 pl-9 pr-8 font-sans text-[13px] text-[#1B2420] placeholder:text-[#808C86] focus:border-[#1F4334] focus:outline-none"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] hover:text-[var(--accent-primary)]"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#808C86] hover:text-[#1F4334]"
                   >
-                    <X className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <X className="h-3.5 w-3.5" strokeWidth={1.6} />
                   </button>
                 )}
               </div>
 
-              <div className="flex items-center border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5">
+              <div className="flex items-center rounded-lg border border-[#D8D4CA] bg-white px-2.5">
                 <ArrowUpDown
-                  className="h-3.5 w-3.5 text-[var(--accent-primary)]"
-                  strokeWidth={1.5}
+                  className="h-3.5 w-3.5 text-[#1F4334]"
+                  strokeWidth={1.6}
                 />
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortMode)}
-                  className="bg-transparent py-2 pl-2 pr-2 font-mono text-[11px] font-medium text-[var(--ink-primary)] focus:outline-none"
+                  className="bg-transparent py-2 pl-2 pr-2 font-sans text-[13px] font-medium text-[#1B2420] focus:outline-none"
                 >
                   <option value="featured">
                     {locale === "vi" ? "Ưu tiên Nổi bật" : "Featured First"}
@@ -248,7 +246,7 @@ function CollectionsCatalogContent() {
                 </select>
               </div>
 
-              <div className="flex border border-[var(--border-hairline)] bg-[var(--bg-card)] p-0.5">
+              <div className="flex rounded-lg border border-[#D8D4CA] bg-white p-0.5">
                 {(
                   [
                     { id: "grid", icon: LayoutGrid, label: "Grid" },
@@ -263,13 +261,13 @@ function CollectionsCatalogContent() {
                       type="button"
                       onClick={() => setViewMode(mode.id)}
                       title={mode.label}
-                      className={`flex h-8 w-8 items-center justify-center rounded-none transition-colors ${
+                      className={`flex h-8 w-8 items-center justify-center rounded-md transition-colors ${
                         active
-                          ? "bg-[var(--status-organic)] text-[#FAF9F6]"
-                          : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                          ? "bg-[#1F4334] text-white"
+                          : "text-[#808C86] hover:text-[#1B2420]"
                       }`}
                     >
-                      <Icon className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      <Icon className="h-3.5 w-3.5" strokeWidth={1.6} />
                     </button>
                   );
                 })}
@@ -277,21 +275,30 @@ function CollectionsCatalogContent() {
             </div>
           </div>
 
-          {/* Horizontal swipe on mobile, wrapped on desktop */}
-          <div className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto p-3.5 sm:flex-wrap sm:p-4">
+          {/* Horizontal Filter Tabs */}
+          <div className="no-scrollbar flex flex-nowrap items-center gap-1 overflow-x-auto px-4 sm:flex-wrap">
             <button
               type="button"
               onClick={() => setSelectedCollectionId("all")}
-              className={`shrink-0 rounded-none border px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.1em] transition-colors active:scale-[0.98] ${
+              className={`relative shrink-0 px-3.5 py-3.5 font-sans text-[14px] font-medium transition-colors active:scale-[0.97] ${
                 selectedCollectionId === "all"
-                  ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[#FAF9F6]"
-                  : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]"
+                  ? "text-[#1F4334]"
+                  : "text-[#53605A] hover:text-[#1F4334]"
               }`}
             >
               <span className="inline-flex items-center gap-1.5">
-                <Layers className="h-3.5 w-3.5" strokeWidth={1.5} />
-                {t.collections.allCollections} ({config.products.length})
+                <span>{t.collections.allCollections}</span>
+                <span className="font-mono text-[11px] text-[#808C86] tabular-data">
+                  ({config.products.length})
+                </span>
               </span>
+              {selectedCollectionId === "all" && (
+                <motion.span
+                  layoutId="catalogActiveBar"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  className="absolute bottom-0 left-2 right-2 h-[2.5px] rounded-full bg-[#1F4334]"
+                />
+              )}
             </button>
 
             {config.collections.map((col) => {
@@ -302,16 +309,29 @@ function CollectionsCatalogContent() {
                   key={col.id}
                   type="button"
                   onClick={() => setSelectedCollectionId(col.id)}
-                  className={`shrink-0 rounded-none border px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.1em] transition-colors active:scale-[0.98] ${
+                  className={`relative shrink-0 px-3.5 py-3.5 font-sans text-[14px] font-medium transition-colors active:scale-[0.97] ${
                     active
-                      ? "border-[var(--status-organic)] bg-[var(--status-organic)] text-[#FAF9F6]"
-                      : "border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]"
+                      ? "text-[#1F4334]"
+                      : "text-[#53605A] hover:text-[#1F4334]"
                   }`}
                 >
                   <span className="inline-flex items-center gap-1.5">
                     <span>{locale === "vi" ? col.nameVi : col.nameEn}</span>
-                    <span className="tabular-data opacity-75">({count})</span>
+                    <span className="font-mono text-[11px] text-[#808C86] tabular-data">
+                      ({count})
+                    </span>
                   </span>
+                  {active && (
+                    <motion.span
+                      layoutId="catalogActiveBar"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 34,
+                      }}
+                      className="absolute bottom-0 left-2 right-2 h-[2.5px] rounded-full bg-[#1F4334]"
+                    />
+                  )}
                 </button>
               );
             })}
@@ -320,12 +340,12 @@ function CollectionsCatalogContent() {
 
         {/* Active Collection CTA Strip */}
         {activeCollection && (
-          <div className="mt-6 flex flex-col justify-between gap-4 border border-[var(--border-hairline)] border-l-2 border-l-[var(--accent-primary)] bg-[var(--bg-card)] p-5 sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-[#E5E2DA] border-l-4 border-l-[#1F4334] bg-white p-5 sm:flex-row sm:items-center">
             <div>
-              <p className="swiss-label text-[var(--accent-primary)]">
+              <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-[#9E6E3F]">
                 {locale === "vi" ? "Bộ Sưu Tập đang xem" : "Active Collection"}
               </p>
-              <p className="mt-1 text-sm text-[var(--ink-secondary)]">
+              <p className="mt-1 font-sans text-sm text-[#53605A]">
                 {locale === "vi"
                   ? activeCollection.descriptionVi
                   : activeCollection.descriptionEn}
@@ -334,9 +354,9 @@ function CollectionsCatalogContent() {
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="inline-flex shrink-0 items-center gap-2 rounded-none bg-[var(--accent-primary)] px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#FAF9F6] transition-colors hover:bg-[var(--accent-hover)] active:scale-[0.98]"
+              className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#1F4334] px-5 py-2.5 font-sans text-[13px] font-medium text-white transition-colors hover:bg-[#163226] active:scale-[0.97]"
             >
-              <FileText className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <FileText className="h-4 w-4" strokeWidth={1.6} />
               <span>
                 {locale === "vi"
                   ? "Báo giá dòng hàng này"
@@ -346,13 +366,13 @@ function CollectionsCatalogContent() {
           </div>
         )}
 
-        {/* Flat Swiss Product Grid / List */}
+        {/* Soft-Rounded Spaced Product Grid / List */}
         {filteredProducts.length === 0 ? (
-          <div className="mt-10 border border-[var(--border-hairline)] bg-[var(--bg-card)] p-16 text-center">
-            <p className="text-lg font-medium text-[var(--ink-primary)]">
+          <div className="mt-10 rounded-2xl border border-[#E5E2DA] bg-white p-16 text-center">
+            <p className="text-lg font-semibold text-[#1B2420]">
               {t.collections.emptyTitle}
             </p>
-            <p className="mt-2 text-sm text-[var(--ink-secondary)]">
+            <p className="mt-2 text-sm text-[#53605A]">
               {t.collections.emptySub}
             </p>
           </div>
@@ -360,8 +380,8 @@ function CollectionsCatalogContent() {
           <div
             className={
               viewMode === "grid"
-                ? "mt-8 grid border-l border-t border-[var(--border-hairline)] sm:grid-cols-2 lg:grid-cols-3"
-                : "mt-8 flex flex-col divide-y divide-[var(--border-hairline)] border border-[var(--border-hairline)]"
+                ? "mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+                : "mt-8 flex flex-col gap-5"
             }
           >
             {filteredProducts.map((product) => {
@@ -379,46 +399,59 @@ function CollectionsCatalogContent() {
               return (
                 <article
                   key={product.id}
-                  className={`group bg-[var(--bg-card)] transition-colors hover:bg-[var(--bg-surface)]/45 ${
+                  className={`group overflow-hidden rounded-2xl border border-[#E5E2DA] bg-white transition-all duration-300 ease-editorial hover:-translate-y-1.5 hover:border-[#BFCFC6] hover:shadow-[0_14px_32px_-14px_rgba(27,36,32,0.16)] ${
                     viewMode === "list"
                       ? "flex flex-col sm:flex-row"
-                      : "flex flex-col border-b border-r border-[var(--border-hairline)]"
+                      : "flex flex-col"
                   }`}
                 >
+                  {/* 4:3 Image + Slow Hover Zoom + Slide-Up Quick Preview Bar */}
                   <Link
                     href={`/products/${product.id}`}
-                    className={`relative block overflow-hidden border-[var(--border-hairline)] bg-[var(--bg-surface)] ${
+                    className={`relative block overflow-hidden bg-[#EFECE5] ${
                       viewMode === "list"
-                        ? "aspect-[4/3] border-b sm:aspect-auto sm:w-64 sm:shrink-0 sm:border-b-0 sm:border-r"
-                        : "aspect-[4/3] border-b"
+                        ? "aspect-[4/3] sm:aspect-auto sm:w-64 sm:shrink-0"
+                        : "aspect-[4/3]"
                     }`}
                   >
                     <img
-                      src={product.imageUrl || "/images/prod-coffee.jpg"}
+                      src={product.imageUrl || "/images/prod-coconut.jpg"}
                       alt={title}
                       loading="lazy"
                       decoding="async"
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
+                    <div className="pointer-events-none absolute inset-0 bg-[#1B2420]/0 transition-colors duration-300 group-hover:bg-[#1B2420]/20" />
                     {photoCount > 1 && (
-                      <span className="swiss-label absolute right-3 top-3 border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2 py-0.5 text-[var(--ink-primary)]">
-                        {photoCount} IMG
+                      <span className="absolute right-3 top-3 rounded-full bg-white/92 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#1B2420] backdrop-blur-sm">
+                        {photoCount} ảnh
                       </span>
                     )}
-                    <div className="swiss-label absolute inset-x-0 bottom-0 translate-y-full border-t border-white/15 bg-[#141413]/85 px-3 py-2 text-[#FAF9F6] transition-transform duration-300 ease-editorial group-hover:translate-y-0">
-                      {product.specs?.hsCode
-                        ? `HS ${product.specs.hsCode} • ${product.moq}`
-                        : `MOQ ${product.moq}`}
+                    <div className="absolute inset-x-0 bottom-0 translate-y-full bg-[#1B2420]/90 px-4 py-3 text-white opacity-0 backdrop-blur-sm transition-all duration-300 ease-editorial group-hover:translate-y-0 group-hover:opacity-100">
+                      <div className="flex items-center justify-between gap-2 text-xs font-medium">
+                        <span className="truncate font-mono text-[11px] text-[#E5E2DA]">
+                          MOQ {product.moq}
+                          {product.specs?.hsCode
+                            ? ` • HS ${product.specs.hsCode}`
+                            : ""}
+                        </span>
+                        <span className="shrink-0 text-[#DFC4A3]">
+                          {locale === "vi" ? "Xem nhanh →" : "Preview →"}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 truncate font-sans text-[11px] text-white/80">
+                        {product.origin} • {product.packagingSpec}
+                      </p>
                     </div>
                   </Link>
 
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <div className="swiss-label flex items-center justify-between gap-2">
-                      <span className="truncate text-[var(--accent-primary)]">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="truncate font-medium text-[#9E6E3F]">
                         {getColName(product.collectionId)}
                       </span>
                       {product.specs?.hsCode && (
-                        <span className="shrink-0 text-[var(--ink-muted)]">
+                        <span className="shrink-0 font-mono text-[11px] text-[#808C86]">
                           HS {product.specs.hsCode}
                         </span>
                       )}
@@ -426,77 +459,77 @@ function CollectionsCatalogContent() {
 
                     <Link
                       href={`/products/${product.id}`}
-                      className="mt-2.5 block text-lg font-medium leading-snug text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent-primary)]"
+                      className="mt-2 block font-sans text-base font-semibold leading-snug text-[#1B2420] transition-colors group-hover:text-[#1F4334] sm:text-[17px]"
                     >
                       {title}
                     </Link>
 
-                    <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--ink-secondary)]">
+                    <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#53605A]">
                       <MapPin
-                        className="h-3.5 w-3.5 shrink-0 text-[var(--status-organic)]"
-                        strokeWidth={1.5}
+                        className="h-3.5 w-3.5 shrink-0 text-[#1F4334]"
+                        strokeWidth={1.6}
                       />
                       <span>{product.origin}</span>
                     </p>
 
-                    <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
+                    <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-[#53605A] sm:text-sm">
                       {desc}
                     </p>
 
-                    <div className="mt-4 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] text-xs">
+                    <div className="mt-4 divide-y divide-[#EFECE5] border-y border-[#EFECE5] text-xs">
                       <div className="flex items-center justify-between gap-2 py-2">
-                        <span className="font-mono text-[11px] uppercase text-[var(--ink-muted)]">
+                        <span className="text-[#808C86]">
                           {t.collections.moq}
                         </span>
-                        <span className="font-mono text-[11px] font-medium text-[var(--ink-primary)] tabular-data">
+                        <span className="font-mono text-[11px] font-medium text-[#1B2420] tabular-data">
                           {product.moq}
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-2 py-2">
-                        <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] uppercase text-[var(--ink-muted)]">
+                        <span className="inline-flex shrink-0 items-center gap-1 text-[#808C86]">
                           <Package
-                            className="h-3 w-3 text-[var(--status-organic)]"
-                            strokeWidth={1.5}
+                            className="h-3.5 w-3.5 text-[#1F4334]"
+                            strokeWidth={1.6}
                           />
                           {t.collections.packaging}
                         </span>
-                        <span className="truncate text-right text-[var(--ink-primary)]">
+                        <span className="truncate text-right text-[#1B2420]">
                           {product.packagingSpec}
                         </span>
                       </div>
                     </div>
 
                     <div className="mt-auto pt-4">
-                      <p className="font-mono text-[11px] font-medium text-[var(--status-organic)]">
+                      <p className="font-sans text-xs font-medium text-[#1F4334]">
                         {product.priceLabel}
                       </p>
 
                       <div className="mt-3 grid grid-cols-2 gap-2">
                         <Link
                           href={`/products/${product.id}`}
-                          className="inline-flex items-center justify-center gap-1.5 rounded-none border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--ink-primary)] transition-colors hover:border-[var(--ink-primary)] active:scale-[0.98]"
+                          className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#D8D4CA] bg-[#F8F7F3] px-3 py-2.5 font-sans text-[13px] font-medium text-[#1B2420] transition-colors hover:border-[#1F4334] hover:text-[#1F4334] active:scale-[0.97]"
                         >
                           <span>{t.collections.viewDetails}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
                         </Link>
 
                         <button
                           type="button"
                           onClick={() => addToCart(product.id)}
-                          className={`inline-flex items-center justify-center gap-1.5 rounded-none px-3 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#FAF9F6] transition-colors active:scale-[0.98] ${
+                          className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 font-sans text-[13px] font-medium text-white transition-colors active:scale-[0.97] ${
                             isAdded
-                              ? "bg-[var(--status-organic)]"
-                              : "bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)]"
+                              ? "bg-[#9E6E3F]"
+                              : "bg-[#1F4334] hover:bg-[#163226]"
                           }`}
                         >
                           {isAdded ? (
                             <>
-                              <Check className="h-3.5 w-3.5" strokeWidth={1.5} />
+                              <Check className="h-3.5 w-3.5" strokeWidth={1.75} />
                               <span>{t.collections.added}</span>
                             </>
                           ) : (
                             <>
-                              <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />
+                              <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
                               <span>{t.collections.addToCart}</span>
                             </>
                           )}
@@ -520,7 +553,7 @@ function CollectionsCatalogContent() {
 
 export default function CollectionsPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[var(--bg-canvas)]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F8F7F3]" />}>
       <CollectionsCatalogContent />
     </Suspense>
   );

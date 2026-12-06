@@ -3,38 +3,39 @@
 @tailwind utilities;
 
 :root {
-  /* Raw Earth & Swiss Trade Palette */
-  --bg-canvas: #F3F1EC;
-  --bg-surface: #EAE6DF;
-  --bg-card: #FAF9F6;
-  --border-hairline: #D5CFC4;
+  /* Botanical Ivory & Deep Forest Palette */
+  --bg-canvas: #F8F7F3;
+  --bg-surface: #EFECE5;
+  --bg-card: #FFFFFF;
+  --border-hairline: #E5E2DA;
 
-  --ink-primary: #141413;
-  --ink-secondary: #5E5B54;
-  --ink-muted: #8A857C;
+  --ink-primary: #1B2420;
+  --ink-secondary: #53605A;
+  --ink-muted: #808C86;
 
-  --accent-primary: #B8432E;
-  --accent-hover: #963220;
-  --status-organic: #2C4035;
+  --accent-primary: #1F4334;
+  --accent-hover: #163226;
+  --status-organic: #1F4334;
+  --accent-warm: #9E6E3F;
 
   /* Editorial Easing */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Dynamic Tailwind Token Bindings (synced with /admin CMS) */
   --bg: var(--bg-canvas);
-  --bg-rgb: 243 241 236;
+  --bg-rgb: 248 247 243;
   --card: var(--bg-card);
-  --card-rgb: 250 249 246;
+  --card-rgb: 255 255 255;
   --primary: var(--status-organic);
-  --primary-rgb: 44 64 53;
-  --primary-fg: #FAF9F6;
+  --primary-rgb: 31 67 52;
+  --primary-fg: #FFFFFF;
   --accent: var(--accent-primary);
-  --accent-rgb: 184 67 46;
-  --accent-fg: #FAF9F6;
+  --accent-rgb: 31 67 52;
+  --accent-fg: #FFFFFF;
   --text: var(--ink-primary);
-  --text-rgb: 20 20 19;
+  --text-rgb: 27 36 32;
   --muted: var(--ink-secondary);
-  --muted-rgb: 94 91 84;
+  --muted-rgb: 83 96 90;
 }
 
 html {
@@ -56,14 +57,14 @@ body {
   .font-editorial {
     font-family: var(--font-newsreader), Georgia, serif;
     letter-spacing: -0.025em;
-    line-height: 1.08;
+    line-height: 1.06;
   }
 
   .swiss-label {
     font-family: var(--font-ibm-mono), ui-monospace, monospace;
     font-size: 11px;
     line-height: 1.4;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     font-variant-numeric: tabular-nums;
   }

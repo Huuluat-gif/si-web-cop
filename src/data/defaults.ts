@@ -5,15 +5,15 @@ export const THEME_PRESETS: Record<
   { labelVi: string; labelEn: string; theme: ThemeConfig }
 > = {
   "eco-agri": {
-    labelVi: "Editorial Limestone & Terracotta",
-    labelEn: "Editorial Terracotta",
+    labelVi: "Xanh Rừng & Ngà Tự Nhiên",
+    labelEn: "Botanical Forest & Ivory",
     theme: {
       presetId: "eco-agri",
-      primaryColor: "#2C4035",
-      accentColor: "#B8432E",
-      backgroundColor: "#F3F1EC",
-      cardColor: "#FAF9F6",
-      textColor: "#141413",
+      primaryColor: "#1F4334",
+      accentColor: "#9E6E3F",
+      backgroundColor: "#F8F7F3",
+      cardColor: "#FFFFFF",
+      textColor: "#1B2420",
     },
   },
   "dark-luxury": {
@@ -162,73 +162,73 @@ export const MARKET_NEWS = [
     id: "news-1",
     date: "28.11.2026",
     readTime: "4 phút đọc",
-    tagVi: "Cà phê & EUDR",
-    tagEn: "Coffee & EUDR",
-    titleVi: "Niên vụ Robusta Tây Nguyên 2026: Lô hàng truy xuất GPS đạt chuẩn EUDR tăng mạnh",
-    titleEn: "2026 Central Highlands Robusta Harvest: EUDR Polygon-Mapped Lots Surge",
+    tagVi: "Benzoin & Thảo mộc",
+    tagEn: "Benzoin & Botanicals",
+    titleVi: "Nhu cầu Nhựa Cánh Kiến Trắng (Siam Benzoin) & Thảo mộc Việt Nam tăng mạnh tại Châu Âu",
+    titleEn: "European Demand for Vietnamese Siam Benzoin Resin & Dried Herbs Surges",
     summaryVi:
-      "Hệ thống định vị vùng trồng giúp hơn 85% lô cà phê nhân xuất khẩu sang EU thông quan nhanh chóng theo quy định chống phá rừng.",
+      "Các nhà điều chế hương liệu và dược mỹ phẩm tại Pháp, Đức, Thụy Sĩ đang tăng cường thu mua trực tiếp nhựa Siam Benzoin phân loại Grade 1–4 kèm hồ sơ COA/MSDS minh bạch.",
     summaryEn:
-      "Polygon GPS mapping enables over 85% of export green coffee lots to clear EU Deforestation Regulation checks seamlessly.",
+      "Fragrance houses and botanical extractors in France, Germany, and Switzerland are accelerating direct sourcing of graded Vietnamese Siam Benzoin resin with verified COA/MSDS.",
     bodyVi: [
-      "Bước vào cao điểm thu hoạch niên vụ 2026–2027 tại Đắk Lắk và Lâm Đồng, nhu cầu từ các nhà rang xay Châu Âu đang dịch chuyển mạnh sang các lô hàng Robusta sàng 18 có đầy đủ tọa độ GeoJSON và hồ sơ truy xuất nguồn gốc EUDR.",
-      "SI IMPORT & EXPORT COMPANY LIMITED đã hoàn thiện số hóa 100% vùng liên kết nông hộ, giúp đối tác nhập khẩu tại Đức, Ý, Hà Lan và Thụy Điển nhận trọn bộ hồ sơ DDS (Due Diligence Statement) ngay khi tàu rời cảng Cát Lái.",
-      "Dự báo giá FOB Robusta Grade 1 sẽ duy trì ở vùng ổn định trong quý I/2027 nhờ sản lượng trái chín đạt tỷ lệ cao và quy trình chế biến ướt cải tiến giúp giảm tỷ lệ hạt đen vỡ xuống dưới 0.5%."
+      "Trong mùa khai thác năm nay tại Tây Bắc và Thanh Hóa, dòng nhựa cánh kiến trắng (Styrax tonkinensis) được phân loại thủ công chuẩn Grade 1–4 ghi nhận nhu cầu ổn định từ các hãng nước hoa và hương liệu tự nhiên Châu Âu.",
+      "SI IMPORT & EXPORT COMPANY LIMITED kiểm soát chặt quy trình làm sạch vỏ cây (< 1.5% tạp chất), đóng gói chống vón cục và cung cấp đầy đủ chứng từ COA, MSDS cùng vận tải hàng không/đường biển linh hoạt.",
+      "Song song đó, nhóm Thảo mộc sấy lạnh (sả cắt, gừng lát, nghệ, lá dứa) và Bột vỏ bời lời (Joss Powder) tiếp tục duy trì đơn hàng định kỳ quanh năm."
     ],
     bodyEn: [
-      "Entering peak 2026–2027 harvest across Dak Lak and Lam Dong, European roasters are accelerating procurement of Screen 18 Robusta backed by verified GeoJSON polygon coordinates and EUDR Due Diligence Statements.",
-      "SI IMPORT & EXPORT COMPANY LIMITED has digitized 100% of its cooperative sourcing network, enabling buyers in Germany, Italy, Netherlands, and Sweden to receive complete compliance dossiers upon vessel departure.",
-      "FOB Robusta Grade 1 pricing is projected to remain well-supported through Q1 2027, driven by higher ripe-cherry ratios and wet-polishing upgrades keeping black/broken defects under 0.5%."
+      "Across Northwest Vietnam and Thanh Hoa, hand-sorted Siam Benzoin resin (Styrax tonkinensis) Grades 1–4 is seeing strong procurement momentum from European natural fragrance and pharmaceutical buyers.",
+      "SI IMPORT & EXPORT COMPANY LIMITED maintains strict bark/impurity screening (< 1.5%), anti-clumping export packing, and full COA/MSDS documentation for both air and sea shipments.",
+      "Alongside Benzoin, our low-temperature dried botanical herbs and high-viscosity Joss binder powder continue steady year-round contract allocations."
     ],
-    imageUrl: "/images/prod-coffee.jpg",
+    imageUrl: "/images/news-benzoin.jpg",
   },
   {
     id: "news-2",
     date: "19.11.2026",
     readTime: "3 phút đọc",
-    tagVi: "Sản phẩm Dừa",
-    tagEn: "Coconut Exports",
-    titleVi: "Nhu cầu cơm dừa nạo sấy, mụn dừa và bát gáo dừa Bến Tre tăng 30% tại EU & Mỹ",
-    titleEn: "EU & US Demand for Ben Tre Desiccated Coconut, Coco Peat & Eco Bowls Rises 30%",
+    tagVi: "Trái cây IQF & Sấy",
+    tagEn: "IQF & Dried Produce",
+    titleVi: "Trái cây & Rau củ Cấp đông IQF và Sấy không đường dẫn đầu đơn hàng container lạnh Q4",
+    titleEn: "IQF Frozen & No-Sugar Dried Tropical Fruits Lead Q4 Reefer Container Orders",
     summaryVi:
-      "Các chuỗi bán lẻ xanh ưu tiên dòng sản phẩm chế biến sâu từ dừa và đồ thủ công tự nhiên có chứng nhận FSC / ISO.",
+      "Chuỗi F&B và siêu thị tại Mỹ, Nhật Bản, Hàn Quốc đẩy mạnh nhập khẩu xoài, chanh dây, thanh long cấp đông IQF và rau củ sấy giòn chân không OEM.",
     summaryEn:
-      "Green retailers are accelerating orders for value-added coconut derivatives and sustainable handcrafted tableware.",
+      "F&B chains and supermarkets in the US, Japan, and South Korea are expanding allocations for IQF mango, passion fruit, dragon fruit, and vacuum-fried vegetable chips.",
     bodyVi: [
-      "Bến Tre tiếp tục khẳng định vị thế trung tâm chế biến dừa hàng đầu Đông Nam Á với chuỗi giá trị không rác thải (Zero-Waste): từ cơm dừa nạo sấy High Fat, dầu dừa ép lạnh VCO đến mụn dừa ép khối Low-EC và bát gáo dừa thủ công.",
-      "Trong 6 tháng qua, đơn đặt hàng kết hợp nhiều dòng sản phẩm dừa trong cùng container ghép (Consolidated FCL) của SI IMPORT & EXPORT tăng trưởng trên 30%, giúp khách hàng tối ưu chi phí vận tải biển.",
-      "Tất cả lô hàng cơm dừa và dầu dừa đều được kiểm định vi sinh độc lập (SGS / Eurofins) và hỗ trợ đầy đủ chứng nhận Halal, Kosher & Organic theo từng thị trường đích."
+      "Công nghệ cấp đông nhanh siêu tốc IQF ở -40°C ngay sau thu hoạch giúp trái cây và rau củ Việt Nam giữ trọn độ ngọt Brix, màu sắc tự nhiên và cấu trúc thịt quả suốt 24 tháng bảo quản lạnh.",
+      "SI IMPORT & EXPORT hỗ trợ ghép đa dạng SKU (xoài hạt lựu, chanh dây viên, thanh long đỏ, khoai lang tím, đậu bắp) trong cùng container lạnh 20ft/40ft Reefer, đáp ứng chuẩn BRC, HACCP & FDA.",
+      "Đối với nhóm Trái cây & Rau củ sấy khô, dịch vụ gia công Private Label / OEM túi bán lẻ 100g–500g không đường đang tăng trưởng hơn 35%."
     ],
     bodyEn: [
-      "Ben Tre continues to lead Southeast Asia's zero-waste coconut value chain — spanning High-Fat desiccated coconut, cold-pressed VCO, buffered low-EC coco peat blocks, and reclaimed coconut shell tableware.",
-      "Over the past 6 months, multi-SKU consolidated FCL orders through SI IMPORT & EXPORT grew by over 30%, allowing importers to optimize ocean freight economics.",
-      "Every food-grade coconut lot undergoes independent SGS/Eurofins microbiology screening with Halal, Kosher, and Organic documentation tailored to destination regulations."
+      "Rapid -40°C IQF freezing within hours of harvest locks in natural Brix sweetness, vibrant pigment, and crisp cell structure across a 24-month cold-chain shelf life.",
+      "SI IMPORT & EXPORT offers flexible multi-SKU consolidation inside 20ft/40ft Reefer containers under BRC, HACCP, and US FDA compliance.",
+      "In parallel, our Dried Fruit & Vegetable line is experiencing 35%+ growth in no-added-sugar OEM retail pouches and vacuum-fried crispy chips."
     ],
-    imageUrl: "/images/prod-coconut.jpg",
+    imageUrl: "/images/prod-frozen-fruit.jpg",
   },
   {
     id: "news-3",
     date: "05.11.2026",
     readTime: "3 phút đọc",
-    tagVi: "Gia vị & Thú cưng",
-    tagEn: "Spices & Pet Chews",
-    titleVi: "Gỗ cà phê gặm cho thú cưng & Quế Cassia Việt Nam dẫn đầu xu hướng tự nhiên",
-    titleEn: "Vietnamese Coffee Wood Pet Chews & Cassia Cinnamon Lead Natural Export Trends",
+    tagVi: "Sacha Inchi & Eco",
+    tagEn: "Sacha Inchi & Green Trade",
+    titleVi: "Siêu hạt Sacha Inchi, Sản phẩm Dừa & Mây đan Rattan mở rộng thị phần bán lẻ xanh",
+    titleEn: "Sacha Inchi Superfood, Coconut Derivatives & Handwoven Rattan Expand Green Retail Share",
     summaryVi:
-      "Các nhà nhập khẩu tại Đức, Nhật Bản và Hoa Kỳ tăng mạnh đơn hàng đồ chơi thú cưng 100% từ gỗ cà phê và xơ dừa tự nhiên.",
+      "Xu hướng dinh dưỡng thuần thực vật (Omega 3-6-9) và nội thất bền vững tạo đà tăng trưởng mạnh cho Sacha Inchi, dầu dừa VCO, bát gáo dừa và mây đan Việt Nam.",
     summaryEn:
-      "Importers in Germany, Japan, and the US are expanding orders for 100% natural coffee wood and coco-fiber pet chews.",
+      "Plant-based Omega 3-6-9 nutrition and sustainable homeware trends are driving strong global demand for Vietnamese Sacha Inchi, VCO, eco tableware, and artisan rattan.",
     bodyVi: [
-      "Xu hướng tiêu dùng bền vững cho thú cưng (Eco-Pet Care) tại Châu Âu và Bắc Mỹ đang tạo đà tăng trưởng bứt phá cho sản phẩm thanh gỗ cà phê gặm cho chó, thanh mía sấy và bóng xơ dừa từ Việt Nam.",
-      "Nhờ nguồn gỗ cành cà phê già thu hoạch định kỳ hàng năm tại Tây Nguyên, sản phẩm không gây chặt phá rừng, không chứa caffeine, cực kỳ bền chắc và an toàn cho răng miệng thú cưng.",
-      "SI IMPORT & EXPORT cung cấp trọn gói dịch vụ OEM từ phân loại size XS–XL, sấy khử trùng nhiệt (Heat Treatment), gắn tem treo thương hiệu riêng đến kiểm dịch thực vật xuất khẩu."
+      "Hạt Sacha Inchi rang nguyên vị, dầu ép lạnh giàu Omega-3 thực vật (ALA >= 45%) và bột đạm thực vật 60% Protein từ vùng cao nguyên Việt Nam đang trở thành nguồn nguyên liệu ưa chuộng của ngành thực phẩm bổ sung tại EU & Bắc Mỹ.",
+      "Cùng với chuỗi giá trị Dừa Bến Tre (Cơm dừa High Fat, Dầu dừa VCO, Bát gáo dừa) và làng nghề Mây đan Rattan, đối tác có thể kết hợp đơn hàng xanh trọn gói từ thực phẩm đến gia dụng thân thiện môi trường.",
+      "Mọi lô hàng đều đi kèm kiểm nghiệm độc lập, hun trùng chuẩn quốc tế và hỗ trợ thiết kế bao bì theo thương hiệu riêng."
     ],
     bodyEn: [
-      "The Eco-Pet Care movement across Europe and North America is driving surging demand for Vietnamese coffee wood dog chews, dried sugarcane sticks, and natural coco-fiber pet toys.",
-      "Sourced from annual pruning of mature highland coffee trees, coffee wood chews are deforestation-free, caffeine-free, splinter-safe, and naturally support canine dental health.",
-      "SI IMPORT & EXPORT provides turnkey OEM fulfillment including XS–XL sizing, kiln heat treatment, private-label hangtags, and phytosanitary export clearance."
+      "Highland-grown Vietnamese Sacha Inchi roasted kernels, cold-pressed Omega-3 oil (>= 45% ALA), and 60% plant protein powder are rapidly gaining share among EU and North American nutraceutical brands.",
+      "Paired with Ben Tre coconut derivatives and kiln-dried Vietnamese rattan homeware, importers can consolidate sustainable food and eco-lifestyle lines under one export partner.",
+      "Every shipment includes independent lab testing, phytosanitary/fumigation certification, and turnkey OEM packaging support."
     ],
-    imageUrl: "/images/prod-pet-chew.jpg",
+    imageUrl: "/images/prod-sacha-inchi.jpg",
   },
 ];
 
@@ -244,9 +244,9 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     heroHeadlineVi: "Kiến tạo Chuẩn mực Xuất khẩu Nông sản Việt ra Thế giới",
     heroHeadlineEn: "Defining the Global Standard for Vietnamese Agricultural Export",
     heroSubtitleVi:
-      "SI IMPORT & EXPORT COMPANY LIMITED cung ứng trọn gói 8 dòng hàng xuất khẩu chủ lực: Sản phẩm từ Dừa, Trái cây & Hạt, Gia vị & Cà phê, Thủ công mỹ nghệ Eco, Hữu cơ, Thức ăn chăn nuôi, Rong biển và Sản phẩm thú cưng tự nhiên.",
+      "SI IMPORT & EXPORT COMPANY LIMITED cung ứng trọn gói 11 bộ sưu tập xuất khẩu chủ lực: Sản phẩm Dừa, Thân thiện môi trường, Trái cây & Rau củ tươi/đông lạnh/sấy khô, Thảo mộc, Nguyên liệu nhang trầm, Mây đan Rattan, Rong biển, Nhựa Benzoin và Sacha Inchi.",
     heroSubtitleEn:
-      "Direct sourcing, factory-level QC, and container logistics across 8 specialized Vietnamese export collections — from coconut derivatives and fine spices to eco-handicrafts and natural pet chews.",
+      "Direct sourcing, factory-level QC, and container logistics across 11 specialized Vietnamese export collections — from Coconut Products, Fresh/Frozen/Dried Fruits & Vegetables, Herbs, and Seaweed to Benzoin, Incense Raw Materials, Rattan, Eco-Friendly goods, and Sacha Inchi.",
     heroImageUrl: "/images/hero-agri.jpg",
     contactEmail: "export@siimportexport.com",
     contactPhone: "+84 28 3899 6868",
@@ -278,11 +278,13 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       "Nâng tầm giá trị nông sản & sản phẩm tự nhiên Việt Nam trên bản đồ thương mại toàn cầu bằng kỷ luật chất lượng, truy xuất minh bạch và dịch vụ xuất nhập khẩu tận tâm.",
     missionEn:
       "Elevating Vietnamese agricultural and natural products on the global trade map through uncompromising quality discipline, transparent traceability, and dedicated B2B logistics.",
-    imageUrl: "/images/prod-coffee.jpg",
+    imageUrl: "/images/prod-sacha-inchi.jpg",
+    secondaryImage1: "/images/prod-coconut.jpg",
+    secondaryImage2: "/images/prod-benzoin.jpg",
     stats: [
       { id: "s1", value: 38, suffix: "+", labelVi: "Quốc gia & Thị trường", labelEn: "Export Markets" },
       { id: "s2", value: 14500, suffix: "+", labelVi: "Tấn Hàng Hóa / Năm", labelEn: "Metric Tons / Year" },
-      { id: "s3", value: 8, suffix: "", labelVi: "Bộ Sưu Tập Chủ Lực", labelEn: "Export Collections" },
+      { id: "s3", value: 11, suffix: "", labelVi: "Bộ Sưu Tập Chủ Lực", labelEn: "Export Collections" },
       { id: "s4", value: 99.4, suffix: "%", decimals: 1, labelVi: "Tỷ lệ Giao Đúng Hạn", labelEn: "On-Time Vessel Rate" },
     ],
   },
@@ -294,70 +296,128 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     certifications: true,
     news: true,
   },
+  logisticsImages: [
+    "/images/logistics-sourcing.jpg",
+    "/images/logistics-qc.jpg",
+    "/images/logistics-packaging.jpg",
+    "/images/logistics-container.jpg",
+    "/images/logistics-delivery.jpg",
+  ],
+  newsImages: [
+    "/images/news-benzoin.jpg",
+    "/images/prod-frozen-fruit.jpg",
+    "/images/prod-sacha-inchi.jpg",
+  ],
   collections: [
     {
       id: "col-coconut",
       nameVi: "Sản Phẩm Từ Dừa",
       nameEn: "Coconut Products",
-      descriptionVi: "Cơm dừa nạo sấy, dầu dừa nguyên chất VCO, mụn dừa ép khối và than gáo dừa Bến Tre.",
-      descriptionEn: "Desiccated coconut, virgin coconut oil, coco peat blocks & shell charcoal from Ben Tre.",
+      descriptionVi:
+        "Cơm dừa nạo sấy High Fat, dầu dừa nguyên chất ép lạnh VCO, mụn dừa ép khối Low-EC và nguyên liệu dừa Bến Tre.",
+      descriptionEn:
+        "High-fat desiccated coconut, cold-pressed virgin coconut oil (VCO), washed low-EC coco peat blocks & Ben Tre derivatives.",
       imageUrl: "/images/prod-coconut.jpg",
     },
     {
-      id: "col-fruits-nuts",
-      nameVi: "Trái Cây, Rau Củ & Hạt",
-      nameEn: "Fruits, Vegetables & Nuts",
-      descriptionVi: "Hạt điều W320, trái cây sấy dẻo không đường, trái cây đóng hộp & rau củ xuất khẩu.",
-      descriptionEn: "AFI W320 cashews, soft-dried tropical fruits, canned fruits in syrup & fresh produce.",
-      imageUrl: "/images/prod-dried-fruit.jpg",
+      id: "col-eco-friendly",
+      nameVi: "Sản Phẩm Thân Thiện Môi Trường",
+      nameEn: "Eco-Friendly",
+      descriptionVi:
+        "Bát gáo dừa đánh bóng tự nhiên, bộ muỗng nĩa gỗ dừa, đĩa mo cau và bao bì phân hủy sinh học chuẩn xuất khẩu.",
+      descriptionEn:
+        "Natural polished coconut shell bowls, wooden tableware, palm leaf plates & biodegradable eco-friendly consumer goods.",
+      imageUrl: "/images/prod-eco-friendly.jpg",
     },
     {
-      id: "col-spices-coffee",
-      nameVi: "Thảo Mộc, Gia Vị & Cà Phê",
-      nameEn: "Herbs, Spices & Coffee",
-      descriptionVi: "Cà phê nhân Robusta, tiêu đen ASTA, quế điếu Cassia, hoa hồi & tinh dầu tự nhiên.",
-      descriptionEn: "Robusta green coffee, ASTA black pepper, Cassia quills, star anise & essential oils.",
-      imageUrl: "/images/prod-pepper.jpg",
+      id: "col-fruits-vegetables",
+      nameVi: "Trái Cây & Rau Củ",
+      nameEn: "Fruits - Vegetables",
+      descriptionVi:
+        "Trái cây nhiệt đới tươi tuyển chọn (Thanh long, Chanh không hạt, Xoài, Chanh dây) và trái cây đóng hộp chuẩn GlobalG.A.P. & FDA.",
+      descriptionEn:
+        "Selected Vietnamese tropical fresh fruits (Dragon Fruit, Seedless Lime, Mango, Passion Fruit) & HACCP/FDA canned produce.",
+      imageUrl: "/images/prod-fresh-fruits.jpg",
     },
     {
-      id: "col-handicrafts",
-      nameVi: "Thủ Công Mỹ Nghệ & Eco",
-      nameEn: "Handicrafts & Eco Goods",
-      descriptionVi: "Bát gáo dừa, muỗng gỗ dừa, ống hút tre và giỏ cói mây tre đan thân thiện môi trường.",
-      descriptionEn: "Handcrafted coconut shell bowls, bamboo straws, seagrass & rattan homeware.",
-      imageUrl: "/images/prod-handicraft.jpg",
+      id: "col-herbs",
+      nameVi: "Thảo Mộc",
+      nameEn: "Herbs",
+      descriptionVi:
+        "Thảo mộc sấy khô tự nhiên, sả cắt khúc, gừng lát, nghệ vàng, lá dứa và nguyên liệu trà thảo dược xuất khẩu.",
+      descriptionEn:
+        "Sun-dried Vietnamese botanical herbs — cut lemongrass, sliced ginger, turmeric, pandan leaves & herbal infusion raw materials.",
+      imageUrl: "/images/prod-herbs.jpg",
     },
     {
-      id: "col-organic-grains",
-      nameVi: "Hữu Cơ & Ngũ Cốc",
-      nameEn: "Organic & Grains",
-      descriptionVi: "Gạo thơm ST25, tinh bột sắn, bột củ năng hữu cơ và các loại hạt đậu xuất khẩu.",
-      descriptionEn: "ST25 fragrant rice, organic tapioca/arrowroot starch powder & dried lotus seeds.",
-      imageUrl: "/images/prod-rice.jpg",
+      id: "col-incense-raw",
+      nameVi: "Nguyên Liệu Nhang Trầm",
+      nameEn: "Incense - Raw Material",
+      descriptionVi:
+        "Bột vỏ bời lời kết dính (Joss Powder), bột gỗ quế, bột trầm hương, tăm nhang và nguyên liệu sản xuất nhang sạch tự nhiên.",
+      descriptionEn:
+        "Natural Litsea glutinosa (Joss) binder powder, cinnamon wood powder, agarwood dust & clean raw materials for incense makers.",
+      imageUrl: "/images/prod-incense-raw.jpg",
     },
     {
-      id: "col-animal-feed",
-      nameVi: "Thức Ăn Chăn Nuôi & Phụ Phẩm",
-      nameEn: "Animal Feed & Agro Waste",
-      descriptionVi: "Viên nén bã mía, bã mía ủ chua, bột cá biển độ đạm cao & phụ phẩm nông nghiệp.",
-      descriptionEn: "Sugarcane bagasse pellets, bagasse silage, marine fish meal & agro-biomass feeds.",
-      imageUrl: "/images/prod-animal-feed.jpg",
+      id: "col-rattan",
+      nameVi: "Mây Đan & Rattan",
+      nameEn: "Rattan",
+      descriptionVi:
+        "Giỏ mây đan tay, khay trang trí, chậu cây và nội thất mây tự nhiên sấy lò chống mốc chuẩn Scandinavian & Japandi.",
+      descriptionEn:
+        "Artisan handwoven natural rattan baskets, serving trays, planters & kiln-dried anti-mold home decor for international importers.",
+      imageUrl: "/images/prod-rattan.jpg",
     },
     {
-      id: "col-seaweed-seafood",
-      nameVi: "Rong Biển & Thủy Sản Khô",
-      nameEn: "Seaweed & Dried Seafood",
-      descriptionVi: "Rong nho tách nước, rong biển khô, bột rong biển và thủy sản khô đạt chuẩn xuất khẩu.",
-      descriptionEn: "Dehydrated sea grapes, dried seaweed, seaweed powder & export dried seafood.",
-      imageUrl: "/images/prod-seaweed.jpg",
+      id: "col-seaweed",
+      nameVi: "Sản Phẩm Rong Biển",
+      nameEn: "Seaweed Products",
+      descriptionVi:
+        "Rong nho tách nước Khánh Hòa (Umibudo), rong sụn khô (Cottonii), rong mơ (Sargassum) và bột rong biển thực phẩm & công nghiệp.",
+      descriptionEn:
+        "Dehydrated Nha Trang sea grapes (Umibudo), sun-dried Cottonii & Sargassum seaweed & food/industrial seaweed powder.",
+      imageUrl: "/images/prod-sea-grapes.jpg",
     },
     {
-      id: "col-pet-products",
-      nameVi: "Sản Phẩm Thú Cưng Tự Nhiên",
-      nameEn: "Natural Pet Products",
-      descriptionVi: "Gỗ cà phê gặm cho chó, thanh mía sấy, gỗ quế và bóng/thảm xơ dừa tự nhiên cho thú cưng.",
-      descriptionEn: "Natural coffee wood dog chews, dried sugarcane sticks, coco chew balls & reptile mats.",
-      imageUrl: "/images/prod-pet-chew.jpg",
+      id: "col-benzoin",
+      nameVi: "Nhựa Cánh Kiến Trắng (Benzoin)",
+      nameEn: "Benzoin",
+      descriptionVi:
+        "Nhựa cánh kiến trắng (Siam Benzoin Resin — Styrax tonkinensis) phân loại nguyên hạt/giọt tuyển chọn cho nước hoa, hương liệu & dược phẩm.",
+      descriptionEn:
+        "Premium Vietnamese Siam Benzoin resin tears (Styrax tonkinensis) graded for fine perfumery, natural fragrances & pharmaceuticals.",
+      imageUrl: "/images/prod-benzoin.jpg",
+    },
+    {
+      id: "col-frozen-fruit-veg",
+      nameVi: "Trái Cây & Rau Củ Đông Lạnh",
+      nameEn: "Frozen Fruit + Vegetable",
+      descriptionVi:
+        "Trái cây nhiệt đới & rau củ cấp đông nhanh IQF (Xoài, Chanh dây, Thanh long, Khoai lang tím, Bắp ngọt, Đậu bắp) giữ trọn dưỡng chất.",
+      descriptionEn:
+        "IQF quick-frozen tropical fruits and vegetables (Mango, Passion Fruit, Dragon Fruit, Sweet Potato, Corn, Okra) preserving peak harvest flavor.",
+      imageUrl: "/images/prod-frozen-fruit.jpg",
+    },
+    {
+      id: "col-dried-fruit-veg",
+      nameVi: "Trái Cây & Rau Củ Sấy Khô",
+      nameEn: "Dried Fruit + Vegetable",
+      descriptionVi:
+        "Xoài sấy dẻo, thanh long sấy, mít sấy giòn và rau củ sấy chân không không đường, hỗ trợ gia công OEM & Bulk xuất khẩu.",
+      descriptionEn:
+        "Soft-dried mango, dragon fruit, vacuum-fried jackfruit & crispy vegetable chips with no added sugar — bulk & OEM private label.",
+      imageUrl: "/images/prod-dried-veg.jpg",
+    },
+    {
+      id: "col-sacha-inchi",
+      nameVi: "Hạt & Dầu Sacha Inchi",
+      nameEn: "Sacha Inchi",
+      descriptionVi:
+        "Hạt Sacha Inchi rang nguyên vị, nhân Sacha Inchi tách vỏ, dầu ép lạnh giàu Omega 3-6-9 và bột đạm thực vật Sacha Inchi.",
+      descriptionEn:
+        "Vietnamese Sacha Inchi roasted seeds, raw kernels, cold-pressed extra virgin Omega 3-6-9 oil & plant-based Sacha Inchi protein powder.",
+      imageUrl: "/images/prod-sacha-inchi.jpg",
     },
   ],
   products: [
@@ -393,7 +453,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       packagingSpec: "Phuy 190kg / Flexibag 21 MT / Hũ thủy tinh OEM",
       moq: "5 MT hoặc 1 x 20ft FCL",
       priceLabel: "FOB / CIF — Hỗ trợ OEM",
-      imageUrl: "/images/prod-coconut.jpg",
+      imageUrl: "/images/prod-vco-oil.jpg",
       description:
         "Dầu dừa nguyên chất ép lạnh ly tâm từ cơm dừa tươi trong 24h, trong suốt tự nhiên, hàm lượng Axit Lauric >= 48%, đạt chuẩn USDA Organic & EU Organic.",
       descriptionEn:
@@ -406,57 +466,381 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
         portOfLoading: "Cat Lai Port, HCMC",
       },
     },
+
+    // 2. ECO-FRIENDLY
     {
-      id: "prod-coco-peat",
-      name: "Mụn Dừa Ép Khối 5kg & Xơ Dừa Xuất Khẩu (Low EC)",
-      nameEn: "Washed Low-EC Coco Peat 5kg Blocks & Coir Fiber",
-      collectionId: "col-coconut",
-      origin: "Bến Tre & Trà Vinh, Việt Nam",
-      packagingSpec: "Khối ép 5kg (200 khối/pallet) — 20–24 MT / 40ft HC",
-      moq: "22 MT (1 x 40ft HC)",
-      priceLabel: "FOB Cát Lái — Giá xưởng",
-      imageUrl: "/images/prod-coconut.jpg",
+      id: "prod-coconut-bowls",
+      name: "Bát Gáo Dừa & Bộ Muỗng Nĩa Gỗ Dừa Thủ Công",
+      nameEn: "Handcrafted Polished Coconut Shell Bowls & Spoons",
+      collectionId: "col-eco-friendly",
+      origin: "Bến Tre, Việt Nam",
+      packagingSpec: "Thùng carton 100 cái (Bọc giấy chống sốc / Hộp quà OEM)",
+      moq: "1,000 Bộ (Hỗ trợ khắc Laser Logo)",
+      priceLabel: "FOB Cát Lái — Giá xuất xưởng",
+      imageUrl: "/images/prod-eco-friendly.jpg",
       description:
-        "Mụn dừa đã qua xử lý xả chát độ dẫn điện thấp (EC < 0.5 mS/cm), độ nở đạt 70–75 lít/khối 5kg, chuyên dùng cho nhà kính công nghệ cao tại Hà Lan, Hàn Quốc, Nhật Bản và Mỹ.",
+        "Bát gáo dừa 100% tự nhiên đánh bóng bằng dầu dừa nguyên chất, an toàn thực phẩm (LFGB/FDA), nhận khắc laser logo thương hiệu cho chuỗi nhà hàng xanh & bán lẻ Amazon/Etsy.",
       descriptionEn:
-        "Buffered low-EC (< 0.5 mS/cm) washed coco peat 5kg briquettes yielding 70–75L expansion, engineered for commercial hydroponic greenhouses in EU, US, Korea & Japan.",
+        "100% natural reclaimed coconut shell bowls polished with virgin coconut oil, LFGB/FDA food-safe, custom laser logo engraving for eco-brands and retailers.",
+      featured: true,
+      specs: {
+        moisture: "Dry Polished",
+        shelfLife: "Reusable / Eco",
+        hsCode: "4419.90",
+        portOfLoading: "Cat Lai Port, HCMC",
+      },
+    },
+    {
+      id: "prod-eco-cutlery",
+      name: "Đĩa Mo Cau, Dụng Cụ Gỗ Tự Nhiên & Bao Bì Phân Hủy Sinh Học",
+      nameEn: "Palm Leaf Plates, Natural Wood Cutlery & Biodegradable Packaging",
+      collectionId: "col-eco-friendly",
+      origin: "Đồng Nai & Bến Tre, Việt Nam",
+      packagingSpec: "Bộ đóng túi giấy Kraft OEM / Thùng carton 2,000 bộ",
+      moq: "5,000 Bộ (OEM / Private Label)",
+      priceLabel: "FOB Cát Lái — Báo giá OEM",
+      imageUrl: "/images/prod-handicraft.jpg",
+      description:
+        "Bộ đĩa mo cau ép nhiệt, dao muỗng nĩa gỗ tự nhiên và bao bì thân thiện môi trường không hóa chất tẩy trắng, đạt chứng nhận tiếp xúc thực phẩm EU/FDA cho chuỗi F&B và khách sạn xanh.",
+      descriptionEn:
+        "Heat-pressed palm leaf plates, biodegradable natural wood cutlery, and eco-friendly foodservice items certified EU/FDA food-contact safe for sustainable hospitality.",
       featured: false,
       specs: {
-        moisture: "15% – 18%",
-        shelfLife: "36 tháng / months",
-        hsCode: "5305.00",
+        moisture: "Max 10%",
+        shelfLife: "24 tháng / months",
+        hsCode: "4419.19",
         portOfLoading: "Cat Lai Port, HCMC",
       },
     },
 
-    // 2. FRUITS, VEGETABLES & NUTS
+    // 3. FRUITS - VEGETABLES
     {
-      id: "prod-cashew-w320",
-      name: "Hạt Điều Nhân Trắng W320 Chuẩn AFI Xuất Khẩu",
-      nameEn: "Whole White Cashew Kernels W320 (AFI Grade)",
-      collectionId: "col-fruits-nuts",
-      origin: "Bình Phước, Việt Nam",
-      packagingSpec: "Hút chân không 22.68kg (50lbs) / Thùng carton",
-      moq: "16 MT (1 x 20ft FCL)",
-      priceLabel: "FOB Cát Lái — Yêu cầu báo giá",
-      imageUrl: "/images/prod-cashew.jpg",
+      id: "prod-fresh-dragon-fruit",
+      name: "Thanh Long Ruột Đỏ, Chanh Không Hạt & Xoài Tươi Xuất Khẩu",
+      nameEn: "Fresh Export Red Dragon Fruit, Seedless Lime & Golden Mango",
+      collectionId: "col-fruits-vegetables",
+      origin: "Bình Thuận & Long An, Việt Nam",
+      packagingSpec: "Thùng carton 4.5kg / 9kg — Container lạnh Reefer",
+      moq: "1 x 20ft / 40ft Reefer (hoặc Air Cargo)",
+      priceLabel: "FOB / Air CIF — Báo giá theo mùa vụ",
+      imageUrl: "/images/prod-fresh-fruits.jpg",
       description:
-        "Hạt điều nhân trắng nguyên hạt W320 từ thủ phủ điều Bình Phước. Màu trắng ngà tự nhiên, giòn béo đặc trưng, đóng gói hút chân không bơm khí Nitơ bảo quản tối ưu.",
+        "Trái cây tươi tuyển chọn trực tiếp từ vùng trồng đạt chuẩn GlobalG.A.P., xử lý chiếu xạ/hơi nước nóng theo quy định kiểm dịch thực vật của EU, Mỹ, Nhật & Úc.",
       descriptionEn:
-        "Premium AFI-grade W320 whole cashew kernels sourced from Binh Phuoc. Natural ivory color, sweet creamy crunch, nitrogen-flushed vacuum packs.",
-      featured: true,
+        "GlobalG.A.P.-certified fresh red dragon fruit, seedless lime, and golden mango — vapor heat or irradiation treated to meet EU, US, Japan & Australia phytosanitary protocols.",
+      featured: false,
       specs: {
-        moisture: "Max 5.0%",
-        shelfLife: "18 tháng / months",
-        hsCode: "0801.32",
+        moisture: "Fresh Cold-Chain",
+        shelfLife: "21–30 ngày / days (Reefer)",
+        hsCode: "0810.90",
+        portOfLoading: "Cat Lai / Tan Son Nhat Air",
+      },
+    },
+    {
+      id: "prod-canned-fruits",
+      name: "Nhãn, Vải & Đào Ngâm Đóng Hộp Xuất Khẩu (In Light Syrup)",
+      nameEn: "Canned Longan, Lychee & Peach in Light Syrup",
+      collectionId: "col-fruits-vegetables",
+      origin: "Đồng bằng Sông Cửu Long, Việt Nam",
+      packagingSpec: "Lon thiếc 565g (20oz) / 3kg (A10) — 24 lon/thùng",
+      moq: "1 x 20ft FCL (~1,800 Cartons)",
+      priceLabel: "FOB Cát Lái — Hỗ trợ nhãn riêng",
+      imageUrl: "/images/prod-fresh-fruits.jpg",
+      description:
+        "Trái cây nhiệt đới tuyển chọn đóng hộp trong nước đường thanh nhẹ (Brix 14–16%), giữ độ giòn tự nhiên, dây chuyền tiệt trùng đạt chuẩn HACCP & FDA.",
+      descriptionEn:
+        "Selected tropical longan, lychee, and yellow peach packed in light syrup (14–16% Brix), crisp texture, processed on HACCP & FDA-registered canning lines.",
+      featured: false,
+      specs: {
+        moisture: "Brix 14–16%",
+        shelfLife: "24 tháng / months",
+        hsCode: "2008.99",
+        portOfLoading: "Cat Lai Port, HCMC",
+      },
+    },
+
+    // 4. HERBS
+    {
+      id: "prod-dried-lemongrass-herbs",
+      name: "Sả Cắt Khúc, Gừng Lát & Nghệ Vàng Sấy Khô Xuất Khẩu",
+      nameEn: "Dried Cut Lemongrass, Sliced Ginger & Turmeric Herbs",
+      collectionId: "col-herbs",
+      origin: "Lâm Đồng & Tây Nguyên, Việt Nam",
+      packagingSpec: "Bao PP/PE 15kg – 25kg hoặc Thùng carton lót túi PE",
+      moq: "2 MT (LCL / 20ft FCL)",
+      priceLabel: "FOB Cát Lái — Báo giá theo quy cách cắt",
+      imageUrl: "/images/prod-herbs.jpg",
+      description:
+        "Thảo mộc tự nhiên sấy nhiệt độ thấp giữ trọn hương tinh dầu (sả cắt 3–5mm/1–2cm, gừng lát, nghệ lát, lá dứa), kiểm soát dư lượng thuốc bảo vệ thực vật theo chuẩn EU MRL.",
+      descriptionEn:
+        "Low-temperature dried botanical herbs (cut lemongrass, ginger slices, turmeric slices, pandan leaves) retaining full essential oil aroma and EU MRL compliance.",
+      featured: false,
+      specs: {
+        moisture: "Max 10.0%",
+        shelfLife: "24 tháng / months",
+        hsCode: "1211.90",
         portOfLoading: "Cat Lai Port, HCMC",
       },
     },
     {
+      id: "prod-botanical-tea-herbs",
+      name: "Lá Dứa Sấy Khô, Hoa Đậu Biếc & Thảo Dược Trà Túi Lọc",
+      nameEn: "Dried Pandan Leaf, Butterfly Pea & Tea-Cut Botanical Herbs",
+      collectionId: "col-herbs",
+      origin: "Đồng bằng Sông Cửu Long & Lâm Đồng, Việt Nam",
+      packagingSpec: "Thùng carton 10kg / Túi PE hút ẩm — Cắt Tea-Bag Cut (TBC)",
+      moq: "1 MT (Air / Sea LCL)",
+      priceLabel: "FOB Cát Lái — Hỗ trợ mẫu thử",
+      imageUrl: "/images/prod-herbs.jpg",
+      description:
+        "Nguyên liệu thảo mộc xanh sạch phơi/sấy lạnh giữ màu tự nhiên, cắt cỡ Tea-Bag Cut (1–3mm) hoặc nguyên lá/hoa chuyên cung cấp cho các nhà máy trà thảo dược tại EU, Mỹ & Nhật Bản.",
+      descriptionEn:
+        "Clean cold-dried botanical leaves and flowers available whole or Tea-Bag Cut (1–3mm), preserving natural pigment and aroma for international herbal tea blenders.",
+      featured: false,
+      specs: {
+        moisture: "Max 9.5%",
+        shelfLife: "24 tháng / months",
+        hsCode: "1211.90",
+        portOfLoading: "Cat Lai / Tan Son Nhat Air",
+      },
+    },
+
+    // 5. INCENSE - RAW MATERIAL
+    {
+      id: "prod-joss-powder",
+      name: "Bột Vỏ Bời Lời Kết Dính (Joss / Litsea Glutinosa Powder)",
+      nameEn: "High-Viscosity Litsea Glutinosa (Joss) Incense Binder Powder",
+      collectionId: "col-incense-raw",
+      origin: "Gia Lai & Quảng Nam, Việt Nam",
+      packagingSpec: "Bao PP lót PE 25kg / 50kg (Độ mịn 80–100 Mesh)",
+      moq: "10 MT (LCL / 20ft FCL)",
+      priceLabel: "FOB Cát Lái / Đà Nẵng — Báo giá theo độ nhớt",
+      imageUrl: "/images/prod-incense-raw.jpg",
+      description:
+        "Bột vỏ cây bời lời đỏ nguyên chất 100%, độ kết dính cao (Viscosity 1,500–3,000 cps), nghiền mịn 80–100 mesh, chuyên làm chất kết dính tự nhiên sản xuất nhang xuất khẩu Ấn Độ, Đài Loan, Nhật Bản.",
+      descriptionEn:
+        "100% pure red Litsea glutinosa bark powder (Joss powder), high natural viscosity (1,500–3,000 cps), finely milled 80–100 mesh for premium incense manufacturing.",
+      featured: false,
+      specs: {
+        moisture: "Max 12.0%",
+        shelfLife: "24 tháng / months",
+        hsCode: "1404.90",
+        portOfLoading: "Cat Lai / Da Nang Port",
+      },
+    },
+    {
+      id: "prod-incense-wood-powder",
+      name: "Bột Gỗ Quế & Bột Trầm Hương Nguyên Liệu Làm Nhang",
+      nameEn: "Cinnamon Wood Powder & Agarwood Incense Raw Material",
+      collectionId: "col-incense-raw",
+      origin: "Quảng Nam & Yên Bái, Việt Nam",
+      packagingSpec: "Bao PP/PE 25kg — Độ mịn 80–120 Mesh",
+      moq: "5 MT (LCL / 20ft FCL)",
+      priceLabel: "FOB Hải Phòng / Cát Lái — Liên hệ",
+      imageUrl: "/images/prod-incense-raw.jpg",
+      description:
+        "Nguyên liệu bột gỗ quế thơm tự nhiên và bột trầm hương nguyên chất không tẩm hóa chất, cháy đều, ít khói, đáp ứng tiêu chuẩn sản xuất nhang sạch và nụ trầm xuất khẩu.",
+      descriptionEn:
+        "Pure aromatic cinnamon wood powder and natural agarwood dust with zero synthetic additives, clean steady burn for artisanal incense sticks and cones.",
+      featured: false,
+      specs: {
+        moisture: "Max 11.5%",
+        shelfLife: "24 tháng / months",
+        hsCode: "1211.90",
+        portOfLoading: "Hai Phong / Cat Lai",
+      },
+    },
+
+    // 6. RATTAN
+    {
+      id: "prod-rattan-baskets",
+      name: "Giỏ Mây Đan Tay & Khay Rattan Trang Trí Nội Thất",
+      nameEn: "Handwoven Natural Rattan Baskets & Serving Trays",
+      collectionId: "col-rattan",
+      origin: "Hà Nội & Bình Dương, Việt Nam",
+      packagingSpec: "Xếp lồng (Nesting set 3 cái) / Thùng carton 5 lớp",
+      moq: "500 Bộ / Container ghép LCL",
+      priceLabel: "FOB Hải Phòng / Cát Lái",
+      imageUrl: "/images/prod-rattan.jpg",
+      description:
+        "Bộ giỏ đựng đồ, khay trà và chậu cây đan tay từ mây rừng tự nhiên xử lý sấy lò chống mốc, thiết kế tối giản chuẩn Scandinavian & Japandi cho các chuỗi nội thất EU/Mỹ.",
+      descriptionEn:
+        "Artisan handwoven natural rattan storage baskets and serving trays, kiln-dried anti-mold finish, tailored for Scandinavian & minimalist home decor importers.",
+      featured: false,
+      specs: {
+        moisture: "Max 12%",
+        shelfLife: "36 tháng / months",
+        hsCode: "4602.12",
+        portOfLoading: "Hai Phong / Cat Lai",
+      },
+    },
+    {
+      id: "prod-rattan-planters",
+      name: "Chậu Cây Mây Đan & Đèn Lồng Rattan Xuất Khẩu (OEM Design)",
+      nameEn: "Handwoven Rattan Planters & Architectural Lampshades",
+      collectionId: "col-rattan",
+      origin: "Phú Vinh (Hà Nội) & Bình Dương, Việt Nam",
+      packagingSpec: "Thùng carton 5 lớp chống ẩm — Nhận sản xuất theo bản vẽ",
+      moq: "300 Sản phẩm / Mã hàng",
+      priceLabel: "FOB Hải Phòng / Cát Lái — Nhận OEM",
+      imageUrl: "/images/prod-rattan.jpg",
+      description:
+        "Chậu cây mây đan có lót chống thấm và chao đèn mây thủ công tinh xảo từ làng nghề truyền thống Việt Nam, kiểm soát độ ẩm và hun trùng đầy đủ trước khi đóng container.",
+      descriptionEn:
+        "Handwoven rattan planters with waterproof liners and artisanal pendant lampshades crafted in Vietnam, kiln-dried and fumigation-certified for global homeware brands.",
+      featured: false,
+      specs: {
+        moisture: "Max 12%",
+        shelfLife: "36 tháng / months",
+        hsCode: "4602.12",
+        portOfLoading: "Hai Phong / Cat Lai",
+      },
+    },
+
+    // 7. SEAWEED PRODUCTS
+    {
+      id: "prod-sea-grapes",
+      name: "Rong Nho Tách Nước Xuất Khẩu (Dehydrated Sea Grapes)",
+      nameEn: "Dehydrated Sea Grapes (Umibudo / Green Caviar)",
+      collectionId: "col-seaweed",
+      origin: "Khánh Hòa (Nha Trang), Việt Nam",
+      packagingSpec: "Hộp OEM 100g (5 gói x 20g) hoặc Bulk 5kg/Thùng",
+      moq: "500 kg (Air / Sea Reefer)",
+      priceLabel: "FOB / Air CIF — Hỗ trợ OEM",
+      imageUrl: "/images/prod-sea-grapes.jpg",
+      description:
+        "Rong nho biển Khánh Hòa tách nước ly tâm công nghệ Nhật Bản, ngâm nước nở giòn tươi trong 3 phút, đạt chuẩn HACCP, FDA & Halal xuất khẩu Mỹ, Nhật, EU.",
+      descriptionEn:
+        "Japanese-tech dehydrated Nha Trang sea grapes (Umibudo) that rehydrate in 3 minutes into crisp green caviar, HACCP, FDA & Halal certified.",
+      featured: false,
+      specs: {
+        moisture: "Salted Dehydrated",
+        shelfLife: "12 tháng / months",
+        hsCode: "1212.21",
+        portOfLoading: "Cat Lai / Tan Son Nhat Air",
+      },
+    },
+    {
+      id: "prod-dried-seaweed",
+      name: "Rong Biển Khô & Bột Rong Biển (Cottonii / Sargassum)",
+      nameEn: "Dried Seaweed & Seaweed Powder (Food & Industrial)",
+      collectionId: "col-seaweed",
+      origin: "Ninh Thuận & Khánh Hòa, Việt Nam",
+      packagingSpec: "Bao ép kiện 50kg / Bao PP 25kg (Bột)",
+      moq: "10 MT (1 x 20ft FCL)",
+      priceLabel: "FOB Cát Lái — Báo giá theo cấp độ",
+      imageUrl: "/images/prod-seaweed.jpg",
+      description:
+        "Rong sụn khô (Eucheuma Cottonii), rong mơ (Sargassum) phơi sạch tạp chất thấp (< 3%) phục vụ chiết xuất Carrageenan, thực phẩm và phân bón hữu cơ sinh học.",
+      descriptionEn:
+        "Clean sun-dried Cottonii & Sargassum seaweed (< 3% impurities) and milled seaweed powder for carrageenan extraction, food, and organic bio-fertilizers.",
+      featured: false,
+      specs: {
+        moisture: "Max 18% – 30%",
+        shelfLife: "24 tháng / months",
+        hsCode: "1212.29",
+        portOfLoading: "Cat Lai Port, HCMC",
+      },
+    },
+
+    // 8. BENZOIN
+    {
+      id: "prod-siam-benzoin",
+      name: "Nhựa Cánh Kiến Trắng Nguyên Giọt (Siam Benzoin Resin — Grade 1–4)",
+      nameEn: "Siam Benzoin Resin Tears (Styrax Tonkinensis — Grade 1 to 4)",
+      collectionId: "col-benzoin",
+      origin: "Tây Bắc & Thanh Hóa, Việt Nam",
+      packagingSpec: "Thùng carton lót PE 20kg / 25kg (Chống vón cục)",
+      moq: "500 kg (Air Cargo / Sea LCL)",
+      priceLabel: "FOB Hải Phòng / Nội Bài — Báo giá theo cấp hạt",
+      imageUrl: "/images/prod-benzoin.jpg",
+      description:
+        "Nhựa cánh kiến trắng (Siam Benzoin) khai thác tự nhiên từ cây Bồ đề rừng (Styrax tonkinensis), phân loại thủ công chuẩn Grade 1 (hạt lớn trắng ngà) đến Grade 4, hương vani ngọt ấm chuyên dụng cho ngành nước hoa cao cấp Châu Âu, hương liệu và dược phẩm.",
+      descriptionEn:
+        "Wild-harvested Vietnamese Siam Benzoin resin (Styrax tonkinensis), hand-sorted from Grade 1 large ivory tears to Grade 4 siftings — prized for sweet balsamic vanilla notes in fine European perfumery, flavors, and pharmaceuticals.",
+      featured: true,
+      specs: {
+        moisture: "Coniferyl Benzoate >= 65%",
+        shelfLife: "36 tháng / months",
+        hsCode: "1301.90",
+        portOfLoading: "Hai Phong / Noi Bai Air",
+      },
+    },
+    {
+      id: "prod-benzoin-resinoid",
+      name: "Nhựa Benzoin Tinh Lọc & Bột Nhựa Hương Liệu (Benzoin Siftings)",
+      nameEn: "Refined Siam Benzoin Siftings & Perfumery Extraction Grade",
+      collectionId: "col-benzoin",
+      origin: "Thanh Hóa & Sơn La, Việt Nam",
+      packagingSpec: "Thùng 25kg lót 2 lớp PE bảo quản mát",
+      moq: "1 MT (Air / Sea LCL)",
+      priceLabel: "FOB Hải Phòng — Kèm COA & MSDS",
+      imageUrl: "/images/prod-benzoin.jpg",
+      description:
+        "Dòng nhựa cánh kiến trắng cỡ hạt nhỏ (Grade 3–4 / Siftings) đã sàng sạch vỏ cây và tạp chất (< 1.5%), tối ưu cho nhà máy chiết xuất nhựa hương (Resinoid), nước hoa, nến thơm và mỹ phẩm thiên nhiên.",
+      descriptionEn:
+        "Cleaned Grade 3–4 Siam Benzoin siftings (< 1.5% bark/impurities) tailored for industrial resinoid extraction, natural perfumery, artisanal candles, and botanical cosmetics.",
+      featured: false,
+      specs: {
+        moisture: "Impurities < 1.5%",
+        shelfLife: "36 tháng / months",
+        hsCode: "1301.90",
+        portOfLoading: "Hai Phong / Noi Bai Air",
+      },
+    },
+
+    // 9. FROZEN FRUIT + VEGETABLE
+    {
+      id: "prod-iqf-tropical-fruit",
+      name: "Xoài, Chanh Dây & Thanh Long Cấp Đông IQF (Frozen Fruit)",
+      nameEn: "IQF Frozen Tropical Mango, Passion Fruit & Dragon Fruit",
+      collectionId: "col-frozen-fruit-veg",
+      origin: "Đồng bằng Sông Cửu Long, Việt Nam",
+      packagingSpec: "Thùng carton 10kg (Lót PE) hoặc Túi bán lẻ 500g / 1kg OEM",
+      moq: "1 x 20ft / 40ft Reefer (-18°C)",
+      priceLabel: "FOB Cát Lái — Báo giá Container lạnh",
+      imageUrl: "/images/prod-frozen-fruit.jpg",
+      description:
+        "Trái cây nhiệt đới chín tự nhiên cắt hạt lựu/má/puree và cấp đông nhanh siêu tốc IQF ở -40°C, giữ nguyên độ ngọt Brix, màu sắc và cấu trúc thịt quả cho ngành đồ uống, bánh kẹo & siêu thị.",
+      descriptionEn:
+        "Tree-ripened tropical fruits (diced mango, passion fruit cubes/puree, red dragon fruit) individually quick-frozen at -40°C, locking in natural Brix, color, and texture for F&B and retail.",
+      featured: false,
+      specs: {
+        moisture: "Temp -18°C (IQF)",
+        shelfLife: "24 tháng / months",
+        hsCode: "0811.90",
+        portOfLoading: "Cat Lai Port, HCMC",
+      },
+    },
+    {
+      id: "prod-iqf-vegetables",
+      name: "Rau Củ Cấp Đông IQF (Khoai Lang, Bắp Ngọt, Đậu Bắp, Sả Băm)",
+      nameEn: "IQF Frozen Vegetables (Sweet Potato, Sweet Corn, Okra, Lemongrass)",
+      collectionId: "col-frozen-fruit-veg",
+      origin: "Đồng bằng Sông Cửu Long & Lâm Đồng, Việt Nam",
+      packagingSpec: "Bulk 10kg/Carton hoặc Túi 500g / 1kg OEM",
+      moq: "1 x 20ft Reefer (~10–12 MT)",
+      priceLabel: "FOB Cát Lái — Hỗ trợ OEM",
+      imageUrl: "/images/prod-frozen-veg.jpg",
+      description:
+        "Rau củ tươi sơ chế chần hơi và cấp đông nhanh IQF trong 4 giờ sau thu hoạch, đảm bảo tiêu chuẩn an toàn thực phẩm BRC, HACCP & FDA cho thị trường Nhật Bản, Hàn Quốc, EU & Mỹ.",
+      descriptionEn:
+        "Blanched and IQF quick-frozen Vietnamese vegetables processed within 4 hours of harvest under BRC, HACCP & FDA food safety standards.",
+      featured: false,
+      specs: {
+        moisture: "Temp -18°C (IQF)",
+        shelfLife: "24 tháng / months",
+        hsCode: "0710.80",
+        portOfLoading: "Cat Lai Port, HCMC",
+      },
+    },
+
+    // 10. DRIED FRUIT + VEGETABLE
+    {
       id: "prod-dried-mango",
       name: "Xoài & Thanh Long Sấy Dẻo Không Đường (OEM / Bulk)",
       nameEn: "Soft-Dried Tropical Mango & Dragon Fruit (No Added Sugar)",
-      collectionId: "col-fruits-nuts",
+      collectionId: "col-dried-fruit-veg",
       origin: "Đồng bằng Sông Cửu Long, Việt Nam",
       packagingSpec: "Túi Zip OEM 100g–500g hoặc Bulk 10kg/Carton",
       moq: "1 MT (Hỗ trợ OEM / Private Label)",
@@ -475,432 +859,70 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       },
     },
     {
-      id: "prod-canned-fruits",
-      name: "Nhãn, Vải & Đào Ngâm Đóng Hộp Xuất Khẩu (In Light Syrup)",
-      nameEn: "Canned Longan, Lychee & Peach in Light Syrup",
-      collectionId: "col-fruits-nuts",
-      origin: "Đồng bằng Sông Cửu Long, Việt Nam",
-      packagingSpec: "Lon thiếc 565g (20oz) / 3kg (A10) — 24 lon/thùng",
-      moq: "1 x 20ft FCL (~1,800 Cartons)",
-      priceLabel: "FOB Cát Lái — Hỗ trợ nhãn riêng",
-      imageUrl: "/images/prod-dried-fruit.jpg",
+      id: "prod-dried-veg-chips",
+      name: "Rau Củ Sấy Giòn Chân Không (Mít, Khoai Lang, Khoai Môn, Chuối)",
+      nameEn: "Vacuum-Fried Crispy Fruit & Vegetable Chips (Jackfruit, Taro, Sweet Potato)",
+      collectionId: "col-dried-fruit-veg",
+      origin: "Đắk Lắk & Đồng Nai, Việt Nam",
+      packagingSpec: "Túi nhôm OEM 100g–500g hoặc Bulk 5kg/Carton",
+      moq: "1 MT (LCL / Air Cargo)",
+      priceLabel: "FOB Cát Lái — Báo giá Private Label",
+      imageUrl: "/images/prod-dried-veg.jpg",
       description:
-        "Trái cây nhiệt đới tuyển chọn đóng hộp trong nước đường thanh nhẹ (Brix 14–16%), giữ độ giòn tự nhiên, dây chuyền tiệt trùng đạt chuẩn HACCP & FDA.",
+        "Trái cây và rau củ sấy giòn bằng công nghệ chiên chân không nhiệt độ thấp (Vacuum Frying), ít dầu, giữ nguyên vị ngọt tự nhiên và độ giòn xốp cho các chuỗi snack lành mạnh toàn cầu.",
       descriptionEn:
-        "Selected tropical longan, lychee, and yellow peach packed in light syrup (14–16% Brix), crisp texture, processed on HACCP & FDA-registered canning lines.",
+        "Low-temperature vacuum-fried crispy jackfruit, purple sweet potato, taro, and mixed vegetable chips — low oil absorption, 100% natural crunch for global healthy snack brands.",
       featured: false,
       specs: {
-        moisture: "Brix 14–16%",
-        shelfLife: "24 tháng / months",
+        moisture: "Max 4.0%",
+        shelfLife: "12 tháng / months",
         hsCode: "2008.99",
         portOfLoading: "Cat Lai Port, HCMC",
       },
     },
 
-    // 3. HERBS, SPICES & COFFEE
+    // 11. SACHA INCHI
     {
-      id: "prod-robusta-g1",
-      name: "Cà Phê Nhân Robusta Grade 1 Sàng 18 (EUDR Ready)",
-      nameEn: "Robusta Grade 1 Screen 18 Green Coffee (EUDR)",
-      collectionId: "col-spices-coffee",
-      origin: "Đắk Lắk, Việt Nam",
-      packagingSpec: "Bao đay 60kg / Bao Jumbo 1 MT (Lót GrainPro)",
-      moq: "19.2 MT (1 x 20ft FCL)",
-      priceLabel: "FOB Cát Lái — Báo giá theo sàn London",
-      imageUrl: "/images/prod-coffee.jpg",
+      id: "prod-sacha-inchi-seeds",
+      name: "Hạt Sacha Inchi Rang Nguyên Vị & Nhân Tách Vỏ (Omega 3-6-9)",
+      nameEn: "Roasted Sacha Inchi Seeds & Raw Shelled Kernels",
+      collectionId: "col-sacha-inchi",
+      origin: "Tây Nguyên & Tây Bắc, Việt Nam",
+      packagingSpec: "Hút chân không 5kg / 10kg — Thùng carton 20kg (hoặc OEM)",
+      moq: "1 MT (Air / Sea LCL)",
+      priceLabel: "FOB Cát Lái / Hải Phòng — Báo giá theo cấp hạt",
+      imageUrl: "/images/prod-sacha-inchi.jpg",
       description:
-        "Cà phê nhân xanh Robusta chế biến ướt & mật ong từ vùng cao nguyên Đắk Lắk. Hạt đồng đều sàng 18, đen vỡ < 0.5%, đầy đủ dữ liệu định vị GPS chuẩn EUDR.",
+        "Siêu hạt Sacha Inchi (Plukenetia volubilis) trồng tại vùng cao nguyên Việt Nam, giàu hàm lượng Omega 3-6-9 (> 45% dầu) và đạm thực vật hoàn chỉnh (~28%), tuyển chọn nhân trắng nguyên hạt không đắng.",
       descriptionEn:
-        "Wet-polished & honey-processed Robusta green beans from Dak Lak highlands. Uniform screen 18 sizing, black/broken < 0.5%, fully EUDR polygon-mapped.",
+        "Highland-grown Vietnamese Sacha Inchi (Plukenetia volubilis) roasted seeds and raw shelled kernels — naturally rich in Omega 3-6-9 fatty acids and complete plant protein (~28%).",
       featured: true,
       specs: {
-        moisture: "Max 12.5%",
-        shelfLife: "24 tháng / months",
-        hsCode: "0901.11",
-        portOfLoading: "Cat Lai / Hai Phong",
-      },
-    },
-    {
-      id: "prod-black-pepper",
-      name: "Tiêu Đen Xuất Khẩu 550g/l (ASTA Clean / Steam Sterilized)",
-      nameEn: "Vietnamese Black Pepper 550g/l ASTA Clean",
-      collectionId: "col-spices-coffee",
-      origin: "Gia Lai & Phú Quốc, Việt Nam",
-      packagingSpec: "Bao PP/PE 25kg hoặc 50kg",
-      moq: "5 MT (LCL / 20ft FCL)",
-      priceLabel: "FOB / CIF — Báo giá theo ngày",
-      imageUrl: "/images/prod-pepper.jpg",
-      description:
-        "Hồ tiêu đen dung trọng cao 550g/l – 570g/l, hàm lượng Piperine >= 4.2%, xử lý làm sạch chuẩn ASTA và tiệt trùng hơi nước đáp ứng chuẩn EU/FDA.",
-      descriptionEn:
-        "Sun-dried high-density black peppercorns (550–570 g/l), piperine >= 4.2%, steam-sterilizable and ASTA-cleaned to US FDA & EU MRL thresholds.",
-      featured: false,
-      specs: {
-        moisture: "Max 12.0%",
-        shelfLife: "24 tháng / months",
-        hsCode: "0904.11",
-        portOfLoading: "Cat Lai Port, HCMC",
-      },
-    },
-    {
-      id: "prod-cassia-cinnamon",
-      name: "Quế Điếu Cassia, Hoa Hồi & Tinh Dầu Tự Nhiên",
-      nameEn: "Cassia Cinnamon Quills, Star Anise & Essential Oils",
-      collectionId: "col-spices-coffee",
-      origin: "Yên Bái & Lạng Sơn, Việt Nam",
-      packagingSpec: "Thùng carton 10kg/20kg (Gia vị) hoặc Can 25kg (Tinh dầu)",
-      moq: "3 MT (Air / Sea LCL)",
-      priceLabel: "FOB Hải Phòng — Liên hệ",
-      imageUrl: "/images/prod-cinnamon.jpg",
-      description:
-        "Quế điếu cạo vỏ mịn tinh dầu 3.5–4.5%, hoa hồi mùa thu 8 cánh đều đẹp và tinh dầu quế/hồi chưng cất nguyên chất phục vụ thực phẩm & dược phẩm.",
-      descriptionEn:
-        "Scraped Cassia quills (3.5–4.5% oil), autumn whole star anise, and 100% pure steam-distilled cinnamon & star anise essential oils.",
-      featured: false,
-      specs: {
-        moisture: "Max 13.5%",
-        shelfLife: "24 tháng / months",
-        hsCode: "0906.11",
-        portOfLoading: "Hai Phong Port",
-      },
-    },
-
-    // 4. HANDICRAFTS & ECO-FRIENDLY
-    {
-      id: "prod-coconut-bowls",
-      name: "Bát Gáo Dừa & Bộ Muỗng Nĩa Gỗ Dừa Thủ Công",
-      nameEn: "Handcrafted Polished Coconut Shell Bowls & Spoons",
-      collectionId: "col-handicrafts",
-      origin: "Bến Tre, Việt Nam",
-      packagingSpec: "Thùng carton 100 cái (Bọc giấy chống sốc / Hộp quà OEM)",
-      moq: "1,000 Bộ (Hỗ trợ khắc Laser Logo)",
-      priceLabel: "FOB Cát Lái — Giá xuất xưởng",
-      imageUrl: "/images/prod-handicraft.jpg",
-      description:
-        "Bát gáo dừa 100% tự nhiên đánh bóng bằng dầu dừa nguyên chất, an toàn thực phẩm (LFGB/FDA), nhận khắc laser logo thương hiệu cho chuỗi nhà hàng xanh & bán lẻ Amazon/Etsy.",
-      descriptionEn:
-        "100% natural reclaimed coconut shell bowls polished with virgin coconut oil, LFGB/FDA food-safe, custom laser logo engraving for eco-brands and retailers.",
-      featured: true,
-      specs: {
-        moisture: "Dry Polished",
-        shelfLife: "Reusable / Eco",
-        hsCode: "4419.90",
-        portOfLoading: "Cat Lai Port, HCMC",
-      },
-    },
-    {
-      id: "prod-bamboo-straws",
-      name: "Ống Hút Tre Tự Nhiên & Gia Dụng Tre Xuất Khẩu",
-      nameEn: "Natural Reusable Bamboo Straws & Eco Kitchenware",
-      collectionId: "col-handicrafts",
-      origin: "Thanh Hóa & Đồng Nai, Việt Nam",
-      packagingSpec: "Túi vải rút OEM / Thùng carton 5,000 ống",
-      moq: "10,000 Ống / Sản phẩm",
-      priceLabel: "FOB / Air Express — Báo giá OEM",
-      imageUrl: "/images/prod-handicraft.jpg",
-      description:
-        "Ống hút tre hữu cơ xử lý nhiệt không hóa chất tẩy trắng, đường kính đa dạng 6–12mm kèm cọ rửa xơ dừa và túi vải in logo xuất khẩu Châu Âu, Úc, Mỹ.",
-      descriptionEn:
-        "Chemical-free heat-treated natural bamboo straws (6–12mm diameter) with coconut fiber brushes and custom-printed cotton pouches.",
-      featured: false,
-      specs: {
-        moisture: "Max 10%",
-        shelfLife: "24 tháng / months",
-        hsCode: "4421.91",
-        portOfLoading: "Cat Lai / Hai Phong",
-      },
-    },
-    {
-      id: "prod-rattan-baskets",
-      name: "Giỏ Cói, Lục Bình & Mây Tre Đan Trang Trí Nội Thất",
-      nameEn: "Handwoven Seagrass, Water Hyacinth & Rattan Baskets",
-      collectionId: "col-handicrafts",
-      origin: "Ninh Bình & Bình Dương, Việt Nam",
-      packagingSpec: "Xếp lồng (Nesting set 3 cái) / Thùng carton 5 lớp",
-      moq: "500 Bộ / Container ghép LCL",
-      priceLabel: "FOB Hải Phòng / Cát Lái",
-      imageUrl: "/images/prod-handicraft.jpg",
-      description:
-        "Bộ giỏ đựng đồ và chậu cây đan tay từ cói, lục bình và mây tự nhiên xử lý chống mốc bằng sấy lò, thiết kế tối giản chuẩn Scandinavian & Japandi.",
-      descriptionEn:
-        "Artisan handwoven seagrass and rattan storage baskets, kiln-dried anti-mold finish, tailored for Scandinavian & minimalist home decor importers.",
-      featured: false,
-      specs: {
-        moisture: "Max 12%",
-        shelfLife: "36 tháng / months",
-        hsCode: "4602.19",
-        portOfLoading: "Hai Phong / Cat Lai",
-      },
-    },
-
-    // 5. ORGANIC & GRAINS
-    {
-      id: "prod-st25-rice",
-      name: "Gạo Thơm Đặc Sản ST25 Xuất Khẩu (5% Tấm)",
-      nameEn: "Premium Fragrant ST25 Long-Grain Jasmine Rice",
-      collectionId: "col-organic-grains",
-      origin: "Sóc Trăng, Việt Nam",
-      packagingSpec: "Bao PP/BOPP 5kg, 10kg, 25kg hoặc 50kg (OEM)",
-      moq: "24 MT (1 x 20ft FCL)",
-      priceLabel: "FOB Cát Lái — Báo giá theo lô",
-      imageUrl: "/images/prod-rice.jpg",
-      description:
-        "Gạo thơm ST25 hạt dài trắng trong, hương lá dứa tự nhiên, tách màu quang học Nhật Bản, đủ điều kiện hưởng ưu đãi thuế EVFTA vào EU và xuất khẩu Úc, Mỹ.",
-      descriptionEn:
-        "Award-winning ST25 fragrant long-grain white rice with natural pandan aroma, Japanese optical color-sorted, EVFTA quota eligible.",
-      featured: false,
-      specs: {
-        moisture: "Max 14.0%",
+        moisture: "Max 5.5%",
         shelfLife: "18 tháng / months",
-        hsCode: "1006.30",
-        portOfLoading: "Cat Lai Port, HCMC",
+        hsCode: "1207.99",
+        portOfLoading: "Cat Lai / Hai Phong Port",
       },
     },
     {
-      id: "prod-tapioca-starch",
-      name: "Tinh Bột Sắn & Bột Củ Năng Hữu Cơ (Organic Starch Powder)",
-      nameEn: "Native Tapioca Starch & Organic Arrowroot Powder",
-      collectionId: "col-organic-grains",
-      origin: "Tây Ninh, Việt Nam",
-      packagingSpec: "Bao PP/Kraft 25kg / 50kg hoặc Bao Jumbo 850kg",
-      moq: "19 MT (1 x 20ft FCL)",
-      priceLabel: "FOB Cát Lái — Báo giá công nghiệp",
-      imageUrl: "/images/prod-rice.jpg",
-      description:
-        "Tinh bột sắn thực phẩm độ trắng >= 92%, hàm lượng tinh bột >= 85% và bột củ năng hữu cơ không gluten (Gluten-Free) cho ngành thực phẩm, bún phở và làm bánh.",
-      descriptionEn:
-        "Food-grade native tapioca starch (>= 85% starch, >= 92% whiteness) and organic gluten-free arrowroot powder for food processing and baking.",
-      featured: false,
-      specs: {
-        moisture: "Max 13.0%",
-        shelfLife: "24 tháng / months",
-        hsCode: "1108.14",
-        portOfLoading: "Cat Lai Port, HCMC",
-      },
-    },
-    {
-      id: "prod-lotus-seeds",
-      name: "Hạt Sen Khô Bóc Vỏ Thông Tâm & Đậu Xanh Hữu Cơ",
-      nameEn: "Dried Peeled Cored Lotus Seeds & Organic Mung Beans",
-      collectionId: "col-organic-grains",
-      origin: "Đồng Tháp, Việt Nam",
-      packagingSpec: "Túi hút chân không 1kg / Thùng 10kg – 20kg",
-      moq: "2 MT (LCL / Air)",
-      priceLabel: "FOB Cát Lái — Liên hệ",
-      imageUrl: "/images/prod-rice.jpg",
-      description:
-        "Hạt sen khô Đồng Tháp tuyển chọn hạt to đều, bóc vỏ thông tâm sạch sẽ, hương thơm bùi tự nhiên chuyên xuất khẩu thị trường Châu Á và cộng đồng thực dưỡng toàn cầu.",
-      descriptionEn:
-        "Selected Dong Thap dried white lotus seeds (peeled & cored) and organic green mung beans, vacuum-packed for Asian grocery and health-food importers.",
-      featured: false,
-      specs: {
-        moisture: "Max 12.0%",
-        shelfLife: "18 tháng / months",
-        hsCode: "0802.99",
-        portOfLoading: "Cat Lai Port, HCMC",
-      },
-    },
-
-    // 6. ANIMAL FEED & AGRO WASTE
-    {
-      id: "prod-bagasse-pellets",
-      name: "Viên Nén Bã Mía Xuất Khẩu (Sugarcane Bagasse Pellets)",
-      nameEn: "Compressed Sugarcane Bagasse Pellets (Feed / Biomass)",
-      collectionId: "col-animal-feed",
-      origin: "Tây Ninh & Đồng Nai, Việt Nam",
-      packagingSpec: "Bao Jumbo 700–800kg hoặc Bao PP 25kg/50kg",
-      moq: "24 MT (1 x 40ft HC)",
-      priceLabel: "FOB Cát Lái — Hợp đồng năm",
-      imageUrl: "/images/prod-animal-feed.jpg",
-      description:
-        "Viên nén bã mía đường kính 6–8mm ép áp lực cao, không phụ gia hóa học, giàu chất xơ thô phục vụ nguyên liệu thức ăn gia súc (bò sữa, dê) tại Hàn Quốc, Nhật Bản & Trung Đông.",
-      descriptionEn:
-        "High-density 6–8mm compressed sugarcane bagasse pellets, 100% additive-free roughage feed and eco-biomass exported to Korea, Japan & GCC livestock farms.",
-      featured: false,
-      specs: {
-        moisture: "Max 12.0%",
-        shelfLife: "18 tháng / months",
-        hsCode: "2303.20",
-        portOfLoading: "Cat Lai Port, HCMC",
-      },
-    },
-    {
-      id: "prod-bagasse-silage",
-      name: "Bã Mía Ủ Chua & Vỏ Đậu Nành Chăn Nuôi (Bagasse Silage)",
-      nameEn: "Fermented Sugarcane Bagasse Silage & Agro Feed",
-      collectionId: "col-animal-feed",
-      origin: "Đồng bằng Sông Cửu Long, Việt Nam",
-      packagingSpec: "Bao Jumbo lót PE kín khí 500–600kg",
-      moq: "22 MT (1 x 40ft HC)",
-      priceLabel: "FOB / CIF — Báo giá theo sản lượng",
-      imageUrl: "/images/prod-animal-feed.jpg",
-      description:
-        "Bã mía tươi lên men tự nhiên kết hợp phụ phẩm nông nghiệp giàu dinh dưỡng, độ pH chuẩn 3.8–4.2 giúp tăng khả năng tiêu hóa cho đàn gia súc nhai lại.",
-      descriptionEn:
-        "Naturally fermented sugarcane bagasse silage (pH 3.8–4.2) sealed in airtight jumbo liners for optimal digestibility in dairy and beef cattle operations.",
-      featured: false,
-      specs: {
-        moisture: "55% – 62%",
-        shelfLife: "12 tháng / months",
-        hsCode: "2308.00",
-        portOfLoading: "Cat Lai Port, HCMC",
-      },
-    },
-    {
-      id: "prod-fish-meal",
-      name: "Bột Cá Biển Độ Đạm Cao 60% – 65% (Marine Fish Meal)",
-      nameEn: "High-Protein Marine Fish Meal (60% – 65% Protein)",
-      collectionId: "col-animal-feed",
-      origin: "Kiên Giang & Bà Rịa - Vũng Tàu, Việt Nam",
-      packagingSpec: "Bao PP 50kg / Bao Jumbo 1 MT",
-      moq: "20 MT (1 x 20ft FCL)",
-      priceLabel: "FOB Cát Lái — Kèm COA & Kiểm dịch",
-      imageUrl: "/images/prod-animal-feed.jpg",
-      description:
-        "Bột cá biển sấy hơi nước (Steam Dried) hàm lượng đạm thô 60–65%, TVN thấp, không nhiễm Salmonella, chuyên dùng sản xuất thức ăn thủy sản và gia súc chất lượng cao.",
-      descriptionEn:
-        "Steam-dried marine fish meal (60–65% crude protein, low TVN, Salmonella-free) with full veterinary health certificates for aquafeed and livestock mills.",
-      featured: false,
-      specs: {
-        moisture: "Max 10.0%",
-        shelfLife: "12 tháng / months",
-        hsCode: "2301.20",
-        portOfLoading: "Cat Lai Port, HCMC",
-      },
-    },
-
-    // 7. SEAWEED & DRIED SEAFOOD
-    {
-      id: "prod-sea-grapes",
-      name: "Rong Nho Tách Nước Xuất Khẩu (Dehydrated Sea Grapes)",
-      nameEn: "Dehydrated Sea Grapes (Umibudo / Green Caviar)",
-      collectionId: "col-seaweed-seafood",
-      origin: "Khánh Hòa (Nha Trang), Việt Nam",
-      packagingSpec: "Hộp OEM 100g (5 gói x 20g) hoặc Bulk 5kg/Thùng",
-      moq: "500 kg (Air / Sea Reefer)",
-      priceLabel: "FOB / Air CIF — Hỗ trợ OEM",
-      imageUrl: "/images/prod-seaweed.jpg",
-      description:
-        "Rong nho biển Khánh Hòa tách nước ly tâm công nghệ Nhật Bản, ngâm nước nở giòn tươi trong 3 phút, đạt chuẩn HACCP, FDA & Halal xuất khẩu Mỹ, Nhật, EU.",
-      descriptionEn:
-        "Japanese-tech dehydrated Nha Trang sea grapes (Umibudo) that rehydrate in 3 minutes into crisp green caviar, HACCP, FDA & Halal certified.",
-      featured: false,
-      specs: {
-        moisture: "Salted Dehydrated",
-        shelfLife: "12 tháng / months",
-        hsCode: "1212.21",
-        portOfLoading: "Cat Lai / Tan Son Nhat Air",
-      },
-    },
-    {
-      id: "prod-dried-seaweed",
-      name: "Rong Biển Khô & Bột Rong Biển (Cottonii / Sargassum)",
-      nameEn: "Dried Seaweed & Seaweed Powder (Food & Industrial)",
-      collectionId: "col-seaweed-seafood",
-      origin: "Ninh Thuận & Khánh Hòa, Việt Nam",
-      packagingSpec: "Bao ép kiện 50kg / Bao PP 25kg (Bột)",
-      moq: "10 MT (1 x 20ft FCL)",
-      priceLabel: "FOB Cát Lái — Báo giá theo cấp độ",
-      imageUrl: "/images/prod-seaweed.jpg",
-      description:
-        "Rong sụn khô (Eucheuma Cottonii), rong mơ (Sargassum) phơi sạch tạp chất thấp (< 3%) phục vụ chiết xuất Carrageenan, thực phẩm và phân bón hữu cơ sinh học.",
-      descriptionEn:
-        "Clean sun-dried Cottonii & Sargassum seaweed (< 3% impurities) and milled seaweed powder for carrageenan extraction, food, and organic bio-fertilizers.",
-      featured: false,
-      specs: {
-        moisture: "Max 18% – 30%",
-        shelfLife: "24 tháng / months",
-        hsCode: "1212.29",
-        portOfLoading: "Cat Lai Port, HCMC",
-      },
-    },
-    {
-      id: "prod-dried-seafood",
-      name: "Tôm Khô & Cá Cơm Khô Xuất Khẩu (Export Dried Seafood)",
-      nameEn: "Sun-Dried Shrimp & Whole Dried Anchovies",
-      collectionId: "col-seaweed-seafood",
-      origin: "Cà Mau & Phú Quốc, Việt Nam",
-      packagingSpec: "Hút chân không 500g / 1kg — Thùng 10kg",
-      moq: "1 MT (Air / Reefer LCL)",
-      priceLabel: "FOB / Air CIF — Kèm Health Cert",
-      imageUrl: "/images/prod-seaweed.jpg",
-      description:
-        "Tôm đất khô Cà Mau và cá cơm trắng sấy sạch vị ngọt tự nhiên, không phẩm màu, đóng gói hút chân không đạt tiêu chuẩn siêu thị Châu Á tại Mỹ, Úc, Canada.",
-      descriptionEn:
-        "Natural sun-dried Ca Mau shrimp and whole white anchovies, no artificial coloring, vacuum-sealed for international Asian supermarket chains.",
-      featured: false,
-      specs: {
-        moisture: "Max 18.0%",
-        shelfLife: "12 tháng / months",
-        hsCode: "0306.95",
-        portOfLoading: "Cat Lai Port, HCMC",
-      },
-    },
-
-    // 8. NATURAL PET PRODUCTS
-    {
-      id: "prod-coffee-wood-chew",
-      name: "Thanh Gỗ Cà Phê Gặm Tự Nhiên Cho Chó (Coffee Wood Dog Chew)",
-      nameEn: "100% Natural Coffee Wood Dog Chew Sticks (XS – XL)",
-      collectionId: "col-pet-products",
+      id: "prod-sacha-inchi-oil",
+      name: "Dầu Sacha Inchi Ép Lạnh Nguyên Chất & Bột Đạm Thực Vật",
+      nameEn: "Cold-Pressed Extra Virgin Sacha Inchi Oil & Protein Powder",
+      collectionId: "col-sacha-inchi",
       origin: "Tây Nguyên, Việt Nam",
-      packagingSpec: "Thùng carton 10kg / 15kg (Gắn tem treo Private Label)",
-      moq: "2,000 Thanh (Đủ size XS, S, M, L, XL)",
-      priceLabel: "FOB Cát Lái — Best-Seller EU/US",
-      imageUrl: "/images/prod-pet-chew.jpg",
+      packagingSpec: "Can 20L / Phuy 190kg (Dầu) hoặc Bao 25kg (Bột Protein 60%)",
+      moq: "500 Lít / 1 MT (Hỗ trợ OEM)",
+      priceLabel: "FOB Cát Lái — Kèm COA & Kiểm nghiệm Omega",
+      imageUrl: "/images/prod-sacha-inchi.jpg",
       description:
-        "Thanh gặm 100% từ cành cây cà phê già thu hoạch bền vững, sấy khô, chà nhám mịn không dằm sắc, không caffeine, giúp làm sạch răng và giảm stress cho chó. Rất được ưa chuộng tại Đức, Anh & Mỹ.",
+        "Dầu Sacha Inchi ép lạnh nguyên chất giữ trọn hàm lượng Omega-3 thực vật (ALA >= 45%) cùng bột đạm thực vật Sacha Inchi (Protein >= 60%, Gluten-Free, Vegan) cho ngành thực phẩm bổ sung và mỹ phẩm.",
       descriptionEn:
-        "Sustainably harvested, kiln-dried, smooth-sanded 100% coffee wood dog chews (zero caffeine, splinter-safe), supporting dental hygiene. Top export item to Germany, UK & US.",
+        "Extra virgin cold-pressed Sacha Inchi oil (>= 45% plant-based Omega-3 ALA) and 60% vegan gluten-free Sacha Inchi protein powder for nutraceutical, health food, and cosmetic brands.",
       featured: false,
       specs: {
-        moisture: "Max 12.0%",
-        shelfLife: "36 tháng / months",
-        hsCode: "4421.99",
-        portOfLoading: "Cat Lai Port, HCMC",
-      },
-    },
-    {
-      id: "prod-sugarcane-pet-chew",
-      name: "Thanh Mía Sấy & Gỗ Quế Gặm Tự Nhiên Cho Thú Cưng",
-      nameEn: "Dried Sugarcane Sticks & Cinnamon Wood Pet Chews",
-      collectionId: "col-pet-products",
-      origin: "Việt Nam",
-      packagingSpec: "Túi kraft / Thùng carton xuất khẩu 10kg (OEM)",
-      moq: "1,000 Gói / 500 kg",
-      priceLabel: "FOB Cát Lái — Nhận gia công OEM",
-      imageUrl: "/images/prod-pet-chew.jpg",
-      description:
-        "Đồ chơi gặm mài răng hoàn toàn tự nhiên từ thanh mía sấy khô và gỗ quế thơm dịu cho chó, thỏ, chuột hamster và thú cưng nhỏ — không chất bảo quản.",
-      descriptionEn:
-        "All-natural dried sugarcane sticks and aromatic cinnamon wood chews for dogs and small pets (rabbits, hamsters), zero synthetic additives.",
-      featured: false,
-      specs: {
-        moisture: "Max 11.0%",
+        moisture: "Omega-3 >= 45% (Oil)",
         shelfLife: "24 tháng / months",
-        hsCode: "1212.93",
-        portOfLoading: "Cat Lai Port, HCMC",
-      },
-    },
-    {
-      id: "prod-coco-pet-mat",
-      name: "Bóng Xơ Dừa & Thảm Lót Xơ Dừa Cho Bò Sát / Thú Cưng",
-      nameEn: "Natural Coco Fiber Chew Balls & Reptile Terrarium Mats",
-      collectionId: "col-pet-products",
-      origin: "Bến Tre, Việt Nam",
-      packagingSpec: "Đóng gói theo bộ / Thùng carton 5 lớp xuất khẩu",
-      moq: "1,000 Sản phẩm",
-      priceLabel: "FOB Cát Lái — Báo giá theo kích thước",
-      imageUrl: "/images/prod-pet-chew.jpg",
-      description:
-        "Bóng dây xơ dừa bện chặt kết hợp gỗ cà phê cho chó gặm và thảm lót chuồng 100% xơ dừa ép latex tự nhiên thoáng khí cho bò sát, chim cảnh và thú nhỏ.",
-      descriptionEn:
-        "Hand-braided coconut coir fiber chew balls and breathable 100% natural coco-fiber reptile terrarium liners, biodegradable and pet-safe.",
-      featured: false,
-      specs: {
-        moisture: "Max 14.0%",
-        shelfLife: "36 tháng / months",
-        hsCode: "5305.00",
+        hsCode: "1515.90",
         portOfLoading: "Cat Lai Port, HCMC",
       },
     },
@@ -911,25 +933,25 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       createdAt: "2026-12-03T09:15:00Z",
       status: "New",
       buyerName: "Henrik Lindqvist",
-      companyName: "Nordic Spice & Roast AB",
-      email: "procurement@nordicspice.se",
+      companyName: "Nordic Botanicals & Fragrance AB",
+      email: "procurement@nordicbotanicals.se",
       phone: "+46 8 555 0192",
       destinationPort: "Port of Gothenburg, Sweden",
       incoterms: "CIF",
       message:
-        "Looking for 1x20ft Robusta Grade 1 with full EUDR polygon files and 5 MT Black Pepper 550g/l steam-sterilized. Please include SGS inspection cost.",
+        "Looking for 1,000 kg Siam Benzoin Resin Grade 1-2 with full COA/MSDS and 2 MT Roasted Sacha Inchi Kernels. Please quote air & sea freight options.",
       items: [
         {
-          productId: "prod-robusta-g1",
-          productName: "Robusta Grade 1 Screen 18 Green Coffee (EUDR)",
-          quantity: "19.2 MT (1 x 20ft FCL)",
-          moq: "19.2 MT (1 x 20ft FCL)",
+          productId: "prod-siam-benzoin",
+          productName: "Siam Benzoin Resin Tears (Styrax Tonkinensis — Grade 1 to 4)",
+          quantity: "1,000 kg (Grade 1–2)",
+          moq: "500 kg (Air Cargo / Sea LCL)",
         },
         {
-          productId: "prod-black-pepper",
-          productName: "Vietnamese Black Pepper 550g/l ASTA Clean",
-          quantity: "5 MT",
-          moq: "5 MT (LCL / 20ft FCL)",
+          productId: "prod-sacha-inchi-seeds",
+          productName: "Roasted Sacha Inchi Seeds & Raw Shelled Kernels",
+          quantity: "2 MT",
+          moq: "1 MT (Air / Sea LCL)",
         },
       ],
     },
@@ -938,19 +960,19 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       createdAt: "2026-12-01T14:40:00Z",
       status: "Quoted",
       buyerName: "Markus Weber",
-      companyName: "Alpen Natural Pet GmbH",
-      email: "m.weber@alpenpet.de",
+      companyName: "Alpen Eco & Tropical Foods GmbH",
+      email: "m.weber@alpenfoods.de",
       phone: "+49 89 5550 8821",
       destinationPort: "Port of Hamburg, Germany",
       incoterms: "FOB",
       message:
-        "Requesting FOB quote for 5,000 pcs Coffee Wood Dog Chew (sizes S/M/L) with custom hang-tag and 2,000 Coconut Shell Bowls.",
+        "Requesting FOB quote for 1x20ft Reefer IQF Tropical Mango/Passion Fruit and 2,000 sets Coconut Shell Bowls with laser-engraved logo.",
       items: [
         {
-          productId: "prod-coffee-wood-chew",
-          productName: "100% Natural Coffee Wood Dog Chew Sticks (XS – XL)",
-          quantity: "5,000 pcs (S/M/L)",
-          moq: "2,000 Thanh (Đủ size XS, S, M, L, XL)",
+          productId: "prod-iqf-tropical-fruit",
+          productName: "IQF Frozen Tropical Mango, Passion Fruit & Dragon Fruit",
+          quantity: "1 x 20ft Reefer",
+          moq: "1 x 20ft / 40ft Reefer (-18°C)",
         },
         {
           productId: "prod-coconut-bowls",
@@ -967,14 +989,17 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
 // Sample multi-image galleries per collection (editable per product in /admin)
 // ---------------------------------------------------------------------------
 const COLLECTION_GALLERIES: Record<string, string[]> = {
-  "col-coconut": ["/images/prod-handicraft.jpg", "/images/hero-agri.jpg"],
-  "col-fruits-nuts": ["/images/prod-cashew.jpg", "/images/prod-dried-fruit.jpg", "/images/hero-agri.jpg"],
-  "col-spices-coffee": ["/images/prod-pepper.jpg", "/images/prod-cinnamon.jpg", "/images/prod-coffee.jpg", "/images/hero-agri.jpg"],
-  "col-handicrafts": ["/images/prod-coconut.jpg", "/images/prod-handicraft.jpg"],
-  "col-organic-grains": ["/images/prod-rice.jpg", "/images/hero-agri.jpg"],
-  "col-animal-feed": ["/images/prod-animal-feed.jpg", "/images/hero-agri.jpg"],
-  "col-seaweed-seafood": ["/images/prod-seaweed.jpg", "/images/hero-agri.jpg"],
-  "col-pet-products": ["/images/prod-pet-chew.jpg", "/images/prod-coconut.jpg"],
+  "col-coconut": ["/images/prod-coconut.jpg", "/images/prod-vco-oil.jpg", "/images/hero-agri.jpg"],
+  "col-eco-friendly": ["/images/prod-eco-friendly.jpg", "/images/prod-handicraft.jpg", "/images/hero-agri.jpg"],
+  "col-fruits-vegetables": ["/images/prod-fresh-fruits.jpg", "/images/prod-dried-fruit.jpg", "/images/hero-agri.jpg"],
+  "col-herbs": ["/images/prod-herbs.jpg", "/images/hero-agri.jpg"],
+  "col-incense-raw": ["/images/prod-incense-raw.jpg", "/images/prod-benzoin.jpg", "/images/hero-agri.jpg"],
+  "col-rattan": ["/images/prod-rattan.jpg", "/images/prod-handicraft.jpg", "/images/hero-agri.jpg"],
+  "col-seaweed": ["/images/prod-sea-grapes.jpg", "/images/prod-seaweed.jpg", "/images/hero-agri.jpg"],
+  "col-benzoin": ["/images/prod-benzoin.jpg", "/images/prod-incense-raw.jpg", "/images/hero-agri.jpg"],
+  "col-frozen-fruit-veg": ["/images/prod-frozen-fruit.jpg", "/images/prod-frozen-veg.jpg", "/images/prod-fresh-fruits.jpg"],
+  "col-dried-fruit-veg": ["/images/prod-dried-veg.jpg", "/images/prod-dried-fruit.jpg", "/images/hero-agri.jpg"],
+  "col-sacha-inchi": ["/images/prod-sacha-inchi.jpg", "/images/hero-agri.jpg"],
 };
 
 const LONG_FORM_APPENDIX_VI =

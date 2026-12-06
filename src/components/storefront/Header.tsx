@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import {
   Search,
   ShoppingBag,
@@ -10,6 +11,7 @@ import {
   Menu,
   X,
   Globe,
+  ArrowRight,
 } from "lucide-react";
 import { useSiteConfig } from "@/context/SiteConfigContext";
 import { getText } from "@/data/i18n";
@@ -24,18 +26,26 @@ export function Header({ onFocusSearch }: HeaderProps) {
   const t = getText(locale);
   const pathname = usePathname();
   const router = useRouter();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
 
   const isCollectionsPage =
     pathname?.startsWith("/collections") || pathname?.startsWith("/products");
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const navItems = [
     { id: "home", label: t.nav.home, href: "/", visible: true },
@@ -67,6 +77,7 @@ export function Header({ onFocusSearch }: HeaderProps) {
   ].filter((item) => item.visible);
 
   const handleSearchClick = () => {
+    setMobileOpen(false);
     if (onFocusSearch && pathname === "/collections") {
       onFocusSearch();
     } else {
@@ -75,149 +86,173 @@ export function Header({ onFocusSearch }: HeaderProps) {
   };
 
   return (
-    <header
-      className={`fixed left-0 right-0 top-0 z-50 transition-colors duration-200 ${
-        scrolled
-          ? "border-b border-[var(--border-hairline)] bg-[var(--bg-card)] py-3 text-[var(--ink-primary)]"
-          : "border-b border-white/15 bg-[#141413]/75 py-4 text-[#FAF9F6]"
-      }`}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="focus:outline-none">
-          <BrandLogo variant={scrolled ? "dark" : "light"} />
-        </Link>
-
-        {/* Swiss Hairline Navigation */}
-        <nav className="hidden items-center gap-7 lg:flex">
-          {navItems.map((item) => {
-            const isActive =
-              (item.id === "collections" && isCollectionsPage) ||
-              (item.id === "home" && pathname === "/");
-            return (
-              <Link
-                key={item.id}
-                href={item.href}
-                className={`relative py-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] transition-colors ${
-                  scrolled
-                    ? isActive
-                      ? "text-[var(--accent-primary)]"
-                      : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                    : isActive
-                    ? "text-[#FAF9F6]"
-                    : "text-[#FAF9F6]/70 hover:text-[#FAF9F6]"
-                }`}
-              >
-                {item.label}
-                {isActive && (
-                  <span className="absolute -bottom-1 left-0 right-0 h-[1.5px] bg-[var(--accent-primary)]" />
-                )}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Right Controls — Flat 1px Hairline Geometry */}
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={handleSearchClick}
-            title={t.collections.searchPlaceholder}
-            className={`flex h-9 w-9 items-center justify-center rounded-none border transition-colors active:scale-[0.98] ${
-              scrolled
-                ? "border-[var(--border-hairline)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
-                : "border-white/25 text-[#FAF9F6] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
-            }`}
-          >
-            <Search className="h-4 w-4" strokeWidth={1.5} />
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleLocale}
-            className={`flex h-9 items-center gap-1.5 rounded-none border px-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em] transition-colors active:scale-[0.98] ${
-              scrolled
-                ? "border-[var(--border-hairline)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
-                : "border-white/25 text-[#FAF9F6] hover:border-[var(--accent-primary)]"
-            }`}
-          >
-            <Globe
-              className="h-3.5 w-3.5 text-[var(--accent-primary)]"
-              strokeWidth={1.5}
-            />
-            <span>{locale === "vi" ? "VI" : "EN"}</span>
-          </button>
-
-          <Link
-            href="/admin"
-            title={t.nav.admin}
-            className={`hidden h-9 items-center gap-1.5 rounded-none border px-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em] transition-colors sm:flex ${
-              scrolled
-                ? "border-[var(--border-hairline)] text-[var(--ink-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
-                : "border-white/25 text-[#FAF9F6]/80 hover:border-[var(--accent-primary)] hover:text-[#FAF9F6]"
-            }`}
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.5} />
-            <span>CMS</span>
+    <>
+      <header className="sticky top-0 z-50 border-b border-[#E5E2DA] bg-[#F8F7F3]/92 text-[#1B2420] backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:h-[72px] sm:gap-4 sm:px-6 lg:px-8">
+          <Link href="/" className="min-w-0 focus:outline-none">
+            <BrandLogo variant="dark" />
           </Link>
 
-          <button
-            type="button"
-            onClick={() => setCartOpen(true)}
-            className="flex h-9 items-center gap-2 rounded-none bg-[var(--accent-primary)] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#FAF9F6] transition-colors hover:bg-[var(--accent-hover)] active:scale-[0.98]"
-          >
-            <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.5} />
-            <span className="hidden sm:inline">RFQ</span>
-            {cart.length > 0 && (
-              <span className="flex h-4 min-w-[16px] items-center justify-center bg-[#141413]/25 px-1 font-mono text-[10px] font-semibold text-[#FAF9F6] tabular-data">
-                {cart.length}
-              </span>
-            )}
-          </button>
+          {/* Desktop Navigation Links */}
+          <nav className="hidden items-center gap-7 lg:flex">
+            {navItems.map((item) => {
+              const isActive =
+                (item.id === "collections" && isCollectionsPage) ||
+                (item.id === "home" && pathname === "/");
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  className={`group relative py-1 font-sans text-[14px] font-medium transition-colors ${
+                    isActive
+                      ? "text-[#1F4334]"
+                      : "text-[#53605A] hover:text-[#1F4334]"
+                  }`}
+                >
+                  {item.label}
+                  {isActive ? (
+                    <motion.span
+                      layoutId="editorialNavIndicator"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 34,
+                      }}
+                      className="absolute -bottom-1 left-0 right-0 h-[2px] rounded-full bg-[#1F4334]"
+                    />
+                  ) : (
+                    <span className="absolute -bottom-1 left-0 right-0 h-[1.5px] origin-left scale-x-0 rounded-full bg-[#1F4334]/60 transition-transform duration-300 ease-editorial group-hover:scale-x-100" />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
 
-          <button
-            type="button"
-            onClick={() => setMobileOpen((v) => !v)}
-            className={`flex h-9 w-9 items-center justify-center rounded-none border lg:hidden ${
-              scrolled
-                ? "border-[var(--border-hairline)] text-[var(--ink-primary)]"
-                : "border-white/25 text-[#FAF9F6]"
-            }`}
-            aria-label="Toggle Menu"
-          >
-            {mobileOpen ? (
-              <X className="h-4 w-4" strokeWidth={1.5} />
-            ) : (
-              <Menu className="h-4 w-4" strokeWidth={1.5} />
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Flat Mobile Menu */}
-      {mobileOpen && (
-        <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-card)] text-[var(--ink-primary)] lg:hidden">
-          <div className="flex flex-col divide-y divide-[var(--border-hairline)] px-4 py-2">
-            {navItems.map((item) => (
-              <Link
-                key={item.id}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-primary)]"
-              >
-                {item.label}
-              </Link>
-            ))}
-            <Link
-              href="/admin"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-2 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--status-organic)]"
+          {/* Utility Controls */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={handleSearchClick}
+              title={t.collections.searchPlaceholder}
+              className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#E5E2DA] bg-white text-[#1B2420] transition-colors hover:border-[#1F4334]/40 hover:text-[#1F4334] active:scale-[0.97] sm:h-9 sm:w-9"
             >
-              <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>{t.nav.admin} (/admin)</span>
-            </Link>
+              <Search className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleLocale}
+              className="flex h-11 items-center gap-1.5 rounded-lg border border-[#E5E2DA] bg-white px-3 font-sans text-xs font-semibold text-[#1B2420] transition-colors hover:border-[#1F4334]/40 hover:text-[#1F4334] active:scale-[0.97] sm:h-9"
+            >
+              <Globe className="h-3.5 w-3.5 text-[#1F4334]" strokeWidth={1.5} />
+              <span>{locale === "vi" ? "VI" : "EN"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              className="relative flex h-11 min-w-[44px] items-center justify-center gap-2 rounded-lg bg-[#1F4334] px-3.5 font-sans text-[13px] font-medium text-white transition-colors hover:bg-[#163226] active:scale-[0.97] sm:h-9 sm:px-4"
+            >
+              <ShoppingBag className="h-4 w-4" strokeWidth={1.5} />
+              <span className="hidden sm:inline">
+                {locale === "vi" ? "Báo giá" : "RFQ"}
+              </span>
+              {cart.length > 0 && (
+                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#9E6E3F] px-1.5 font-mono text-[11px] font-medium text-white tabular-data">
+                  {cart.length}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#E5E2DA] bg-white text-[#1B2420] active:scale-[0.97] lg:hidden"
+              aria-label="Open Menu"
+            >
+              <Menu className="h-5 w-5" strokeWidth={1.5} />
+            </button>
           </div>
         </div>
-      )}
-    </header>
+
+        {/* Subtle 2px Deep Forest Scroll Progress Bar */}
+        <motion.div
+          style={{ scaleX }}
+          className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#1F4334] will-change-transform"
+          aria-hidden="true"
+        />
+      </header>
+
+      {/* Slide-Out Mobile Menu Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <div className="fixed inset-0 z-[90] flex justify-end lg:hidden">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMobileOpen(false)}
+              className="absolute inset-0 bg-[#1B2420]/45 backdrop-blur-[2px]"
+            />
+
+            <motion.aside
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 flex h-full w-[86vw] max-w-sm flex-col border-l border-[#E5E2DA] bg-white text-[#1B2420]"
+            >
+              <div className="flex h-16 items-center justify-between border-b border-[#E5E2DA] bg-[#F8F7F3] px-5">
+                <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[#53605A]">
+                  {locale === "vi" ? "Danh mục" : "Navigation"}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#E5E2DA] bg-white text-[#1B2420] active:scale-[0.97]"
+                  aria-label="Close Menu"
+                >
+                  <X className="h-5 w-5" strokeWidth={1.5} />
+                </button>
+              </div>
+
+              <nav className="flex-1 divide-y divide-[#EFECE5] overflow-y-auto px-5">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex min-h-[52px] items-center justify-between font-sans text-[15px] font-medium text-[#1B2420] transition-colors hover:text-[#1F4334]"
+                  >
+                    <span>{item.label}</span>
+                    <ArrowRight
+                      className="h-4 w-4 text-[#808C86]"
+                      strokeWidth={1.5}
+                    />
+                  </Link>
+                ))}
+              </nav>
+
+              <div className="border-t border-[#E5E2DA] bg-[#F8F7F3] p-5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setCartOpen(true);
+                  }}
+                  className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-[#1F4334] font-sans text-[14px] font-medium text-white active:scale-[0.97]"
+                >
+                  <ShoppingBag className="h-4 w-4" strokeWidth={1.5} />
+                  <span>
+                    {locale === "vi" ? "Mở Giỏ Báo Giá RFQ" : "Open RFQ Cart"}
+                    {cart.length > 0 ? ` (${cart.length})` : ""}
+                  </span>
+                </button>
+              </div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

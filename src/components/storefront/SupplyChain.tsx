@@ -18,6 +18,13 @@ import { getText } from "@/data/i18n";
 import { DeepDiveDrawer } from "./DeepDiveDrawer";
 
 const STEP_ICONS = [Sprout, Microscope, PackageCheck, Ship, FileCheck2];
+const DEFAULT_STEP_IMAGES = [
+  "/images/logistics-sourcing.jpg",
+  "/images/logistics-qc.jpg",
+  "/images/logistics-packaging.jpg",
+  "/images/logistics-container.jpg",
+  "/images/logistics-delivery.jpg",
+];
 const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const STEP_DEEP_DIVE = [
@@ -100,6 +107,11 @@ export function SupplyChain() {
 
   if (!config.sections.logistics) return null;
 
+  const stepImages =
+    config.logisticsImages && config.logisticsImages.length > 0
+      ? config.logisticsImages
+      : DEFAULT_STEP_IMAGES;
+
   const activeStep =
     selectedStepIdx !== null ? t.logistics.steps[selectedStepIdx] : null;
   const activeDetail =
@@ -108,86 +120,118 @@ export function SupplyChain() {
   return (
     <section
       id="logistics"
-      className="scroll-mt-20 border-y border-[var(--border-hairline)] bg-[var(--bg-surface)] py-20 lg:py-28"
+      className="scroll-mt-20 border-y border-[#E5E2DA] bg-[#EFECE5] py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-          className="flex flex-col justify-between gap-6 border-b border-[var(--border-hairline)] pb-8 lg:flex-row lg:items-end"
-        >
-          <div className="max-w-2xl">
-            <span className="swiss-label text-[var(--accent-primary)]">
-              04 / {t.logistics.eyebrow}
+        {/* Two-Column Sticky Storytelling Layout */}
+        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left Sticky Column */}
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <span className="swiss-label text-[#1F4334]">
+              {locale === "vi"
+                ? "CHUỖI CUNG ỨNG & LOGISTICS"
+                : "SUPPLY CHAIN & LOGISTICS"}
             </span>
-            <h2 className="font-editorial mt-3 text-3xl font-normal text-[var(--ink-primary)] sm:text-5xl">
+            <h2 className="font-editorial mt-3 text-3xl font-normal text-[#1B2420] sm:text-5xl">
               {t.logistics.title}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+            <p className="mt-5 max-w-[46ch] font-sans text-sm leading-relaxed text-[#53605A] sm:text-base">
               {t.logistics.subtitle}
             </p>
+
+            <div className="mt-7 border border-[#E5E2DA] bg-[#FFFFFF] p-5">
+              <div className="flex items-start gap-3">
+                <CheckCircle2
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#1F4334]"
+                  strokeWidth={1.5}
+                />
+                <p className="font-sans text-xs leading-relaxed text-[#53605A] sm:text-sm">
+                  {t.logistics.liveTracking}
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setSelectedStepIdx(0)}
+              className="mt-6 inline-flex items-center gap-2 rounded-xl border border-[#1B2420] bg-[#1B2420] px-5 py-3 font-sans text-[13px] font-medium text-[#FFFFFF] transition-colors hover:border-[#1F4334] hover:bg-[#1F4334] active:scale-[0.97]"
+            >
+              <span>
+                {locale === "vi"
+                  ? "Xem quy trình & Bộ chứng từ"
+                  : "Inspect Full SOP & Export Docs"}
+              </span>
+              <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setSelectedStepIdx(0)}
-            className="group inline-flex items-center gap-2 rounded-none border border-[var(--border-hairline)] bg-[var(--bg-card)] px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--ink-primary)] transition-colors hover:border-[var(--ink-primary)] hover:bg-[var(--ink-primary)] hover:text-[#FAF9F6] active:scale-[0.98]"
-          >
-            <CheckCircle2
-              className="h-4 w-4 text-[var(--accent-primary)]"
-              strokeWidth={1.5}
-            />
-            <span>
-              {locale === "vi"
-                ? "Xem chi tiết quy trình & chứng từ"
-                : "Inspect Full SOP & Export Docs"}
-            </span>
-            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-          </button>
-        </motion.div>
+          {/* Right Column: Clean Vertical Steps separated by 1px #E5E2DA hairlines */}
+          <div className="divide-y divide-[#E5E2DA] border-y border-[#E5E2DA] lg:col-span-7">
+            {t.logistics.steps.map((item, idx) => {
+              const Icon = STEP_ICONS[idx] || Sprout;
+              const stepImg =
+                stepImages[idx] ||
+                DEFAULT_STEP_IMAGES[idx] ||
+                "/images/logistics-sourcing.jpg";
 
-        {/* Flat Exposed 5-Column Swiss Grid */}
-        <div className="mt-10 grid border-l border-t border-[var(--border-hairline)] bg-[var(--bg-card)] md:grid-cols-2 lg:grid-cols-5">
-          {t.logistics.steps.map((item, idx) => {
-            const Icon = STEP_ICONS[idx] || Sprout;
-            return (
-              <button
-                key={item.step}
-                type="button"
-                onClick={() => setSelectedStepIdx(idx)}
-                className="group flex flex-col border-b border-r border-[var(--border-hairline)] p-6 text-left transition-colors hover:bg-[var(--bg-canvas)]"
-              >
-                <div className="flex w-full items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--status-organic)] transition-colors group-hover:border-[var(--accent-primary)] group-hover:text-[var(--accent-primary)]">
-                    <Icon className="h-5 w-5" strokeWidth={1.5} />
+              return (
+                <motion.button
+                  key={item.step}
+                  type="button"
+                  onClick={() => setSelectedStepIdx(idx)}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: idx * 0.05,
+                    ease: EDITORIAL_EASE,
+                  }}
+                  className="group grid w-full items-center gap-6 py-8 text-left transition-colors hover:bg-[#F8F7F3]/60 sm:grid-cols-12 sm:px-4"
+                >
+                  <div className="sm:col-span-7">
+                    <div className="flex items-center gap-3">
+                      <span className="font-mono text-xs font-medium text-[#1F4334] tabular-data">
+                        {item.step}
+                      </span>
+                      <span className="h-[1px] w-6 bg-[#E5E2DA]" />
+                      <Icon
+                        className="h-4 w-4 text-[#1F4334]"
+                        strokeWidth={1.5}
+                      />
+                      <span className="swiss-label text-[#1F4334]">
+                        {item.metric}
+                      </span>
+                    </div>
+
+                    <h3 className="font-editorial mt-3 text-2xl font-normal text-[#1B2420] transition-colors group-hover:text-[#1F4334]">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-2.5 font-sans text-sm leading-relaxed text-[#53605A]">
+                      {item.desc}
+                    </p>
+
+                    <span className="swiss-label mt-4 inline-flex items-center gap-1 text-[#1B2420] transition-colors group-hover:text-[#1F4334]">
+                      <span>{locale === "vi" ? "Xem chi tiết SOP" : "View Step SOP"}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    </span>
                   </div>
-                  <span className="swiss-label text-[var(--accent-primary)]">
-                    {item.step}
-                  </span>
-                </div>
 
-                <h3 className="mt-6 text-base font-medium text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent-primary)]">
-                  {item.title}
-                </h3>
-
-                <p className="mt-2.5 flex-1 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
-                  {item.desc}
-                </p>
-
-                <div className="swiss-label mt-6 flex w-full items-center justify-between border-t border-[var(--border-hairline)] pt-3.5">
-                  <span className="text-[var(--status-organic)]">
-                    {item.metric}
-                  </span>
-                  <ArrowUpRight
-                    className="h-3.5 w-3.5 text-[var(--accent-primary)]"
-                    strokeWidth={1.5}
-                  />
-                </div>
-              </button>
-            );
-          })}
+                  {/* aspect-[3/2] Contextual Image */}
+                  <div className="aspect-[3/2] overflow-hidden rounded-xl border border-[#E5E2DA] bg-[#FFFFFF] sm:col-span-5">
+                    <img
+                      src={stepImg}
+                      alt={item.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  </div>
+                </motion.button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -204,16 +248,16 @@ export function SupplyChain() {
       >
         {activeStep && activeDetail && (
           <div className="space-y-6">
-            <div className="flex flex-wrap gap-1.5 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2">
+            <div className="flex flex-wrap gap-1.5 border border-[#E5E2DA] bg-[#F8F7F3] p-2">
               {t.logistics.steps.map((st, idx) => (
                 <button
                   key={st.step}
                   type="button"
                   onClick={() => setSelectedStepIdx(idx)}
-                  className={`rounded-none px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
+                  className={`rounded-xl px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
                     selectedStepIdx === idx
-                      ? "bg-[var(--status-organic)] text-[#FAF9F6]"
-                      : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                      ? "bg-[#1F4334] text-[#FFFFFF]"
+                      : "text-[#53605A] hover:text-[#1B2420]"
                   }`}
                 >
                   {st.step}. {st.title}
@@ -222,9 +266,9 @@ export function SupplyChain() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <span className="swiss-label inline-flex items-center gap-1.5 border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2 text-[var(--ink-primary)]">
+              <span className="swiss-label inline-flex items-center gap-1.5 border border-[#E5E2DA] bg-[#F8F7F3] px-3.5 py-2 text-[#1B2420]">
                 <Clock
-                  className="h-3.5 w-3.5 text-[var(--accent-primary)]"
+                  className="h-3.5 w-3.5 text-[#1F4334]"
                   strokeWidth={1.5}
                 />
                 {locale === "vi" ? "Thời gian:" : "Lead Time:"}{" "}
@@ -234,19 +278,19 @@ export function SupplyChain() {
                     : activeDetail.leadTimeEn}
                 </strong>
               </span>
-              <span className="swiss-label border border-[var(--accent-primary)]/40 bg-[var(--accent-primary)]/10 px-3.5 py-2 text-[var(--accent-primary)]">
+              <span className="swiss-label border border-[#1F4334]/40 bg-[#1F4334]/10 px-3.5 py-2 text-[#1F4334]">
                 {activeStep.metric}
               </span>
             </div>
 
-            <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+            <p className="text-sm leading-relaxed text-[#53605A]">
               {activeStep.desc}
             </p>
 
             <div>
-              <h4 className="swiss-label flex items-center gap-2 text-[var(--ink-primary)]">
+              <h4 className="swiss-label flex items-center gap-2 text-[#1B2420]">
                 <FileText
-                  className="h-4 w-4 text-[var(--accent-primary)]"
+                  className="h-4 w-4 text-[#1F4334]"
                   strokeWidth={1.5}
                 />
                 <span>
@@ -255,17 +299,17 @@ export function SupplyChain() {
                     : "Operational Standards & Quality Checkpoints"}
                 </span>
               </h4>
-              <ul className="mt-3 divide-y divide-[var(--border-hairline)] border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
+              <ul className="mt-3 divide-y divide-[#E5E2DA] border border-[#E5E2DA] bg-[#F8F7F3]">
                 {(locale === "vi"
                   ? activeDetail.checksVi
                   : activeDetail.checksEn
                 ).map((point, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-3 p-4 text-sm leading-relaxed text-[var(--ink-primary)]"
+                    className="flex items-start gap-3 p-4 text-sm leading-relaxed text-[#1B2420]"
                   >
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--status-organic)]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#1F4334]"
                       strokeWidth={1.5}
                     />
                     <span>{point}</span>
@@ -274,14 +318,14 @@ export function SupplyChain() {
               </ul>
             </div>
 
-            <div className="border-t border-[var(--border-hairline)] pt-5">
+            <div className="border-t border-[#E5E2DA] pt-5">
               <button
                 type="button"
                 onClick={() => {
                   setSelectedStepIdx(null);
                   setCartOpen(true);
                 }}
-                className="w-full rounded-none bg-[var(--accent-primary)] py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAF9F6] transition-colors hover:bg-[var(--accent-hover)] active:scale-[0.98]"
+                className="w-full rounded-xl bg-[#1F4334] py-3.5 font-sans text-[14px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#163226] active:scale-[0.97]"
               >
                 {locale === "vi"
                   ? "Nhận lịch tàu & Báo giá FOB / CIF chi tiết"

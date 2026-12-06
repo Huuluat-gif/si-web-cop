@@ -26,7 +26,7 @@ import {
 import { DEFAULT_SITE_CONFIG, THEME_PRESETS } from "@/data/defaults";
 import { deriveSurfaceAndText, hexToRgbString, isDarkHex } from "@/lib/color";
 
-const STORAGE_KEY = "si_export_cms_v7";
+const STORAGE_KEY = "si_export_cms_v11";
 const CART_KEY = "si_export_cart_v6";
 const LOCALE_KEY = "si_export_locale_v6";
 
@@ -53,7 +53,11 @@ interface SiteConfigContextValue {
   updateSocials: (partial: Partial<SocialLinks>) => void;
   updateAbout: (partial: Partial<AboutConfig>) => void;
   updateSections: (partial: Partial<SectionVisibility>) => void;
+  updateLogisticsImage: (index: number, imageUrl: string) => void;
+  updateNewsImage: (index: number, imageUrl: string) => void;
   resetAllConfig: () => void;
+  publishChanges: () => { ok: boolean; error?: string; publishedAt?: string };
+  lastPublishedAt: string | null;
   // Collections CRUD
   addCollection: (col: Omit<Collection, "id">) => void;
   updateCollection: (id: string, updates: Partial<Collection>) => void;
@@ -124,6 +128,7 @@ export function SiteConfigProvider({
   const [isCartOpen, setCartOpen] = useState(false);
   const [locale, setLocaleState] = useState<Locale>("vi");
   const [hydrated, setHydrated] = useState(false);
+  const [lastPublishedAt, setLastPublishedAt] = useState<string | null>(null);
 
   // Initial hydration from localStorage
   useEffect(() => {
@@ -150,6 +155,15 @@ export function SiteConfigProvider({
                 : DEFAULT_SITE_CONFIG.about.stats,
           },
           sections: { ...DEFAULT_SITE_CONFIG.sections, ...parsed.sections },
+          logisticsImages:
+            Array.isArray(parsed.logisticsImages) &&
+            parsed.logisticsImages.length > 0
+              ? parsed.logisticsImages
+              : DEFAULT_SITE_CONFIG.logisticsImages,
+          newsImages:
+            Array.isArray(parsed.newsImages) && parsed.newsImages.length > 0
+              ? parsed.newsImages
+              : DEFAULT_SITE_CONFIG.newsImages,
           collections:
             Array.isArray(parsed.collections) && parsed.collections.length > 0
               ? parsed.collections
@@ -297,14 +311,55 @@ export function SiteConfigProvider({
     }));
   }, []);
 
+  const updateLogisticsImage = useCallback((index: number, imageUrl: string) => {
+    setConfig((prev) => {
+      const next = [...(prev.logisticsImages ?? DEFAULT_SITE_CONFIG.logisticsImages)];
+      next[index] = imageUrl;
+      return { ...prev, logisticsImages: next };
+    });
+  }, []);
+
+  const updateNewsImage = useCallback((index: number, imageUrl: string) => {
+    setConfig((prev) => {
+      const next = [...(prev.newsImages ?? DEFAULT_SITE_CONFIG.newsImages)];
+      next[index] = imageUrl;
+      return { ...prev, newsImages: next };
+    });
+  }, []);
+
   const resetAllConfig = useCallback(() => {
     setConfig(DEFAULT_SITE_CONFIG);
+    setLastPublishedAt(null);
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch {
       // ignore
     }
   }, []);
+
+  const publishChanges = useCallback(() => {
+    try {
+      const serialized = JSON.stringify(config);
+      localStorage.setItem(STORAGE_KEY, serialized);
+      const now = new Date().toLocaleTimeString("vi-VN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+      });
+      setLastPublishedAt(now);
+      return { ok: true, publishedAt: now };
+    } catch (err) {
+      const isQuota =
+        err instanceof DOMException &&
+        (err.name === "QuotaExceededError" || err.code === 22);
+      return {
+        ok: false,
+        error: isQuota
+          ? "Bộ nhớ trình duyệt đã đầy do quá nhiều ảnh tải lên. Hãy xóa bớt ảnh phụ không dùng hoặc dùng URL ảnh."
+          : "Không thể lưu dữ liệu vào trình duyệt. Vui lòng thử lại.",
+      };
+    }
+  }, [config]);
 
   // Collections CRUD
   const addCollection = useCallback((col: Omit<Collection, "id">) => {
@@ -497,7 +552,11 @@ export function SiteConfigProvider({
       updateSocials,
       updateAbout,
       updateSections,
+      updateLogisticsImage,
+      updateNewsImage,
       resetAllConfig,
+      publishChanges,
+      lastPublishedAt,
       addCollection,
       updateCollection,
       deleteCollection,
@@ -528,7 +587,11 @@ export function SiteConfigProvider({
       updateSocials,
       updateAbout,
       updateSections,
+      updateLogisticsImage,
+      updateNewsImage,
       resetAllConfig,
+      publishChanges,
+      lastPublishedAt,
       addCollection,
       updateCollection,
       deleteCollection,

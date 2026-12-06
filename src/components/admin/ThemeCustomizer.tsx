@@ -13,16 +13,22 @@ import {
   Image as ImageIcon,
   Share2,
   FileText,
+  Upload,
+  X,
 } from "lucide-react";
 import { useSiteConfig } from "@/context/SiteConfigContext";
-import { THEME_PRESETS } from "@/data/defaults";
+import { THEME_PRESETS, MARKET_NEWS } from "@/data/defaults";
 import { ThemePresetId } from "@/types/site";
+import { optimizeAndCropImage } from "@/lib/imageOptimizer";
 
 const HERO_IMAGE_PRESETS = [
   { label: "Nông trại Cao nguyên", url: "/images/hero-agri.jpg" },
   { label: "Cà phê Xuất khẩu", url: "/images/prod-coffee.jpg" },
   { label: "Quế hồi & Gia vị", url: "/images/prod-cinnamon.jpg" },
 ];
+
+const INPUT_CLASS =
+  "w-full rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] px-3.5 py-2 text-sm text-[#141413] placeholder:text-[#8A857C] transition-colors focus:border-[#B8432E] focus:bg-[#FAF9F6] focus:outline-none";
 
 export function ThemeCustomizer() {
   const {
@@ -33,9 +39,40 @@ export function ThemeCustomizer() {
     updateSocials,
     updateAbout,
     updateSections,
+    updateLogisticsImage,
+    updateNewsImage,
     resetAllConfig,
   } = useSiteConfig();
   const [savedToast, setSavedToast] = useState(false);
+  const [uploadingSlot, setUploadingSlot] = useState<string | null>(null);
+
+  const handleUploadHomepageImage = async (
+    slotKey: string,
+    file: File | undefined,
+    ratio: "16:9" | "4:3" | "3:2",
+    onSuccess: (dataUrl: string) => void
+  ) => {
+    if (!file) return;
+    setUploadingSlot(slotKey);
+    const dims =
+      ratio === "16:9"
+        ? { targetWidth: 1280, targetHeight: 720 }
+        : ratio === "3:2"
+        ? { targetWidth: 1080, targetHeight: 720 }
+        : { targetWidth: 1000, targetHeight: 750 };
+    try {
+      const result = await optimizeAndCropImage(file, {
+        ...dims,
+        quality: 0.8,
+      });
+      onSuccess(result.dataUrl);
+      flashSaved();
+    } catch {
+      window.alert("Không thể xử lý ảnh. Vui lòng thử file JPG/PNG/WebP.");
+    } finally {
+      setUploadingSlot(null);
+    }
+  };
 
   const flashSaved = () => {
     setSavedToast(true);
@@ -75,24 +112,24 @@ export function ThemeCustomizer() {
       {/* Left Editor Column */}
       <div className="space-y-6 xl:col-span-8">
         {/* 1. Theme Presets & Color Pickers */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                <Palette className="h-5 w-5" />
+        <div className="rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5CFC4] pb-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-sm border border-[#D5CFC4] bg-[#EAE6DF] text-[#141413]">
+                <Palette className="h-4 w-4" strokeWidth={1.5} />
               </div>
               <div>
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[#141413]">
                   Màu sắc & Bộ giao diện (Theme Presets)
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#5E5B54]">
                   Cập nhật tức thì vào CSS Variables trên toàn trang web.
                 </p>
               </div>
             </div>
             {savedToast && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-                <Check className="h-3.5 w-3.5" /> Đã lưu tự động
+              <span className="inline-flex items-center gap-1 rounded-sm border border-[#2C4035]/25 bg-[#2C4035]/10 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#2C4035]">
+                <Check className="h-3.5 w-3.5" strokeWidth={1.5} /> Đã lưu tự động
               </span>
             )}
           </div>
@@ -112,43 +149,46 @@ export function ThemeCustomizer() {
                     applyThemePreset(presetKey);
                     flashSaved();
                   }}
-                  className={`flex flex-col items-start rounded-xl border p-3.5 text-left transition-all ${
+                  className={`flex flex-col items-start rounded-sm border p-3.5 text-left transition-colors ${
                     isSelected
-                      ? "border-emerald-600 bg-emerald-50/50 ring-2 ring-emerald-600/20"
-                      : "border-slate-200 hover:border-slate-300"
+                      ? "border-[#B8432E] bg-[#F3F1EC]"
+                      : "border-[#D5CFC4] bg-[#FAF9F6] hover:border-[#141413]/40 hover:bg-[#F3F1EC]/60"
                   }`}
                 >
                   <div className="flex w-full items-center justify-between">
                     <div className="flex items-center gap-1.5">
                       <span
-                        className="h-5 w-5 rounded-full ring-1 ring-black/10"
+                        className="h-4 w-4 rounded-sm border border-[#141413]/15"
                         style={{ backgroundColor: preset.theme.primaryColor }}
                       />
                       <span
-                        className="h-5 w-5 rounded-full ring-1 ring-black/10"
+                        className="h-4 w-4 rounded-sm border border-[#141413]/15"
                         style={{ backgroundColor: preset.theme.accentColor }}
                       />
                       <span
-                        className="h-5 w-5 rounded-full ring-1 ring-black/10"
+                        className="h-4 w-4 rounded-sm border border-[#141413]/15"
                         style={{
                           backgroundColor: preset.theme.backgroundColor,
                         }}
                       />
                     </div>
                     {isSelected && (
-                      <Check className="h-4 w-4 text-emerald-700" />
+                      <Check
+                        className="h-4 w-4 text-[#B8432E]"
+                        strokeWidth={1.5}
+                      />
                     )}
                   </div>
-                  <p className="mt-2.5 text-sm font-bold text-slate-900">
+                  <p className="mt-2.5 text-sm font-semibold text-[#141413]">
                     {preset.labelEn}
                   </p>
-                  <p className="text-[11px] text-slate-500">{preset.labelVi}</p>
+                  <p className="text-[11px] text-[#5E5B54]">{preset.labelVi}</p>
                 </motion.button>
               );
             })}
           </div>
 
-          <div className="mt-6 grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-3">
+          <div className="mt-6 grid gap-4 border-t border-[#D5CFC4] pt-5 sm:grid-cols-3">
             {[
               {
                 label: "Primary Color",
@@ -168,9 +208,9 @@ export function ThemeCustomizer() {
             ].map((picker) => (
               <div
                 key={picker.key}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-3"
+                className="rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] p-3"
               >
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#5E5B54]">
                   {picker.label}
                 </label>
                 <div className="mt-2 flex items-center gap-2.5">
@@ -181,7 +221,7 @@ export function ThemeCustomizer() {
                       updateTheme({ [picker.key]: e.target.value });
                       flashSaved();
                     }}
-                    className="h-9 w-11 cursor-pointer rounded-lg border border-slate-300 bg-white p-0.5"
+                    className="h-9 w-11 cursor-pointer rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] p-0.5"
                   />
                   <input
                     type="text"
@@ -190,7 +230,7 @@ export function ThemeCustomizer() {
                       updateTheme({ [picker.key]: e.target.value });
                       flashSaved();
                     }}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-mono text-xs uppercase text-slate-800 focus:border-emerald-600 focus:outline-none"
+                    className="w-full rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-2.5 py-1.5 font-mono text-xs uppercase text-[#141413] tabular-nums focus:border-[#B8432E] focus:outline-none"
                   />
                 </div>
               </div>
@@ -199,32 +239,32 @@ export function ThemeCustomizer() {
         </div>
 
         {/* 2. Brand, Hero & Contact Identity */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5CFC4] pb-4">
             <div>
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[#141413]">
                 Thông tin Công ty & Hero Banner
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#5E5B54]">
                 Tùy chỉnh tên doanh nghiệp, khẩu hiệu, ảnh nền Hero và thông tin
                 liên hệ.
               </p>
             </div>
 
-            <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1">
+            <div className="inline-flex rounded-sm border border-[#D5CFC4] bg-[#EAE6DF] p-0.5">
               <button
                 type="button"
                 onClick={() => {
                   updateBrand({ mode: "company" });
                   flashSaved();
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-xs font-medium transition-colors ${
                   config.brand.mode === "company"
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-500"
+                    ? "bg-[#141413] text-[#FAF9F6]"
+                    : "text-[#5E5B54] hover:text-[#141413]"
                 }`}
               >
-                <Building2 className="h-3.5 w-3.5" />
+                <Building2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                 <span>Company</span>
               </button>
               <button
@@ -233,13 +273,13 @@ export function ThemeCustomizer() {
                   updateBrand({ mode: "personal" });
                   flashSaved();
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-xs font-medium transition-colors ${
                   config.brand.mode === "personal"
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-500"
+                    ? "bg-[#141413] text-[#FAF9F6]"
+                    : "text-[#5E5B54] hover:text-[#141413]"
                 }`}
               >
-                <User className="h-3.5 w-3.5" />
+                <User className="h-3.5 w-3.5" strokeWidth={1.5} />
                 <span>Personal</span>
               </button>
             </div>
@@ -247,12 +287,12 @@ export function ThemeCustomizer() {
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {/* Company Logo Upload + URL */}
-            <div className="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50 p-4">
-              <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-700">
-                Logo Công ty (Tải trực tiếp từ máy tính hoặc dán URL ảnh PNG/SVG)
+            <div className="rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] p-4 sm:col-span-2">
+              <label className="mb-2.5 block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#5E5B54]">
+                Logo Công ty (Tải từ máy tính hoặc dán URL ảnh PNG/SVG)
               </label>
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                <div className="flex h-16 w-40 shrink-0 items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white p-2">
+                <div className="flex h-16 w-40 shrink-0 items-center justify-center rounded-sm border border-dashed border-[#D5CFC4] bg-[#FAF9F6] p-2">
                   {config.brand.logoUrl ? (
                     <img
                       src={config.brand.logoUrl}
@@ -260,7 +300,7 @@ export function ThemeCustomizer() {
                       className="max-h-12 max-w-full object-contain"
                     />
                   ) : (
-                    <span className="text-[11px] font-medium text-slate-400">
+                    <span className="font-mono text-[11px] text-[#8A857C]">
                       Chưa tải logo
                     </span>
                   )}
@@ -268,8 +308,8 @@ export function ThemeCustomizer() {
 
                 <div className="flex-1 space-y-2.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-emerald-800 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700">
-                      <ImageIcon className="h-3.5 w-3.5" />
+                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-sm bg-[#B8432E] px-4 py-2 text-xs font-medium text-[#FAF9F6] transition-colors hover:bg-[#963220] active:scale-[0.97]">
+                      <ImageIcon className="h-3.5 w-3.5" strokeWidth={1.5} />
                       <span>Tải ảnh Logo từ máy tính</span>
                       <input
                         type="file"
@@ -300,7 +340,7 @@ export function ThemeCustomizer() {
                           updateBrand({ logoUrl: "" });
                           flashSaved();
                         }}
-                        className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-100"
+                        className="rounded-sm border border-[#B8432E]/30 bg-[#FAF9F6] px-3 py-2 text-xs font-medium text-[#B8432E] transition-colors hover:bg-[#B8432E]/10"
                       >
                         Xóa Logo
                       </button>
@@ -318,14 +358,14 @@ export function ThemeCustomizer() {
                       flashSaved();
                     }}
                     placeholder="Hoặc dán đường dẫn ảnh Logo (https://...)"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-emerald-600 focus:outline-none"
+                    className="w-full rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#141413] placeholder:text-[#8A857C] focus:border-[#B8432E] focus:outline-none"
                   />
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1.5 block text-xs font-medium text-[#5E5B54]">
                 Tên đầy đủ Công ty
               </label>
               <input
@@ -335,12 +375,12 @@ export function ThemeCustomizer() {
                   updateBrand({ name: e.target.value });
                   flashSaved();
                 }}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1.5 block text-xs font-medium text-[#5E5B54]">
                 Tên viết gọn trên Header
               </label>
               <input
@@ -350,12 +390,12 @@ export function ThemeCustomizer() {
                   updateBrand({ shortName: e.target.value });
                   flashSaved();
                 }}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1.5 block text-xs font-medium text-[#5E5B54]">
                 Tiêu đề Hero (Tiếng Việt)
               </label>
               <input
@@ -365,12 +405,12 @@ export function ThemeCustomizer() {
                   updateBrand({ heroHeadlineVi: e.target.value });
                   flashSaved();
                 }}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1.5 block text-xs font-medium text-[#5E5B54]">
                 Hero Headline (English)
               </label>
               <input
@@ -380,13 +420,13 @@ export function ThemeCustomizer() {
                   updateBrand({ heroHeadlineEn: e.target.value });
                   flashSaved();
                 }}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                <ImageIcon className="h-3.5 w-3.5 text-slate-400" />
+              <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-[#5E5B54]">
+                <ImageIcon className="h-3.5 w-3.5 text-[#8A857C]" strokeWidth={1.5} />
                 <span>Hero Image URL</span>
               </label>
               <input
@@ -396,7 +436,7 @@ export function ThemeCustomizer() {
                   updateBrand({ heroImageUrl: e.target.value });
                   flashSaved();
                 }}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className={INPUT_CLASS}
               />
               <div className="mt-2 flex flex-wrap gap-2">
                 {HERO_IMAGE_PRESETS.map((img) => (
@@ -407,7 +447,7 @@ export function ThemeCustomizer() {
                       updateBrand({ heroImageUrl: img.url });
                       flashSaved();
                     }}
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600 hover:border-emerald-500 hover:text-emerald-700"
+                    className="rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] px-2.5 py-1 text-[11px] font-medium text-[#5E5B54] transition-colors hover:border-[#B8432E] hover:text-[#141413]"
                   >
                     {img.label}
                   </button>
@@ -416,7 +456,7 @@ export function ThemeCustomizer() {
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1.5 block text-xs font-medium text-[#5E5B54]">
                 Email xuất khẩu
               </label>
               <input
@@ -426,12 +466,12 @@ export function ThemeCustomizer() {
                   updateBrand({ contactEmail: e.target.value });
                   flashSaved();
                 }}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1.5 block text-xs font-medium text-[#5E5B54]">
                 Hotline
               </label>
               <input
@@ -441,12 +481,12 @@ export function ThemeCustomizer() {
                   updateBrand({ contactPhone: e.target.value });
                   flashSaved();
                 }}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className={`${INPUT_CLASS} font-mono tabular-nums`}
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1.5 block text-xs font-medium text-[#5E5B54]">
                 Địa chỉ trụ sở (Tiếng Việt)
               </label>
               <input
@@ -456,23 +496,23 @@ export function ThemeCustomizer() {
                   updateBrand({ contactAddressVi: e.target.value });
                   flashSaved();
                 }}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
           </div>
         </div>
 
         {/* 3. About Us & Animated Rolling Stats Editor */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
-              <FileText className="h-5 w-5" />
+        <div className="rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] p-6">
+          <div className="flex items-center gap-3 border-b border-[#D5CFC4] pb-4">
+            <div className="flex h-9 w-9 items-center justify-center rounded-sm border border-[#D5CFC4] bg-[#EAE6DF] text-[#141413]">
+              <FileText className="h-4 w-4" strokeWidth={1.5} />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[#141413]">
                 Phần Giới thiệu Công ty & Chỉ số Chạy số
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#5E5B54]">
                 Chỉnh sửa bài giới thiệu doanh nghiệp, sứ mệnh và 4 con số thống
                 kê nổi bật.
               </p>
@@ -481,7 +521,7 @@ export function ThemeCustomizer() {
 
           <div className="mt-5 space-y-4">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1.5 block text-xs font-medium text-[#5E5B54]">
                 Tiêu đề Giới thiệu (Tiếng Việt)
               </label>
               <input
@@ -491,12 +531,12 @@ export function ThemeCustomizer() {
                   updateAbout({ titleVi: e.target.value });
                   flashSaved();
                 }}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1.5 block text-xs font-medium text-[#5E5B54]">
                 Nội dung Giới thiệu Công ty
               </label>
               <textarea
@@ -506,12 +546,12 @@ export function ThemeCustomizer() {
                   updateAbout({ bodyVi: e.target.value });
                   flashSaved();
                 }}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1.5 block text-xs font-medium text-[#5E5B54]">
                 Trích dẫn Sứ mệnh (Mission)
               </label>
               <input
@@ -521,20 +561,20 @@ export function ThemeCustomizer() {
                   updateAbout({ missionVi: e.target.value });
                   flashSaved();
                 }}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
 
             {/* 4 Editable Rolling Numbers */}
-            <div className="border-t border-slate-100 pt-4">
-              <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
+            <div className="border-t border-[#D5CFC4] pt-4">
+              <p className="mb-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#5E5B54]">
                 4 Con số Chạy số (Animated Stats)
               </p>
               <div className="grid gap-3 sm:grid-cols-2">
                 {config.about.stats.map((st, idx) => (
                   <div
                     key={st.id}
-                    className="rounded-xl border border-slate-200 bg-slate-50 p-3"
+                    className="rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] p-3"
                   >
                     <div className="grid grid-cols-3 gap-2">
                       <input
@@ -544,7 +584,7 @@ export function ThemeCustomizer() {
                         onChange={(e) =>
                           updateStatField(idx, "value", e.target.value)
                         }
-                        className="col-span-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-mono text-xs font-bold text-slate-900"
+                        className="col-span-2 rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-2.5 py-1.5 font-mono text-xs font-medium text-[#141413] tabular-nums focus:border-[#B8432E] focus:outline-none"
                         placeholder="Số"
                       />
                       <input
@@ -553,7 +593,7 @@ export function ThemeCustomizer() {
                         onChange={(e) =>
                           updateStatField(idx, "suffix", e.target.value)
                         }
-                        className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 font-mono text-xs text-slate-700"
+                        className="rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-2 py-1.5 font-mono text-xs text-[#5E5B54] focus:border-[#B8432E] focus:outline-none"
                         placeholder="+ / %"
                       />
                     </div>
@@ -563,7 +603,7 @@ export function ThemeCustomizer() {
                       onChange={(e) =>
                         updateStatField(idx, "labelVi", e.target.value)
                       }
-                      className="mt-2 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800"
+                      className="mt-2 w-full rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-2.5 py-1.5 text-xs text-[#141413] focus:border-[#B8432E] focus:outline-none"
                       placeholder="Nhãn tiếng Việt"
                     />
                   </div>
@@ -574,16 +614,16 @@ export function ThemeCustomizer() {
         </div>
 
         {/* 4. Social Media & WhatsApp / Zalo Links */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
-              <Share2 className="h-5 w-5" />
+        <div className="rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] p-6">
+          <div className="flex items-center gap-3 border-b border-[#D5CFC4] pb-4">
+            <div className="flex h-9 w-9 items-center justify-center rounded-sm border border-[#D5CFC4] bg-[#EAE6DF] text-[#141413]">
+              <Share2 className="h-4 w-4" strokeWidth={1.5} />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[#141413]">
                 Liên kết Mạng xã hội, WhatsApp & Zalo
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#5E5B54]">
                 Tự động hiển thị trên Thanh liên hệ nổi (bên phải màn hình) và
                 Footer. Để trống nếu muốn ẩn kênh nào đó.
               </p>
@@ -629,7 +669,7 @@ export function ThemeCustomizer() {
               },
             ].map((item) => (
               <div key={item.key}>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                <label className="mb-1.5 block text-xs font-medium text-[#5E5B54]">
                   {item.label}
                 </label>
                 <input
@@ -640,35 +680,352 @@ export function ThemeCustomizer() {
                     flashSaved();
                   }}
                   placeholder={item.placeholder}
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                  className={INPUT_CLASS}
                 />
               </div>
             ))}
           </div>
         </div>
 
-        {/* 5. Section Visibility Toggles */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="flex items-center justify-between">
+        {/* 5. Homepage Media Manager (Hero, About, Logistics 5 Steps, Market News 3 Articles) */}
+        <div className="rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] p-6">
+          <div className="flex items-center gap-3 border-b border-[#D5CFC4] pb-4">
+            <div className="flex h-9 w-9 items-center justify-center rounded-sm border border-[#D5CFC4] bg-[#EAE6DF] text-[#141413]">
+              <ImageIcon className="h-4 w-4" strokeWidth={1.5} />
+            </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[#141413]">
+                Quản lý Toàn bộ Hình ảnh Trang chính
+              </h2>
+              <p className="text-xs text-[#5E5B54]">
+                Chỉnh sửa, tải ảnh từ máy (tự cắt &amp; tối ưu) hoặc thay URL
+                cho Hero, Về Chúng Tôi, 5 bước Logistics và 3 bài Market
+                Intelligence.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-5 space-y-6">
+            {/* Hero Cover Upload */}
+            <div>
+              <p className="mb-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#5E5B54]">
+                1. Ảnh Bìa Trang Chủ (Hero Banner — Tự cắt 16:9)
+              </p>
+              <div className="flex flex-col gap-3 rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] p-3.5 sm:flex-row sm:items-center">
+                <div className="relative aspect-[16/9] w-40 shrink-0 overflow-hidden rounded-sm border border-[#D5CFC4] bg-[#FAF9F6]">
+                  <img
+                    src={config.brand.heroImageUrl || "/images/hero-agri.jpg"}
+                    alt="Hero"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="flex-1 space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm bg-[#B8432E] px-3 py-1.5 text-xs font-medium text-[#FAF9F6] hover:bg-[#963220]">
+                      <Upload className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      <span>
+                        {uploadingSlot === "hero"
+                          ? "Đang tối ưu..."
+                          : "Tải ảnh Hero từ máy"}
+                      </span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          e.target.value = "";
+                          handleUploadHomepageImage("hero", file, "16:9", (url) =>
+                            updateBrand({ heroImageUrl: url })
+                          );
+                        }}
+                      />
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        updateBrand({ heroImageUrl: "/images/hero-agri.jpg" });
+                        flashSaved();
+                      }}
+                      className="rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-2.5 py-1.5 text-xs text-[#5E5B54] hover:text-[#141413]"
+                    >
+                      Ảnh mặc định
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    value={
+                      config.brand.heroImageUrl.startsWith("data:")
+                        ? ""
+                        : config.brand.heroImageUrl
+                    }
+                    onChange={(e) => {
+                      updateBrand({ heroImageUrl: e.target.value });
+                      flashSaved();
+                    }}
+                    placeholder="Hoặc dán URL ảnh bìa Hero..."
+                    className="w-full rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-3 py-1.5 text-xs text-[#141413] focus:border-[#B8432E] focus:outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* About Us 3 Photos */}
+            <div>
+              <p className="mb-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#5E5B54]">
+                2. Hình ảnh phần Về Chúng Tôi (3 Ảnh — Tự cắt 4:3)
+              </p>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {[
+                  {
+                    slot: "about-main",
+                    label: "Ảnh lớn (Chính)",
+                    val: config.about.imageUrl || "/images/prod-sacha-inchi.jpg",
+                    onUpdate: (url: string) => updateAbout({ imageUrl: url }),
+                    fallback: "/images/prod-sacha-inchi.jpg",
+                  },
+                  {
+                    slot: "about-sub1",
+                    label: "Ảnh nhỏ trái",
+                    val:
+                      config.about.secondaryImage1 || "/images/prod-coconut.jpg",
+                    onUpdate: (url: string) =>
+                      updateAbout({ secondaryImage1: url }),
+                    fallback: "/images/prod-coconut.jpg",
+                  },
+                  {
+                    slot: "about-sub2",
+                    label: "Ảnh nhỏ phải",
+                    val:
+                      config.about.secondaryImage2 || "/images/prod-benzoin.jpg",
+                    onUpdate: (url: string) =>
+                      updateAbout({ secondaryImage2: url }),
+                    fallback: "/images/prod-benzoin.jpg",
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.slot}
+                    className="rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] p-3"
+                  >
+                    <p className="mb-2 text-xs font-medium text-[#141413]">
+                      {item.label}
+                    </p>
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-[#D5CFC4] bg-[#FAF9F6]">
+                      <img
+                        src={item.val}
+                        alt={item.label}
+                        className="h-full w-full object-cover"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          item.onUpdate(item.fallback);
+                          flashSaved();
+                        }}
+                        title="Khôi phục ảnh mặc định"
+                        className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-sm bg-[#141413]/80 text-white hover:bg-[#B8432E]"
+                      >
+                        <X className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      </button>
+                    </div>
+                    <label className="mt-2 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-[#141413] px-2.5 py-1.5 text-[11px] font-medium text-[#FAF9F6] hover:bg-[#2A2927]">
+                      <Upload className="h-3 w-3" strokeWidth={1.5} />
+                      <span>
+                        {uploadingSlot === item.slot
+                          ? "Đang tối ưu..."
+                          : "Đổi ảnh từ máy"}
+                      </span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          e.target.value = "";
+                          handleUploadHomepageImage(
+                            item.slot,
+                            file,
+                            "4:3",
+                            item.onUpdate
+                          );
+                        }}
+                      />
+                    </label>
+                    <input
+                      type="text"
+                      value={item.val.startsWith("data:") ? "" : item.val}
+                      onChange={(e) => {
+                        item.onUpdate(e.target.value);
+                        flashSaved();
+                      }}
+                      placeholder="Hoặc dán URL..."
+                      className="mt-1.5 w-full rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-2 py-1 text-[11px] text-[#141413] focus:border-[#B8432E] focus:outline-none"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Supply Chain & Logistics 5 Step Photos */}
+            <div>
+              <p className="mb-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#5E5B54]">
+                3. Supply Chain &amp; Logistics (5 Bước — Tự cắt 3:2)
+              </p>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {[
+                  "01 — Thu mua & Truy xuất",
+                  "02 — Kiểm định Lab / QC",
+                  "03 — Đóng gói & OEM",
+                  "04 — Đóng Container Cảng",
+                  "05 — Vận tải Biển & Chứng từ",
+                ].map((stepLabel, idx) => {
+                  const slot = `logistics-${idx}`;
+                  const currentUrl =
+                    config.logisticsImages?.[idx] ||
+                    "/images/logistics-sourcing.jpg";
+                  return (
+                    <div
+                      key={slot}
+                      className="rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] p-3"
+                    >
+                      <p className="mb-2 truncate text-xs font-medium text-[#141413]">
+                        {stepLabel}
+                      </p>
+                      <div className="aspect-[3/2] overflow-hidden rounded-sm border border-[#D5CFC4] bg-[#FAF9F6]">
+                        <img
+                          src={currentUrl}
+                          alt={stepLabel}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                      <label className="mt-2 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-[#141413] px-2.5 py-1.5 text-[11px] font-medium text-[#FAF9F6] hover:bg-[#2A2927]">
+                        <Upload className="h-3 w-3" strokeWidth={1.5} />
+                        <span>
+                          {uploadingSlot === slot
+                            ? "Đang tối ưu..."
+                            : "Thay ảnh từ máy"}
+                        </span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            e.target.value = "";
+                            handleUploadHomepageImage(slot, file, "3:2", (url) =>
+                              updateLogisticsImage(idx, url)
+                            );
+                          }}
+                        />
+                      </label>
+                      <input
+                        type="text"
+                        value={
+                          currentUrl.startsWith("data:") ? "" : currentUrl
+                        }
+                        onChange={(e) => {
+                          updateLogisticsImage(idx, e.target.value);
+                          flashSaved();
+                        }}
+                        placeholder="Hoặc dán URL..."
+                        className="mt-1.5 w-full rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-2 py-1 text-[11px] text-[#141413] focus:border-[#B8432E] focus:outline-none"
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Market Intelligence 3 Article Photos */}
+            <div>
+              <p className="mb-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#5E5B54]">
+                4. Market Intelligence / Bản tin Thị trường (3 Bài — Tự cắt 16:9)
+              </p>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {MARKET_NEWS.map((article, idx) => {
+                  const slot = `news-${idx}`;
+                  const currentUrl =
+                    config.newsImages?.[idx] || article.imageUrl;
+                  return (
+                    <div
+                      key={article.id}
+                      className="rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] p-3"
+                    >
+                      <p className="mb-2 truncate text-xs font-medium text-[#141413]">
+                        Bài {idx + 1}: {article.tagVi}
+                      </p>
+                      <div className="aspect-[16/9] overflow-hidden rounded-sm border border-[#D5CFC4] bg-[#FAF9F6]">
+                        <img
+                          src={currentUrl}
+                          alt={article.tagVi}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                      <label className="mt-2 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-[#141413] px-2.5 py-1.5 text-[11px] font-medium text-[#FAF9F6] hover:bg-[#2A2927]">
+                        <Upload className="h-3 w-3" strokeWidth={1.5} />
+                        <span>
+                          {uploadingSlot === slot
+                            ? "Đang tối ưu..."
+                            : "Thay ảnh từ máy"}
+                        </span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            e.target.value = "";
+                            handleUploadHomepageImage(
+                              slot,
+                              file,
+                              "16:9",
+                              (url) => updateNewsImage(idx, url)
+                            );
+                          }}
+                        />
+                      </label>
+                      <input
+                        type="text"
+                        value={
+                          currentUrl.startsWith("data:") ? "" : currentUrl
+                        }
+                        onChange={(e) => {
+                          updateNewsImage(idx, e.target.value);
+                          flashSaved();
+                        }}
+                        placeholder="Hoặc dán URL..."
+                        className="mt-1.5 w-full rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-2 py-1 text-[11px] text-[#141413] focus:border-[#B8432E] focus:outline-none"
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 6. Section Visibility Toggles */}
+        <div className="rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5CFC4] pb-4">
+            <div>
+              <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[#141413]">
                 Bật / Tắt các Khối trên Trang chủ
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#5E5B54]">
                 Ẩn hoặc hiện từng khu vực nội dung theo nhu cầu.
               </p>
             </div>
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] px-3 py-1.5 text-xs font-medium text-[#5E5B54] transition-colors hover:border-[#B8432E] hover:text-[#B8432E]"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
               <span>Khôi phục mặc định</span>
             </button>
           </div>
 
-          <div className="mt-4 divide-y divide-slate-100">
+          <div className="mt-2 divide-y divide-[#D5CFC4]">
             {[
               { key: "featured" as const, title: "Sản phẩm Nổi bật (Đầu trang)" },
               {
@@ -684,9 +1041,9 @@ export function ThemeCustomizer() {
               return (
                 <div
                   key={sec.key}
-                  className="flex items-center justify-between gap-4 py-3"
+                  className="flex items-center justify-between gap-4 py-3.5"
                 >
-                  <p className="text-sm font-semibold text-slate-900">
+                  <p className="text-sm font-medium text-[#141413]">
                     {sec.title}
                   </p>
                   <button
@@ -697,13 +1054,15 @@ export function ThemeCustomizer() {
                       updateSections({ [sec.key]: !enabled });
                       flashSaved();
                     }}
-                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors ${
-                      enabled ? "bg-emerald-600" : "bg-slate-300"
+                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-sm border transition-colors ${
+                      enabled
+                        ? "border-[#2C4035] bg-[#2C4035]"
+                        : "border-[#D5CFC4] bg-[#EAE6DF]"
                     }`}
                   >
                     <span
-                      className={`inline-block h-5 w-5 translate-y-0.5 rounded-full bg-white shadow transition-transform ${
-                        enabled ? "translate-x-5" : "translate-x-0.5"
+                      className={`inline-block h-4 w-4 translate-y-[3px] rounded-sm bg-[#FAF9F6] transition-transform ${
+                        enabled ? "translate-x-[22px]" : "translate-x-[3px]"
                       }`}
                     />
                   </button>
@@ -716,19 +1075,19 @@ export function ThemeCustomizer() {
 
       {/* Right Column: Live Instant Preview Card */}
       <div className="xl:col-span-4">
-        <div className="sticky top-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-              <Eye className="h-4 w-4 text-emerald-600" />
+        <div className="sticky top-20 rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] p-5">
+          <div className="flex items-center justify-between border-b border-[#D5CFC4] pb-3">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#141413]">
+              <Eye className="h-4 w-4 text-[#B8432E]" strokeWidth={1.5} />
               <span>Live Storefront Preview</span>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
-              <Sparkles className="h-3 w-3" /> Instant
+            <span className="inline-flex items-center gap-1 rounded-sm border border-[#2C4035]/25 bg-[#2C4035]/10 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#2C4035]">
+              <Sparkles className="h-3 w-3" strokeWidth={1.5} /> Instant
             </span>
           </div>
 
           <div
-            className="mt-4 overflow-hidden border border-slate-200 shadow-inner transition-colors"
+            className="mt-4 overflow-hidden rounded-sm border border-[#D5CFC4] transition-colors"
             style={{
               backgroundColor: config.theme.backgroundColor,
               color: config.theme.textColor,
@@ -738,14 +1097,14 @@ export function ThemeCustomizer() {
               className="flex items-center justify-between px-3.5 py-2.5"
               style={{
                 backgroundColor: config.theme.cardColor,
-                borderBottom: "1px solid rgba(128,128,128,0.15)",
+                borderBottom: "1px solid #D5CFC4",
               }}
             >
-              <span className="text-[10px] font-bold uppercase tracking-widest">
+              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em]">
                 {config.brand.shortName}
               </span>
               <span
-                className="px-2 py-0.5 text-[9px] font-bold uppercase"
+                className="rounded-sm px-2 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.1em]"
                 style={{
                   backgroundColor: config.theme.accentColor,
                   color: "var(--accent-fg)",
@@ -761,25 +1120,25 @@ export function ThemeCustomizer() {
                 alt="Hero preview"
                 className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/45 to-black/20 p-4 text-white">
-                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-amber-300">
+              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#141413]/85 via-[#141413]/45 to-transparent p-4 text-[#FAF9F6]">
+                <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#EAE6DF]">
                   {config.brand.name}
                 </p>
-                <p className="mt-1 line-clamp-2 text-xs font-semibold leading-snug">
+                <p className="mt-1 line-clamp-2 font-display text-sm font-medium leading-snug">
                   {config.brand.heroHeadlineVi}
                 </p>
               </div>
             </div>
 
-            <div className="space-y-2 p-3.5">
+            <div className="p-3.5">
               <div
-                className="border border-black/10 p-2.5"
+                className="rounded-sm border border-[#D5CFC4] p-2.5"
                 style={{ backgroundColor: config.theme.cardColor }}
               >
-                <p className="text-[10px] font-bold uppercase opacity-60">
+                <p className="font-mono text-[10px] uppercase tracking-[0.12em] opacity-70">
                   Bộ sưu tập & Sản phẩm
                 </p>
-                <p className="mt-0.5 text-xs font-semibold">
+                <p className="mt-1 font-mono text-xs font-medium tabular-nums">
                   {config.collections.length} bộ sưu tập •{" "}
                   {config.products.length} sản phẩm
                 </p>

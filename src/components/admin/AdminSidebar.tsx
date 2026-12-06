@@ -37,13 +37,13 @@ export function AdminSidebar({
   const items: {
     id: AdminTab;
     label: string;
-    icon: React.ComponentType<{ className?: string }>;
+    icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
     badge?: number;
   }[] = [
-    { id: "theme", label: "Giao diện, Giới thiệu & MXH", icon: Palette },
+    { id: "theme", label: "Giao diện & Thương hiệu", icon: Palette },
     {
       id: "collections",
-      label: "Quản lý Bộ Sưu Tập",
+      label: "Bộ Sưu Tập",
       icon: Layers,
       badge: config.collections.length,
     },
@@ -63,30 +63,31 @@ export function AdminSidebar({
 
   return (
     <aside
-      className={`sticky top-0 flex h-screen flex-col border-r border-slate-200 bg-white transition-all duration-300 ${
-        collapsed ? "w-[76px]" : "w-64"
+      className={`sticky top-0 flex h-screen flex-col border-r border-[#D5CFC4] bg-[#EAE6DF] text-[#141413] transition-all duration-300 ${
+        collapsed ? "w-[72px]" : "w-64"
       }`}
     >
-      <div className="flex h-16 items-center justify-between border-b border-slate-200 px-4">
+      {/* Top Brand Header (h-14 matching Topbar) */}
+      <div className="flex h-14 items-center justify-between border-b border-[#D5CFC4] px-4">
         <div className="flex items-center gap-2.5 overflow-hidden">
           {config.brand.logoUrl ? (
             <img
               src={config.brand.logoUrl}
               alt={config.brand.name}
-              className="h-8 max-w-[120px] shrink-0 object-contain"
+              className="h-7 max-w-[120px] shrink-0 object-contain"
             />
           ) : (
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-800/20 bg-emerald-950/5 text-emerald-900">
-              <Layers className="h-4 w-4" />
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] text-[#2C4035]">
+              <Layers className="h-4 w-4" strokeWidth={1.5} />
             </div>
           )}
           {!collapsed && !config.brand.logoUrl && (
             <div className="min-w-0">
-              <p className="truncate text-xs font-bold uppercase tracking-wider text-slate-900">
+              <p className="truncate font-sans text-xs font-semibold uppercase tracking-[0.1em] text-[#141413]">
                 {config.brand.shortName}
               </p>
-              <p className="text-[11px] font-medium text-slate-500">
-                Admin CMS
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5E5B54]">
+                CMS Console
               </p>
             </div>
           )}
@@ -94,20 +95,21 @@ export function AdminSidebar({
         <button
           type="button"
           onClick={onToggleCollapse}
-          className="hidden rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 lg:block"
+          className="hidden rounded-sm p-1.5 text-[#5E5B54] transition-colors hover:bg-[#F3F1EC] hover:text-[#141413] lg:block"
           title={collapsed ? "Mở rộng" : "Thu gọn"}
         >
           {collapsed ? (
-            <PanelLeftOpen className="h-4 w-4" />
+            <PanelLeftOpen className="h-4 w-4" strokeWidth={1.5} />
           ) : (
-            <PanelLeftClose className="h-4 w-4" />
+            <PanelLeftClose className="h-4 w-4" strokeWidth={1.5} />
           )}
         </button>
       </div>
 
-      <nav className="flex-1 space-y-1.5 p-3">
+      {/* Navigation Items — Inter 13–14px, active #141413 with #B8432E left bar */}
+      <nav className="flex-1 space-y-1 p-3">
         {!collapsed && (
-          <p className="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <p className="swiss-label px-2.5 pb-2 pt-2 text-[#8A857C]">
             CMS Modules
           </p>
         )}
@@ -120,24 +122,27 @@ export function AdminSidebar({
               type="button"
               onClick={() => onSelectTab(item.id)}
               title={collapsed ? item.label : undefined}
-              className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold transition-all ${
+              className={`relative flex w-full items-center justify-between rounded-sm px-3 py-2.5 font-sans text-[13.5px] font-medium transition-colors active:scale-[0.98] ${
                 isActive
-                  ? "bg-emerald-950 text-white shadow-sm"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  ? "bg-[#141413] text-[#FAF9F6]"
+                  : "text-[#5E5B54] hover:bg-[#F3F1EC] hover:text-[#141413]"
               }`}
             >
+              {isActive && (
+                <span className="absolute bottom-1 left-0 top-1 w-[3px] bg-[#B8432E]" />
+              )}
               <div className="flex items-center gap-3 overflow-hidden">
-                <Icon className="h-4 w-4 shrink-0" />
+                <Icon className="h-4 w-4 shrink-0" strokeWidth={1.5} />
                 {!collapsed && <span className="truncate">{item.label}</span>}
               </div>
               {!collapsed && item.badge !== undefined && item.badge > 0 && (
                 <span
-                  className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                  className={`rounded-sm px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-data ${
                     isActive
-                      ? "bg-white/20 text-white"
+                      ? "bg-[#B8432E] text-[#FAF9F6]"
                       : item.id === "rfq"
-                      ? "bg-amber-100 text-amber-800"
-                      : "bg-slate-100 text-slate-600"
+                      ? "bg-[#B8432E]/15 text-[#B8432E]"
+                      : "bg-[#F3F1EC] text-[#5E5B54]"
                   }`}
                 >
                   {item.badge}
@@ -148,20 +153,21 @@ export function AdminSidebar({
         })}
       </nav>
 
-      <div className="space-y-1.5 border-t border-slate-200 p-3">
+      {/* Bottom Actions */}
+      <div className="space-y-1.5 border-t border-[#D5CFC4] p-3">
         <Link
           href="/"
-          className="flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-600 hover:text-emerald-800"
+          className="flex w-full items-center gap-3 rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-3 py-2.5 font-sans text-[13px] font-medium text-[#141413] transition-colors hover:border-[#141413]"
         >
-          <ExternalLink className="h-4 w-4 shrink-0" />
-          {!collapsed && <span className="truncate">Xem Trang chủ (Live)</span>}
+          <ExternalLink className="h-4 w-4 shrink-0 text-[#B8432E]" strokeWidth={1.5} />
+          {!collapsed && <span className="truncate">View Live Storefront</span>}
         </Link>
         <button
           type="button"
           onClick={onLogout}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-500 transition-colors hover:bg-rose-50 hover:text-rose-600"
+          className="flex w-full items-center gap-3 rounded-sm px-3 py-2.5 font-sans text-[13px] font-medium text-[#5E5B54] transition-colors hover:bg-[#B8432E]/10 hover:text-[#B8432E]"
         >
-          <LogOut className="h-4 w-4 shrink-0" />
+          <LogOut className="h-4 w-4 shrink-0" strokeWidth={1.5} />
           {!collapsed && <span>Đăng xuất</span>}
         </button>
       </div>

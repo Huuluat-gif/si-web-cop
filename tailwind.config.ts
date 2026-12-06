@@ -21,7 +21,7 @@ const config: Config = {
         "ink-muted": "var(--ink-muted)",
       },
       fontFamily: {
-        sans: ["var(--font-be-vietnam)", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         serif: ["var(--font-newsreader)", "Georgia", "serif"],
         mono: ["var(--font-ibm-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },

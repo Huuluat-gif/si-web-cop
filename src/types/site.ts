@@ -42,6 +42,8 @@ export interface AboutConfig {
   missionVi: string;
   missionEn: string;
   imageUrl: string;
+  secondaryImage1?: string;
+  secondaryImage2?: string;
   stats: AboutStat[];
 }
 
@@ -139,6 +141,8 @@ export interface SiteConfig {
   brand: BrandConfig;
   about: AboutConfig;
   sections: SectionVisibility;
+  logisticsImages: string[];
+  newsImages: string[];
   collections: Collection[];
   products: Product[];
   inquiries: RfqInquiry[];

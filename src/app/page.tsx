@@ -16,7 +16,7 @@ import { FloatingSocialDock } from "@/components/storefront/FloatingSocialDock";
 
 export default function StorefrontPage() {
   return (
-    <div className="min-h-screen bg-bg text-ink">
+    <div className="min-h-screen overflow-x-clip bg-bg text-ink">
       <SmoothScroll />
       <Header />
       <main>

@@ -27,7 +27,7 @@ export function CertificationsMarquee() {
         <div className="flex flex-col items-start justify-between gap-5 border-b border-[var(--border-hairline)] pb-8 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
             <span className="swiss-label text-[var(--accent-primary)]">
-              05 / {t.certs.eyebrow}
+              {t.certs.eyebrow}
             </span>
             <h2 className="font-editorial mt-3 text-3xl font-normal text-[var(--ink-primary)] sm:text-4xl">
               {t.certs.title}
