@@ -30,32 +30,58 @@ function RollingCounter({
   decimals?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const [val, setVal] = useState(0);
+  const inView = useInView(ref, { once: true, amount: 0.2 });
+
+  const formatNum = (n: number) =>
+    decimals > 0
+      ? n.toFixed(decimals)
+      : Math.round(n).toLocaleString("en-US");
 
   useEffect(() => {
-    if (!inView) return;
-    const duration = 1400;
+    const el = ref.current;
+    if (!el) return;
+
+    if (!inView) {
+      el.textContent = `${formatNum(0)}${suffix}`;
+      return;
+    }
+
+    // Respect reduced motion preference
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      el.textContent = `${formatNum(target)}${suffix}`;
+      return;
+    }
+
+    const duration = 1500;
     const start = performance.now();
     let raf = 0;
 
     const tick = (now: number) => {
-      const progress = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setVal(target * eased);
+      const elapsed = now - start;
+      const progress = Math.min(1, elapsed / duration);
+      // Smooth exponential ease-out for natural deceleration
+      const eased =
+        progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      const current = target * eased;
+      el.textContent = `${formatNum(current)}${suffix}`;
+
       if (progress < 1) {
         raf = requestAnimationFrame(tick);
       } else {
-        setVal(target);
+        el.textContent = `${formatNum(target)}${suffix}`;
       }
     };
+
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView, target]);
+  }, [inView, target, suffix, decimals]);
 
   return (
-    <span ref={ref} className="tabular-data">
-      {decimals > 0 ? val.toFixed(decimals) : Math.round(val).toLocaleString()}
+    <span ref={ref} className="notranslate tabular-data">
+      {formatNum(0)}
       {suffix}
     </span>
   );

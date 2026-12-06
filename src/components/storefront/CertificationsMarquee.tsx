@@ -37,7 +37,7 @@ export function CertificationsMarquee() {
           <button
             type="button"
             onClick={() => setSelectedCertIdx(0)}
-            className="group inline-flex items-center gap-2 rounded-none border border-[var(--border-hairline)] bg-[var(--bg-card)] px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--ink-primary)] transition-colors hover:border-[var(--ink-primary)] hover:bg-[var(--ink-primary)] hover:text-[#FAF9F6] active:scale-[0.98]"
+            className="group inline-flex items-center gap-2 rounded-lg border border-[#D8D4CA] bg-white px-5 py-3 font-sans text-xs font-medium text-[#1B2420] transition-colors hover:border-[#1F4334] hover:bg-[#1F4334] hover:text-white active:scale-[0.98]"
           >
             <ShieldCheck
               className="h-4 w-4 text-[var(--accent-primary)]"
@@ -66,9 +66,9 @@ export function CertificationsMarquee() {
                 key={`${cert.code}-${idx}`}
                 type="button"
                 onClick={() => setSelectedCertIdx(realIdx)}
-                className="group flex w-72 shrink-0 items-center gap-4 border border-[var(--border-hairline)] bg-[var(--bg-card)] px-5 py-4 text-left transition-colors hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface)]/55"
+                className="group flex w-72 shrink-0 items-center gap-4 rounded-2xl border border-[#E5E2DA] bg-white px-5 py-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-[#BFCFC6] hover:shadow-md"
               >
-                <div className="flex h-16 w-16 shrink-0 items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-1.5">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-[#EFECE5] bg-[#F8F7F3] p-1.5">
                   <img
                     src={cert.imageUrl}
                     alt={cert.name}
