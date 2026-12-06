@@ -310,6 +310,16 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   ],
   collections: [
     {
+      id: "col-sacha-inchi",
+      nameVi: "Hạt & Dầu Sacha Inchi",
+      nameEn: "Sacha Inchi",
+      descriptionVi:
+        "Hạt Sacha Inchi tách vỏ nguyên hạt, dầu Sacha Inchi ép lạnh giàu Omega 3-6-9 và bột đạm thực vật Sacha Inchi xuất khẩu.",
+      descriptionEn:
+        "Direct-factory Vietnamese Sacha Inchi Nuts, cold-pressed Extra Virgin Sacha Inchi Oil (Omega 3-6-9), and vegan Sacha Inchi Protein Powder.",
+      imageUrl: "/images/sacha-nuts-1.jpg",
+    },
+    {
       id: "col-coconut",
       nameVi: "Sản Phẩm Từ Dừa",
       nameEn: "Coconut Products",
@@ -408,16 +418,6 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       descriptionEn:
         "Soft-dried mango, dragon fruit, vacuum-fried jackfruit & crispy vegetable chips with no added sugar — bulk & OEM private label.",
       imageUrl: "/images/prod-dried-veg.jpg",
-    },
-    {
-      id: "col-sacha-inchi",
-      nameVi: "Hạt & Dầu Sacha Inchi",
-      nameEn: "Sacha Inchi",
-      descriptionVi:
-        "Hạt Sacha Inchi tách vỏ nguyên hạt, dầu Sacha Inchi ép lạnh giàu Omega 3-6-9 và bột đạm thực vật Sacha Inchi xuất khẩu.",
-      descriptionEn:
-        "Direct-factory Vietnamese Sacha Inchi Nuts, cold-pressed Extra Virgin Sacha Inchi Oil (Omega 3-6-9), and vegan Sacha Inchi Protein Powder.",
-      imageUrl: "/images/sacha-nuts-1.jpg",
     },
   ],
   products: [
