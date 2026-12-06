@@ -324,9 +324,9 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       nameVi: "Sản Phẩm Từ Dừa",
       nameEn: "Coconut Products",
       descriptionVi:
-        "Cơm dừa nạo sấy High Fat, dầu dừa nguyên chất ép lạnh VCO, mụn dừa ép khối Low-EC và nguyên liệu dừa Bến Tre.",
+        "Cơm dừa nạo sấy High Fat và dầu dừa nguyên chất ép lạnh VCO đạt chuẩn xuất khẩu từ thủ phủ dừa Bến Tre.",
       descriptionEn:
-        "High-fat desiccated coconut, cold-pressed virgin coconut oil (VCO), washed low-EC coco peat blocks & Ben Tre derivatives.",
+        "High-fat desiccated coconut and cold-pressed Organic Virgin Coconut Oil (VCO) directly from Ben Tre, Vietnam.",
       imageUrl: "/images/prod-coconut.jpg",
     },
     {
@@ -341,12 +341,12 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     },
     {
       id: "col-fruits-vegetables",
-      nameVi: "Trái Cây & Rau Củ",
-      nameEn: "Fruits - Vegetables",
+      nameVi: "Trái Cây & Rau Củ Tươi",
+      nameEn: "Fresh Fruits & Vegetables",
       descriptionVi:
-        "Trái cây nhiệt đới tươi tuyển chọn (Thanh long, Chanh không hạt, Xoài, Chanh dây) và trái cây đóng hộp chuẩn GlobalG.A.P. & FDA.",
+        "Trái cây nhiệt đới tươi tuyển chọn (Thanh long ruột đỏ, Chanh không hạt, Xoài, Chanh dây) đạt chuẩn GlobalG.A.P. & xuất khẩu lạnh.",
       descriptionEn:
-        "Selected Vietnamese tropical fresh fruits (Dragon Fruit, Seedless Lime, Mango, Passion Fruit) & HACCP/FDA canned produce.",
+        "Selected Vietnamese fresh tropical fruits (Red Dragon Fruit, Seedless Lime, Golden Mango, Passion Fruit) with GlobalG.A.P. cold-chain export.",
       imageUrl: "/images/prod-fresh-fruits.jpg",
     },
     {
@@ -362,7 +362,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     {
       id: "col-incense-raw",
       nameVi: "Nguyên Liệu Nhang Trầm",
-      nameEn: "Incense - Raw Material",
+      nameEn: "Incense & Raw Materials",
       descriptionVi:
         "Bột vỏ bời lời kết dính (Joss Powder), bột gỗ quế, bột trầm hương, tăm nhang và nguyên liệu sản xuất nhang sạch tự nhiên.",
       descriptionEn:
@@ -402,7 +402,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     {
       id: "col-frozen-fruit-veg",
       nameVi: "Trái Cây & Rau Củ Đông Lạnh",
-      nameEn: "Frozen Fruit + Vegetable",
+      nameEn: "Frozen Fruits & Vegetables",
       descriptionVi:
         "Trái cây nhiệt đới & rau củ cấp đông nhanh IQF (Xoài, Chanh dây, Thanh long, Khoai lang tím, Bắp ngọt, Đậu bắp) giữ trọn dưỡng chất.",
       descriptionEn:
@@ -412,7 +412,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     {
       id: "col-dried-fruit-veg",
       nameVi: "Trái Cây & Rau Củ Sấy Khô",
-      nameEn: "Dried Fruit + Vegetable",
+      nameEn: "Dried Fruits & Vegetables",
       descriptionVi:
         "Xoài sấy dẻo, thanh long sấy, mít sấy giòn và rau củ sấy chân không không đường, hỗ trợ gia công OEM & Bulk xuất khẩu.",
       descriptionEn:
@@ -513,7 +513,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       },
     },
 
-    // 3. FRUITS - VEGETABLES
+    // 3. FRESH FRUITS & VEGETABLES
     {
       id: "prod-fresh-dragon-fruit",
       name: "Thanh Long Ruột Đỏ, Chanh Không Hạt & Xoài Tươi Xuất Khẩu",
@@ -536,72 +536,28 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
         portOfLoading: "Cat Lai / Tan Son Nhat Air",
       },
     },
-    {
-      id: "prod-canned-fruits",
-      name: "Nhãn, Vải & Đào Ngâm Đóng Hộp Xuất Khẩu (In Light Syrup)",
-      nameEn: "Canned Longan, Lychee & Peach in Light Syrup",
-      collectionId: "col-fruits-vegetables",
-      origin: "Mekong Delta, Vietnam",
-      packagingSpec: "565g (20oz) / 3kg (A10) Tin Cans — 24 Cans/Carton",
-      moq: "1 x 20ft FCL (~1,800 Cartons)",
-      priceLabel: "FOB Cat Lai — Private Label Ready",
-      imageUrl: "/images/prod-fresh-fruits.jpg",
-      description:
-        "Trái cây nhiệt đới tuyển chọn đóng hộp trong nước đường thanh nhẹ (Brix 14–16%), giữ độ giòn tự nhiên, dây chuyền tiệt trùng đạt chuẩn HACCP & FDA.",
-      descriptionEn:
-        "Selected tropical longan, lychee, and yellow peach packed in light syrup (14–16% Brix), crisp texture, processed on HACCP & FDA-registered canning lines.",
-      featured: false,
-      specs: {
-        moisture: "Brix 14–16%",
-        shelfLife: "24 months",
-        hsCode: "2008.99",
-        portOfLoading: "Cat Lai Port, HCMC",
-      },
-    },
 
     // 4. HERBS
     {
       id: "prod-dried-lemongrass-herbs",
-      name: "Sả Cắt Khúc, Gừng Lát & Nghệ Vàng Sấy Khô Xuất Khẩu",
-      nameEn: "Dried Cut Lemongrass, Sliced Ginger & Turmeric Herbs",
+      name: "Sả Cắt Khúc, Gừng Lát, Nghệ Vàng & Lá Dứa Sấy Khô Xuất Khẩu",
+      nameEn: "Dried Botanical Herbs — Cut Lemongrass, Ginger, Turmeric & Pandan",
       collectionId: "col-herbs",
       origin: "Lam Dong & Central Highlands, Vietnam",
-      packagingSpec: "15kg–25kg PP/PE Bags or PE-Lined Export Cartons",
+      packagingSpec: "15kg–25kg PP/PE Bags or PE-Lined Cartons (Whole / Cut / TBC)",
       moq: "2 MT (LCL / 20ft FCL)",
       priceLabel: "FOB Cat Lai — Custom Cut Quote",
       imageUrl: "/images/prod-herbs.jpg",
       description:
-        "Thảo mộc tự nhiên sấy nhiệt độ thấp giữ trọn hương tinh dầu (sả cắt 3–5mm/1–2cm, gừng lát, nghệ lát, lá dứa), kiểm soát dư lượng thuốc bảo vệ thực vật theo chuẩn EU MRL.",
+        "Thảo mộc tự nhiên sấy nhiệt độ thấp giữ trọn hương tinh dầu (sả cắt 3–5mm/1–2cm, gừng lát, nghệ lát, lá dứa Tea-Bag Cut), kiểm soát dư lượng thuốc bảo vệ thực vật theo chuẩn EU MRL.",
       descriptionEn:
-        "Low-temperature dried botanical herbs (cut lemongrass, ginger slices, turmeric slices, pandan leaves) retaining full essential oil aroma and EU MRL compliance.",
+        "Low-temperature dried Vietnamese botanical herbs (cut lemongrass, ginger slices, turmeric slices, and pandan leaves — available whole or Tea-Bag Cut) retaining full essential oil aroma and EU MRL compliance.",
       featured: false,
       specs: {
         moisture: "Max 10.0%",
         shelfLife: "24 months",
         hsCode: "1211.90",
         portOfLoading: "Cat Lai Port, HCMC",
-      },
-    },
-    {
-      id: "prod-botanical-tea-herbs",
-      name: "Lá Dứa Sấy Khô, Hoa Đậu Biếc & Thảo Dược Trà Túi Lọc",
-      nameEn: "Dried Pandan Leaf, Butterfly Pea & Tea-Cut Botanical Herbs",
-      collectionId: "col-herbs",
-      origin: "Mekong Delta & Lam Dong, Vietnam",
-      packagingSpec: "10kg Cartons / Moisture-Barrier PE — Tea-Bag Cut (TBC)",
-      moq: "1 MT (Air / Sea LCL)",
-      priceLabel: "FOB Cat Lai — Free Sample Ready",
-      imageUrl: "/images/prod-herbs.jpg",
-      description:
-        "Nguyên liệu thảo mộc xanh sạch phơi/sấy lạnh giữ màu tự nhiên, cắt cỡ Tea-Bag Cut (1–3mm) hoặc nguyên lá/hoa chuyên cung cấp cho các nhà máy trà thảo dược tại EU, Mỹ & Nhật Bản.",
-      descriptionEn:
-        "Clean cold-dried botanical leaves and flowers available whole or Tea-Bag Cut (1–3mm), preserving natural pigment and aroma for international herbal tea blenders.",
-      featured: false,
-      specs: {
-        moisture: "Max 9.5%",
-        shelfLife: "24 months",
-        hsCode: "1211.90",
-        portOfLoading: "Cat Lai / Tan Son Nhat Air",
       },
     },
 
@@ -637,7 +593,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       packagingSpec: "25kg PP/PE Bags — 80–120 Mesh Fine Grind",
       moq: "5 MT (LCL / 20ft FCL)",
       priceLabel: "FOB Hai Phong / Cat Lai — Request Quote",
-      imageUrl: "/images/prod-incense-raw.jpg",
+      imageUrl: "/images/prod-cinnamon.jpg",
       description:
         "Nguyên liệu bột gỗ quế thơm tự nhiên và bột trầm hương nguyên chất không tẩm hóa chất, cháy đều, ít khói, đáp ứng tiêu chuẩn sản xuất nhang sạch và nụ trầm xuất khẩu.",
       descriptionEn:
@@ -682,8 +638,8 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       origin: "Phu Vinh (Hanoi) & Binh Duong, Vietnam",
       packagingSpec: "5-Ply Moisture-Safe Cartons — Custom OEM Designs",
       moq: "300 pcs / SKU",
-      priceLabel: "FOB Hai Phong / Cat Lai — Nhận OEM",
-      imageUrl: "/images/prod-rattan.jpg",
+      priceLabel: "FOB Hai Phong / Cat Lai — OEM Ready",
+      imageUrl: "/images/prod-handicraft.jpg",
       description:
         "Chậu cây mây đan có lót chống thấm và chao đèn mây thủ công tinh xảo từ làng nghề truyền thống Việt Nam, kiểm soát độ ẩm và hun trùng đầy đủ trước khi đóng container.",
       descriptionEn:
@@ -775,7 +731,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       packagingSpec: "25kg Double PE-Lined Cartons (Cool Storage)",
       moq: "1 MT (Air / Sea LCL)",
       priceLabel: "FOB Hai Phong — Full COA & MSDS",
-      imageUrl: "/images/prod-benzoin.jpg",
+      imageUrl: "/images/news-benzoin.jpg",
       description:
         "Dòng nhựa cánh kiến trắng cỡ hạt nhỏ (Grade 3–4 / Siftings) đã sàng sạch vỏ cây và tạp chất (< 1.5%), tối ưu cho nhà máy chiết xuất nhựa hương (Resinoid), nước hoa, nến thơm và mỹ phẩm thiên nhiên.",
       descriptionEn:

@@ -26,7 +26,7 @@ import {
 import { DEFAULT_SITE_CONFIG, THEME_PRESETS } from "@/data/defaults";
 import { deriveSurfaceAndText, hexToRgbString, isDarkHex } from "@/lib/color";
 
-const STORAGE_KEY = "si_export_cms_v17";
+const STORAGE_KEY = "si_export_cms_v18";
 const CART_KEY = "si_export_cart_v6";
 const LOCALE_KEY = "si_export_locale_v7";
 
