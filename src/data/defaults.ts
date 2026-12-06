@@ -1,4 +1,5 @@
 import { SiteConfig, ThemeConfig, ThemePresetId } from "@/types/site";
+import { IMPORTED_CATALOG_PRODUCTS } from "./catalogImport";
 
 export const THEME_PRESETS: Record<
   Exclude<ThemePresetId, "custom">,
@@ -996,7 +997,10 @@ const LONG_FORM_APPENDIX_VI =
 const LONG_FORM_APPENDIX_EN =
   "\n\nProduction is supervised by our in-house QC team under ISO 22000 & HACCP. Every lot is retained-sampled and checked for sensory quality, moisture, and microbiology before container stuffing.\n\nSI IMPORT & EXPORT provides complimentary samples, destination-specific packaging, and a complete export document set (C/O, Phytosanitary, Fumigation, COA).";
 
-DEFAULT_SITE_CONFIG.products = DEFAULT_SITE_CONFIG.products.map((p) => ({
+DEFAULT_SITE_CONFIG.products = [
+  ...DEFAULT_SITE_CONFIG.products,
+  ...IMPORTED_CATALOG_PRODUCTS,
+].map((p) => ({
   ...p,
   gallery:
     p.gallery && p.gallery.length > 0
