@@ -241,12 +241,12 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     taglineVi: "Xuất Nhập Khẩu Nông Sản, Dừa, Thủ Công Mỹ Nghệ & Chuỗi Cung Ứng Toàn Cầu",
     taglineEn: "Global Vietnamese Agricultural, Coconut, Eco-Handicraft & B2B Export",
     logoUrl: "/images/logo-si.png",
-    heroHeadlineVi: "Kiến tạo Chuẩn mực Xuất khẩu Nông sản Việt ra Thế giới",
-    heroHeadlineEn: "Defining the Global Standard for Vietnamese Agricultural Export",
+    heroHeadlineVi: "Nông sản & Nguyên liệu Tự nhiên Việt Nam Chuẩn Thương mại Toàn cầu",
+    heroHeadlineEn: "Vietnamese Natural & Agricultural Exports, Built for Global Trade",
     heroSubtitleVi:
-      "SI IMPORT & EXPORT COMPANY LIMITED cung ứng trọn gói 11 bộ sưu tập xuất khẩu chủ lực: Sản phẩm Dừa, Thân thiện môi trường, Trái cây & Rau củ tươi/đông lạnh/sấy khô, Thảo mộc, Nguyên liệu nhang trầm, Mây đan Rattan, Rong biển, Nhựa Benzoin và Sacha Inchi.",
+      "SI IMPORT & EXPORT COMPANY LIMITED kết nối trực tiếp vùng nguyên liệu và nhà máy đạt chuẩn quốc tế đến đối tác toàn cầu — cam kết chất lượng đồng nhất, gia công OEM linh hoạt và vận tải xuất khẩu đúng hẹn.",
     heroSubtitleEn:
-      "Direct sourcing, factory-level QC, and container logistics across 11 specialized Vietnamese export collections — from Coconut Products, Fresh/Frozen/Dried Fruits & Vegetables, Herbs, and Seaweed to Benzoin, Incense Raw Materials, Rattan, Eco-Friendly goods, and Sacha Inchi.",
+      "SI IMPORT & EXPORT COMPANY LIMITED connects Vietnam's finest farms, artisan workshops, and certified processors directly to international importers — delivering consistent export grades, turnkey OEM packaging, and reliable worldwide logistics.",
     heroImageUrl: "/images/hero-agri.jpg",
     contactEmail: "export@siimportexport.com",
     contactPhone: "+84 28 3899 6868",

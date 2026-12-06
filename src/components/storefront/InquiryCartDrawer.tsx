@@ -62,7 +62,7 @@ export function InquiryCartDrawer() {
   };
 
   const inputClass =
-    "w-full rounded-none border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-primary)] focus:outline-none";
+    "w-full rounded-lg border border-[#D8D4CA] bg-[#F8F7F3] px-3.5 py-2.5 text-sm text-[#1B2420] placeholder:text-[#808C86] transition-colors focus:border-[#1F4334] focus:bg-white focus:outline-none";
 
   return (
     <AnimatePresence>
@@ -216,7 +216,7 @@ export function InquiryCartDrawer() {
                           type="text"
                           value={buyerName}
                           onChange={(e) => setBuyerName(e.target.value)}
-                          placeholder="John Smith / Nguyễn Văn A"
+                          placeholder="John Smith"
                           className={inputClass}
                         />
                       </div>
@@ -316,7 +316,7 @@ export function InquiryCartDrawer() {
                 <button
                   type="submit"
                   form="rfq-form"
-                  className="flex w-full items-center justify-center gap-2 rounded-none bg-[var(--accent-primary)] py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAF9F6] transition-colors hover:bg-[var(--accent-hover)] active:scale-[0.98]"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#1F4334] py-3.5 font-sans text-sm font-medium text-white transition-colors hover:bg-[#163226] active:scale-[0.98]"
                 >
                   <Send className="h-4 w-4" strokeWidth={1.5} />
                   <span>{t.cart.submitBtn}</span>

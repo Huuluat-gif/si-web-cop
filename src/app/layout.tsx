@@ -26,9 +26,27 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SI IMPORT & EXPORT COMPANY LIMITED — Global B2B Agricultural Export",
+  metadataBase: new URL("https://si-impexp.com"),
+  title: "SI IMPORT & EXPORT COMPANY LIMITED — Global Vietnamese Agricultural Export",
   description:
-    "SI IMPORT & EXPORT COMPANY LIMITED — Direct-origin Vietnamese agricultural export catalog, collections, and Farm-to-Port B2B logistics.",
+    "Direct-origin Vietnamese agricultural, botanical, eco-friendly, frozen & dried produce export catalog with factory-level QC and global B2B logistics.",
+  openGraph: {
+    title: "SI IMPORT & EXPORT COMPANY LIMITED — Global Vietnamese Agricultural Export",
+    description:
+      "Connecting Vietnam's finest farms, artisan workshops, and certified processors directly to global B2B importers.",
+    url: "https://si-impexp.com",
+    siteName: "SI IMPORT & EXPORT COMPANY LIMITED",
+    images: [{ url: "/images/hero-agri.jpg", width: 1200, height: 630 }],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SI IMPORT & EXPORT COMPANY LIMITED",
+    description:
+      "Direct-origin Vietnamese natural & agricultural B2B export partner.",
+    images: ["/images/hero-agri.jpg"],
+  },
 };
 
 export default function RootLayout({

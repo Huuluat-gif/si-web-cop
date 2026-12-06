@@ -114,27 +114,30 @@ export function AboutSection() {
 
   const sourcingZones = [
     {
-      region: "Bến Tre & Trà Vinh",
+      region: locale === "vi" ? "Bến Tre & Trà Vinh" : "Ben Tre & Tra Vinh",
       focusVi: "Cơm dừa nạo sấy, Dầu dừa VCO, Bát gáo dừa & Sản phẩm Eco-Friendly",
       focusEn: "Desiccated coconut, VCO, coconut shell bowls & Eco-Friendly goods",
     },
     {
-      region: "Tây Bắc & Thanh Hóa",
+      region: locale === "vi" ? "Tây Bắc & Thanh Hóa" : "Northwest & Thanh Hoa",
       focusVi: "Nhựa cánh kiến trắng (Siam Benzoin), Hạt Sacha Inchi & Thảo mộc",
       focusEn: "Siam Benzoin resin tears, highland Sacha Inchi & botanical herbs",
     },
     {
-      region: "Tây Nguyên & Quảng Nam",
+      region:
+        locale === "vi"
+          ? "Tây Nguyên & Quảng Nam"
+          : "Central Highlands & Quang Nam",
       focusVi: "Hạt & Dầu Sacha Inchi, Bột bời lời (Joss) & Nguyên liệu nhang trầm",
       focusEn: "Sacha Inchi oil/kernels, Joss binder powder & incense raw materials",
     },
     {
-      region: "Hà Nội & Bình Dương",
+      region: locale === "vi" ? "Hà Nội & Bình Dương" : "Hanoi & Binh Duong",
       focusVi: "Làng nghề Mây đan Rattan, Chậu cây & Đồ trang trí nội thất xuất khẩu",
       focusEn: "Artisan handwoven Rattan baskets, planters & minimalist home decor",
     },
     {
-      region: "Khánh Hòa & ĐBSCL",
+      region: locale === "vi" ? "Khánh Hòa & ĐBSCL" : "Khanh Hoa & Mekong Delta",
       focusVi: "Trái cây & Rau củ tươi/IQF/sấy khô, Rong nho & Rong biển xuất khẩu",
       focusEn: "Fresh/IQF/Dried fruits & vegetables, sea grapes & dried seaweed",
     },
