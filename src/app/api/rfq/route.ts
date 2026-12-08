@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { put } from "@vercel/blob";
-import { CMS_BLOB_PATH, readCloudCmsConfig } from "@/lib/cmsCloud";
+import { readCloudCmsConfig, writeCloudCmsConfig } from "@/lib/cmsCloud";
 import { DEFAULT_SITE_CONFIG } from "@/data/defaults";
 import { RfqInquiry, SiteConfig } from "@/types/site";
 
@@ -51,13 +50,7 @@ export async function POST(req: NextRequest) {
       ],
     };
 
-    await put(CMS_BLOB_PATH, JSON.stringify(base), {
-      access: "public",
-      contentType: "application/json; charset=utf-8",
-      addRandomSuffix: false,
-      allowOverwrite: true,
-      cacheControlMaxAge: 0,
-    });
+    await writeCloudCmsConfig(base);
 
     return NextResponse.json({ ok: true, persisted: true }, { status: 200 });
   } catch (err) {

@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { del, put } from "@vercel/blob";
+import { put } from "@vercel/blob";
 import { getAdminFromRequest } from "@/lib/adminAuth";
 import {
-  CMS_BLOB_PATH,
+  clearCloudCmsConfig,
   hasBlobCredentials,
   readCloudCmsConfig,
+  writeCloudCmsConfig,
 } from "@/lib/cmsCloud";
 import { SiteConfig } from "@/types/site";
 
@@ -172,15 +173,7 @@ export async function PUT(req: NextRequest) {
     }
 
     const cleanedConfig = await externalizeInlineImages(body.config);
-    const json = JSON.stringify(cleanedConfig);
-
-    const blob = await put(CMS_BLOB_PATH, json, {
-      access: "public",
-      contentType: "application/json; charset=utf-8",
-      addRandomSuffix: false,
-      allowOverwrite: true,
-      cacheControlMaxAge: 0,
-    });
+    const blob = await writeCloudCmsConfig(cleanedConfig);
 
     return NextResponse.json(
       {
@@ -219,11 +212,7 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ ok: true }, { status: 200, headers: NO_STORE_HEADERS });
   }
 
-  try {
-    await del(CMS_BLOB_PATH);
-  } catch {
-    // Ignore if already deleted
-  }
+  await clearCloudCmsConfig();
 
   return NextResponse.json({ ok: true }, { status: 200, headers: NO_STORE_HEADERS });
 }
