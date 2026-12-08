@@ -6,6 +6,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import {
@@ -31,6 +32,7 @@ import {
   saveCmsConfig,
   subscribeCmsSync,
 } from "@/lib/cmsStorage";
+import { uploadDataUrlToCloud } from "@/lib/imageOptimizer";
 
 const STORAGE_KEY = "si_export_cms_v24";
 const CART_KEY = "si_export_cart_v6";
@@ -44,6 +46,12 @@ interface SubmitRfqPayload {
   destinationPort: string;
   incoterms: string;
   message: string;
+}
+
+export interface PublishResult {
+  ok: boolean;
+  error?: string;
+  publishedAt?: string;
 }
 
 interface SiteConfigContextValue {
@@ -61,18 +69,29 @@ interface SiteConfigContextValue {
   updateSections: (partial: Partial<SectionVisibility>) => void;
   updateLogisticsImage: (index: number, imageUrl: string) => void;
   updateNewsImage: (index: number, imageUrl: string) => void;
-  resetAllConfig: () => void;
-  publishChanges: () => Promise<{ ok: boolean; error?: string; publishedAt?: string }>;
+  resetAllConfig: () => Promise<PublishResult>;
+  publishChanges: (overrideConfig?: SiteConfig) => Promise<PublishResult>;
+  refreshFromCloud: () => Promise<void>;
   lastPublishedAt: string | null;
+  isPublishing: boolean;
+  hasUnsavedChanges: boolean;
+  lastSyncError: string | null;
+  clearSyncError: () => void;
   // Collections CRUD
-  addCollection: (col: Omit<Collection, "id">) => void;
-  updateCollection: (id: string, updates: Partial<Collection>) => void;
-  deleteCollection: (id: string) => void;
+  addCollection: (col: Omit<Collection, "id">) => Promise<PublishResult>;
+  updateCollection: (
+    id: string,
+    updates: Partial<Collection>
+  ) => Promise<PublishResult>;
+  deleteCollection: (id: string) => Promise<PublishResult>;
   // Products CRUD
-  addProduct: (product: Omit<Product, "id">) => void;
-  updateProduct: (id: string, updates: Partial<Product>) => void;
-  duplicateProduct: (id: string) => void;
-  deleteProduct: (id: string) => void;
+  addProduct: (product: Omit<Product, "id">) => Promise<PublishResult>;
+  updateProduct: (
+    id: string,
+    updates: Partial<Product>
+  ) => Promise<PublishResult>;
+  duplicateProduct: (id: string) => Promise<PublishResult>;
+  deleteProduct: (id: string) => Promise<PublishResult>;
   // Cart
   cart: CartItem[];
   isCartOpen: boolean;
@@ -167,38 +186,166 @@ function mergeSavedConfig(parsed: Partial<SiteConfig>): SiteConfig {
   };
 }
 
+/**
+ * Ensures any legacy base64 data:image/... strings (from before Vercel Blob)
+ * are uploaded one-by-one to /api/admin/upload so PUT /api/cms stays tiny.
+ */
+async function migrateInlineDataUrlsClient(
+  source: SiteConfig
+): Promise<SiteConfig> {
+  const clone: SiteConfig = JSON.parse(JSON.stringify(source)) as SiteConfig;
+
+  const swap = async (
+    val: string | undefined,
+    folder: string
+  ): Promise<string | undefined> => {
+    if (!val || !val.startsWith("data:image/")) return val;
+    return uploadDataUrlToCloud(val, folder);
+  };
+
+  clone.brand.logoUrl =
+    (await swap(clone.brand.logoUrl, "brand")) ?? clone.brand.logoUrl;
+  clone.brand.heroImageUrl =
+    (await swap(clone.brand.heroImageUrl, "brand")) ?? clone.brand.heroImageUrl;
+  clone.about.imageUrl =
+    (await swap(clone.about.imageUrl, "about")) ?? clone.about.imageUrl;
+  clone.about.secondaryImage1 = await swap(
+    clone.about.secondaryImage1,
+    "about"
+  );
+  clone.about.secondaryImage2 = await swap(
+    clone.about.secondaryImage2,
+    "about"
+  );
+
+  if (Array.isArray(clone.logisticsImages)) {
+    for (let i = 0; i < clone.logisticsImages.length; i++) {
+      clone.logisticsImages[i] =
+        (await swap(clone.logisticsImages[i], "logistics")) ??
+        clone.logisticsImages[i];
+    }
+  }
+
+  if (Array.isArray(clone.newsImages)) {
+    for (let i = 0; i < clone.newsImages.length; i++) {
+      clone.newsImages[i] =
+        (await swap(clone.newsImages[i], "news")) ?? clone.newsImages[i];
+    }
+  }
+
+  for (const col of clone.collections) {
+    col.imageUrl =
+      (await swap(col.imageUrl, "collections")) ?? col.imageUrl;
+  }
+
+  for (const prod of clone.products) {
+    prod.imageUrl = (await swap(prod.imageUrl, "products")) ?? prod.imageUrl;
+    if (Array.isArray(prod.gallery)) {
+      for (let i = 0; i < prod.gallery.length; i++) {
+        prod.gallery[i] =
+          (await swap(prod.gallery[i], "products")) ?? prod.gallery[i];
+      }
+    }
+  }
+
+  return clone;
+}
+
+function formatNowTime(): string {
+  return new Date().toLocaleTimeString("vi-VN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
+}
+
 export function SiteConfigProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const [config, setConfig] = useState<SiteConfig>(DEFAULT_SITE_CONFIG);
+  const configRef = useRef<SiteConfig>(DEFAULT_SITE_CONFIG);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setCartOpen] = useState(false);
   const [locale, setLocaleState] = useState<Locale>("en");
   const [hydrated, setHydrated] = useState(false);
   const [lastPublishedAt, setLastPublishedAt] = useState<string | null>(null);
+  const [isPublishing, setIsPublishing] = useState(false);
+  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
+  const [lastSyncError, setLastSyncError] = useState<string | null>(null);
 
-  // Initial hydration from IndexedDB (with seamless migration from localStorage)
+  const setConfigSynced = useCallback(
+    (updater: SiteConfig | ((prev: SiteConfig) => SiteConfig)): SiteConfig => {
+      const next =
+        typeof updater === "function" ? updater(configRef.current) : updater;
+      configRef.current = next;
+      setConfig(next);
+      return next;
+    },
+    []
+  );
+
+  const fetchCloudConfig = useCallback(async (): Promise<SiteConfig | null> => {
+    try {
+      const res = await fetch(`/api/cms?t=${Date.now()}`, {
+        cache: "no-store",
+        credentials: "same-origin",
+      });
+      if (!res.ok) return null;
+      const data = (await res.json()) as {
+        ok?: boolean;
+        config?: Partial<SiteConfig> | null;
+      };
+      if (data?.ok && data.config) {
+        return mergeSavedConfig(data.config);
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  const refreshFromCloud = useCallback(async () => {
+    const cloud = await fetchCloudConfig();
+    if (cloud) {
+      setConfigSynced(cloud);
+      setHasUnsavedChanges(false);
+      saveCmsConfig(STORAGE_KEY, cloud).catch(() => {
+        // ignore local cache failure
+      });
+    }
+  }, [fetchCloudConfig, setConfigSynced]);
+
+  // Initial hydration: quick local cache paint, then authoritative cloud sync from Vercel Blob
   useEffect(() => {
     let active = true;
     (async () => {
       try {
-        const saved = await loadCmsConfig<Partial<SiteConfig>>(STORAGE_KEY);
-        if (active) {
-          if (saved) {
-            setConfig(mergeSavedConfig(saved));
-          } else {
-            setConfig(DEFAULT_SITE_CONFIG);
+        const localSaved = await loadCmsConfig<Partial<SiteConfig>>(STORAGE_KEY);
+        if (active && localSaved) {
+          setConfigSynced(mergeSavedConfig(localSaved));
+        }
+
+        try {
+          const savedCart = localStorage.getItem(CART_KEY);
+          if (active && savedCart) {
+            setCart(JSON.parse(savedCart));
           }
+          const savedLocale = localStorage.getItem(LOCALE_KEY) as Locale | null;
+          if (active && (savedLocale === "vi" || savedLocale === "en")) {
+            setLocaleState(savedLocale);
+          }
+        } catch {
+          // ignore
         }
-        const savedCart = localStorage.getItem(CART_KEY);
-        if (active && savedCart) {
-          setCart(JSON.parse(savedCart));
-        }
-        const savedLocale = localStorage.getItem(LOCALE_KEY) as Locale | null;
-        if (active && (savedLocale === "vi" || savedLocale === "en")) {
-          setLocaleState(savedLocale);
+
+        const cloudConfig = await fetchCloudConfig();
+        if (active && cloudConfig) {
+          setConfigSynced(cloudConfig);
+          saveCmsConfig(STORAGE_KEY, cloudConfig).catch(() => {
+            // ignore
+          });
         }
       } catch {
         // Fallback to defaults
@@ -209,7 +356,7 @@ export function SiteConfigProvider({
     return () => {
       active = false;
     };
-  }, []);
+  }, [fetchCloudConfig, setConfigSynced]);
 
   // Cross-tab sync when another tab saves/publishes CMS updates
   useEffect(() => {
@@ -217,25 +364,18 @@ export function SiteConfigProvider({
       loadCmsConfig<Partial<SiteConfig>>(STORAGE_KEY)
         .then((saved) => {
           if (saved) {
-            setConfig(mergeSavedConfig(saved));
+            setConfigSynced(mergeSavedConfig(saved));
           }
         })
         .catch(() => {
           // ignore
         });
     });
-  }, []);
+  }, [setConfigSynced]);
 
   useEffect(() => {
     applyCssVariables(config.theme);
   }, [config.theme]);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    saveCmsConfig(STORAGE_KEY, config).catch(() => {
-      // ignore background auto-save error; explicit publish reports status
-    });
-  }, [config, hydrated]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -245,6 +385,93 @@ export function SiteConfigProvider({
       // ignore
     }
   }, [cart, hydrated]);
+
+  const clearSyncError = useCallback(() => setLastSyncError(null), []);
+
+  const publishChanges = useCallback(
+    async (overrideConfig?: SiteConfig): Promise<PublishResult> => {
+      const target = overrideConfig ?? configRef.current;
+      setIsPublishing(true);
+      setLastSyncError(null);
+
+      try {
+        // Upload any legacy inline base64 images to Vercel Blob first
+        const externalized = await migrateInlineDataUrlsClient(target);
+
+        const res = await fetch("/api/cms", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ config: externalized }),
+        });
+
+        let payload: {
+          ok?: boolean;
+          config?: SiteConfig;
+          error?: string;
+        } = {};
+        try {
+          payload = (await res.json()) as {
+            ok?: boolean;
+            config?: SiteConfig;
+            error?: string;
+          };
+        } catch {
+          // non-JSON response
+        }
+
+        if (!res.ok || !payload.ok) {
+          const errMsg =
+            res.status === 401
+              ? payload.error ||
+                "Phiên đăng nhập Admin đã hết hạn. Vui lòng tải lại trang và đăng nhập lại."
+              : payload.error ||
+                `Không thể đẩy dữ liệu lên máy chủ (HTTP ${res.status}). Vui lòng thử lại.`;
+          setLastSyncError(errMsg);
+          return { ok: false, error: errMsg };
+        }
+
+        const finalConfig = payload.config
+          ? mergeSavedConfig(payload.config)
+          : externalized;
+
+        setConfigSynced(finalConfig);
+        setHasUnsavedChanges(false);
+
+        // Update lightweight local cache for instant loads & cross-tab sync
+        saveCmsConfig(STORAGE_KEY, finalConfig).catch(() => {
+          // Non-fatal: already persisted safely in Vercel Blob cloud!
+        });
+
+        const now = formatNowTime();
+        setLastPublishedAt(now);
+        return { ok: true, publishedAt: now };
+      } catch (err) {
+        const msg =
+          err instanceof Error
+            ? err.message
+            : "Lỗi kết nối máy chủ khi lưu & xuất bản. Vui lòng kiểm tra mạng và thử lại.";
+        setLastSyncError(msg);
+        return { ok: false, error: msg };
+      } finally {
+        setIsPublishing(false);
+      }
+    },
+    [setConfigSynced]
+  );
+
+  // Persist local IndexedDB draft cleanly whenever admin modifies settings
+  const applyLocalDraft = useCallback(
+    (updater: (prev: SiteConfig) => SiteConfig): SiteConfig => {
+      const next = setConfigSynced(updater);
+      setHasUnsavedChanges(true);
+      saveCmsConfig(STORAGE_KEY, next).catch(() => {
+        // ignore local cache quota
+      });
+      return next;
+    },
+    [setConfigSynced]
+  );
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
@@ -259,204 +486,277 @@ export function SiteConfigProvider({
     setLocale(locale === "vi" ? "en" : "vi");
   }, [locale, setLocale]);
 
-  const updateTheme = useCallback((partial: Partial<ThemeConfig>) => {
-    setConfig((prev) => {
-      const nextBg = partial.backgroundColor ?? prev.theme.backgroundColor;
-      const derived =
-        partial.backgroundColor !== undefined
-          ? deriveSurfaceAndText(nextBg)
-          : null;
-      return {
-        ...prev,
-        theme: {
-          ...prev.theme,
-          ...partial,
-          ...(derived
-            ? {
-                cardColor: partial.cardColor ?? derived.cardColor,
-                textColor: partial.textColor ?? derived.textColor,
-              }
-            : {}),
-          presetId: partial.presetId ?? "custom",
-        },
-      };
-    });
-  }, []);
+  const updateTheme = useCallback(
+    (partial: Partial<ThemeConfig>) => {
+      applyLocalDraft((prev) => {
+        const nextBg = partial.backgroundColor ?? prev.theme.backgroundColor;
+        const derived =
+          partial.backgroundColor !== undefined
+            ? deriveSurfaceAndText(nextBg)
+            : null;
+        return {
+          ...prev,
+          theme: {
+            ...prev.theme,
+            ...partial,
+            ...(derived
+              ? {
+                  cardColor: partial.cardColor ?? derived.cardColor,
+                  textColor: partial.textColor ?? derived.textColor,
+                }
+              : {}),
+            presetId: partial.presetId ?? "custom",
+          },
+        };
+      });
+    },
+    [applyLocalDraft]
+  );
 
   const applyThemePreset = useCallback(
     (presetId: Exclude<ThemePresetId, "custom">) => {
       const preset = THEME_PRESETS[presetId];
       if (!preset) return;
-      setConfig((prev) => ({
+      applyLocalDraft((prev) => ({
         ...prev,
         theme: { ...preset.theme },
       }));
     },
-    []
+    [applyLocalDraft]
   );
 
-  const updateBrand = useCallback((partial: Partial<BrandConfig>) => {
-    setConfig((prev) => ({
-      ...prev,
-      brand: { ...prev.brand, ...partial },
-    }));
-  }, []);
+  const updateBrand = useCallback(
+    (partial: Partial<BrandConfig>) => {
+      const next = applyLocalDraft((prev) => ({
+        ...prev,
+        brand: { ...prev.brand, ...partial },
+      }));
+      // Auto-publish immediately when a new cloud-uploaded image is set or cleared
+      const isCloudOrReset = (v: string | undefined) =>
+        v !== undefined &&
+        (v === "" || v.startsWith("/images/") || v.includes(".blob.vercel-storage.com"));
+      if (isCloudOrReset(partial.logoUrl) || isCloudOrReset(partial.heroImageUrl)) {
+        void publishChanges(next);
+      }
+    },
+    [applyLocalDraft, publishChanges]
+  );
 
-  const updateSocials = useCallback((partial: Partial<SocialLinks>) => {
-    setConfig((prev) => ({
-      ...prev,
-      brand: {
-        ...prev.brand,
-        socials: { ...prev.brand.socials, ...partial },
-      },
-    }));
-  }, []);
+  const updateSocials = useCallback(
+    (partial: Partial<SocialLinks>) => {
+      applyLocalDraft((prev) => ({
+        ...prev,
+        brand: {
+          ...prev.brand,
+          socials: { ...prev.brand.socials, ...partial },
+        },
+      }));
+    },
+    [applyLocalDraft]
+  );
 
-  const updateAbout = useCallback((partial: Partial<AboutConfig>) => {
-    setConfig((prev) => ({
-      ...prev,
-      about: { ...prev.about, ...partial },
-    }));
-  }, []);
+  const updateAbout = useCallback(
+    (partial: Partial<AboutConfig>) => {
+      const next = applyLocalDraft((prev) => ({
+        ...prev,
+        about: { ...prev.about, ...partial },
+      }));
+      const isCloudOrReset = (v: string | undefined) =>
+        v !== undefined &&
+        (v === "" || v.startsWith("/images/") || v.includes(".blob.vercel-storage.com"));
+      if (
+        isCloudOrReset(partial.imageUrl) ||
+        isCloudOrReset(partial.secondaryImage1) ||
+        isCloudOrReset(partial.secondaryImage2)
+      ) {
+        void publishChanges(next);
+      }
+    },
+    [applyLocalDraft, publishChanges]
+  );
 
-  const updateSections = useCallback((partial: Partial<SectionVisibility>) => {
-    setConfig((prev) => ({
-      ...prev,
-      sections: { ...prev.sections, ...partial },
-    }));
-  }, []);
+  const updateSections = useCallback(
+    (partial: Partial<SectionVisibility>) => {
+      applyLocalDraft((prev) => ({
+        ...prev,
+        sections: { ...prev.sections, ...partial },
+      }));
+    },
+    [applyLocalDraft]
+  );
 
-  const updateLogisticsImage = useCallback((index: number, imageUrl: string) => {
-    setConfig((prev) => {
-      const next = [...(prev.logisticsImages ?? DEFAULT_SITE_CONFIG.logisticsImages)];
-      next[index] = imageUrl;
-      return { ...prev, logisticsImages: next };
-    });
-  }, []);
-
-  const updateNewsImage = useCallback((index: number, imageUrl: string) => {
-    setConfig((prev) => {
-      const next = [...(prev.newsImages ?? DEFAULT_SITE_CONFIG.newsImages)];
-      next[index] = imageUrl;
-      return { ...prev, newsImages: next };
-    });
-  }, []);
-
-  const resetAllConfig = useCallback(() => {
-    setConfig(DEFAULT_SITE_CONFIG);
-    setLastPublishedAt(null);
-    deleteCmsConfig(STORAGE_KEY).catch(() => {
-      // ignore
-    });
-  }, []);
-
-  const publishChanges = useCallback(async () => {
-    try {
-      await saveCmsConfig(STORAGE_KEY, config);
-      const now = new Date().toLocaleTimeString("vi-VN", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
+  const updateLogisticsImage = useCallback(
+    (index: number, imageUrl: string) => {
+      const next = applyLocalDraft((prev) => {
+        const arr = [
+          ...(prev.logisticsImages ?? DEFAULT_SITE_CONFIG.logisticsImages),
+        ];
+        arr[index] = imageUrl;
+        return { ...prev, logisticsImages: arr };
       });
+      if (imageUrl === "" || imageUrl.includes(".blob.vercel-storage.com")) {
+        void publishChanges(next);
+      }
+    },
+    [applyLocalDraft, publishChanges]
+  );
+
+  const updateNewsImage = useCallback(
+    (index: number, imageUrl: string) => {
+      const next = applyLocalDraft((prev) => {
+        const arr = [...(prev.newsImages ?? DEFAULT_SITE_CONFIG.newsImages)];
+        arr[index] = imageUrl;
+        return { ...prev, newsImages: arr };
+      });
+      if (imageUrl === "" || imageUrl.includes(".blob.vercel-storage.com")) {
+        void publishChanges(next);
+      }
+    },
+    [applyLocalDraft, publishChanges]
+  );
+
+  const resetAllConfig = useCallback(async (): Promise<PublishResult> => {
+    setIsPublishing(true);
+    setLastSyncError(null);
+    try {
+      const res = await fetch("/api/cms", {
+        method: "DELETE",
+        credentials: "same-origin",
+      });
+      if (!res.ok && res.status === 401) {
+        const err = "Phiên đăng nhập Admin đã hết hạn. Vui lòng đăng nhập lại.";
+        setLastSyncError(err);
+        return { ok: false, error: err };
+      }
+      setConfigSynced(DEFAULT_SITE_CONFIG);
+      setHasUnsavedChanges(false);
+      await deleteCmsConfig(STORAGE_KEY).catch(() => {
+        // ignore
+      });
+      const now = formatNowTime();
       setLastPublishedAt(now);
       return { ok: true, publishedAt: now };
-    } catch (err) {
-      const isQuota =
-        err instanceof DOMException &&
-        (err.name === "QuotaExceededError" || err.code === 22);
-      return {
-        ok: false,
-        error: isQuota
-          ? "Bộ nhớ thiết bị đã hết dung lượng lưu trữ. Hãy giải phóng bộ nhớ trình duyệt hoặc dùng URL ảnh."
-          : "Không thể lưu dữ liệu vào trình duyệt. Vui lòng thử lại.",
-      };
+    } catch {
+      const err = "Không thể khôi phục cấu hình trên máy chủ. Vui lòng thử lại.";
+      setLastSyncError(err);
+      return { ok: false, error: err };
+    } finally {
+      setIsPublishing(false);
     }
-  }, [config]);
+  }, [setConfigSynced]);
 
-  // Collections CRUD
-  const addCollection = useCallback((col: Omit<Collection, "id">) => {
-    const newCol: Collection = {
-      ...col,
-      id: `col-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
-    };
-    setConfig((prev) => ({
-      ...prev,
-      collections: [...prev.collections, newCol],
-    }));
-  }, []);
+  // Collections CRUD — immediately publish to cloud
+  const addCollection = useCallback(
+    async (col: Omit<Collection, "id">): Promise<PublishResult> => {
+      const newCol: Collection = {
+        ...col,
+        id: `col-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+      };
+      const next = applyLocalDraft((prev) => ({
+        ...prev,
+        collections: [...prev.collections, newCol],
+      }));
+      return publishChanges(next);
+    },
+    [applyLocalDraft, publishChanges]
+  );
 
   const updateCollection = useCallback(
-    (id: string, updates: Partial<Collection>) => {
-      setConfig((prev) => ({
+    async (
+      id: string,
+      updates: Partial<Collection>
+    ): Promise<PublishResult> => {
+      const next = applyLocalDraft((prev) => ({
         ...prev,
         collections: prev.collections.map((c) =>
           c.id === id ? { ...c, ...updates } : c
         ),
       }));
+      return publishChanges(next);
     },
-    []
+    [applyLocalDraft, publishChanges]
   );
 
-  const deleteCollection = useCallback((id: string) => {
-    setConfig((prev) => {
-      const remaining = prev.collections.filter((c) => c.id !== id);
-      const fallbackId = remaining[0]?.id ?? "";
-      return {
-        ...prev,
-        collections: remaining,
-        products: prev.products.map((p) =>
-          p.collectionId === id ? { ...p, collectionId: fallbackId } : p
-        ),
-      };
-    });
-  }, []);
+  const deleteCollection = useCallback(
+    async (id: string): Promise<PublishResult> => {
+      const next = applyLocalDraft((prev) => {
+        const remaining = prev.collections.filter((c) => c.id !== id);
+        const fallbackId = remaining[0]?.id ?? "";
+        return {
+          ...prev,
+          collections: remaining,
+          products: prev.products.map((p) =>
+            p.collectionId === id ? { ...p, collectionId: fallbackId } : p
+          ),
+        };
+      });
+      return publishChanges(next);
+    },
+    [applyLocalDraft, publishChanges]
+  );
 
-  // Products CRUD
-  const addProduct = useCallback((product: Omit<Product, "id">) => {
-    const newProduct: Product = {
-      ...product,
-      id: `prod-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-    };
-    setConfig((prev) => ({
-      ...prev,
-      products: [newProduct, ...prev.products],
-    }));
-  }, []);
-
-  const updateProduct = useCallback((id: string, updates: Partial<Product>) => {
-    setConfig((prev) => ({
-      ...prev,
-      products: prev.products.map((p) =>
-        p.id === id ? { ...p, ...updates } : p
-      ),
-    }));
-  }, []);
-
-  const duplicateProduct = useCallback((id: string) => {
-    setConfig((prev) => {
-      const target = prev.products.find((p) => p.id === id);
-      if (!target) return prev;
-      const copy: Product = {
-        ...target,
+  // Products CRUD — immediately publish to cloud
+  const addProduct = useCallback(
+    async (product: Omit<Product, "id">): Promise<PublishResult> => {
+      const newProduct: Product = {
+        ...product,
         id: `prod-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        name: `${target.name} (Bản sao)`,
-        nameEn: target.nameEn ? `${target.nameEn} (Copy)` : undefined,
-        featured: false,
       };
-      const idx = prev.products.findIndex((p) => p.id === id);
-      const next = [...prev.products];
-      next.splice(idx + 1, 0, copy);
-      return { ...prev, products: next };
-    });
-  }, []);
+      const next = applyLocalDraft((prev) => ({
+        ...prev,
+        products: [newProduct, ...prev.products],
+      }));
+      return publishChanges(next);
+    },
+    [applyLocalDraft, publishChanges]
+  );
 
-  const deleteProduct = useCallback((id: string) => {
-    setConfig((prev) => ({
-      ...prev,
-      products: prev.products.filter((p) => p.id !== id),
-    }));
-    setCart((prev) => prev.filter((item) => item.productId !== id));
-  }, []);
+  const updateProduct = useCallback(
+    async (id: string, updates: Partial<Product>): Promise<PublishResult> => {
+      const next = applyLocalDraft((prev) => ({
+        ...prev,
+        products: prev.products.map((p) =>
+          p.id === id ? { ...p, ...updates } : p
+        ),
+      }));
+      return publishChanges(next);
+    },
+    [applyLocalDraft, publishChanges]
+  );
+
+  const duplicateProduct = useCallback(
+    async (id: string): Promise<PublishResult> => {
+      const next = applyLocalDraft((prev) => {
+        const target = prev.products.find((p) => p.id === id);
+        if (!target) return prev;
+        const copy: Product = {
+          ...target,
+          id: `prod-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          name: `${target.name} (Bản sao)`,
+          nameEn: target.nameEn ? `${target.nameEn} (Copy)` : undefined,
+          featured: false,
+        };
+        const idx = prev.products.findIndex((p) => p.id === id);
+        const arr = [...prev.products];
+        arr.splice(idx + 1, 0, copy);
+        return { ...prev, products: arr };
+      });
+      return publishChanges(next);
+    },
+    [applyLocalDraft, publishChanges]
+  );
+
+  const deleteProduct = useCallback(
+    async (id: string): Promise<PublishResult> => {
+      const next = applyLocalDraft((prev) => ({
+        ...prev,
+        products: prev.products.filter((p) => p.id !== id),
+      }));
+      setCart((prev) => prev.filter((item) => item.productId !== id));
+      return publishChanges(next);
+    },
+    [applyLocalDraft, publishChanges]
+  );
 
   const addToCart = useCallback(
     (productId: string, quantity?: string) => {
@@ -504,7 +804,9 @@ export function SiteConfigProvider({
         Math.floor(100 + Math.random() * 900)
       )}`;
       const items = cart.map((c) => {
-        const prod = config.products.find((p) => p.id === c.productId);
+        const prod = configRef.current.products.find(
+          (p) => p.id === c.productId
+        );
         return {
           productId: c.productId,
           productName: prod
@@ -525,31 +827,49 @@ export function SiteConfigProvider({
         items,
       };
 
-      setConfig((prev) => ({
+      setConfigSynced((prev) => ({
         ...prev,
         inquiries: [inquiry, ...prev.inquiries],
       }));
       setCart([]);
+
+      // Persist buyer inquiry to cloud so admins see it from any device
+      fetch("/api/rfq", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ inquiry }),
+      }).catch(() => {
+        // ignore network hiccup
+      });
+
       return id;
     },
-    [cart, config.products, locale]
+    [cart, locale, setConfigSynced]
   );
 
-  const updateInquiryStatus = useCallback((id: string, status: RfqStatus) => {
-    setConfig((prev) => ({
-      ...prev,
-      inquiries: prev.inquiries.map((inq) =>
-        inq.id === id ? { ...inq, status } : inq
-      ),
-    }));
-  }, []);
+  const updateInquiryStatus = useCallback(
+    (id: string, status: RfqStatus) => {
+      const next = applyLocalDraft((prev) => ({
+        ...prev,
+        inquiries: prev.inquiries.map((inq) =>
+          inq.id === id ? { ...inq, status } : inq
+        ),
+      }));
+      void publishChanges(next);
+    },
+    [applyLocalDraft, publishChanges]
+  );
 
-  const deleteInquiry = useCallback((id: string) => {
-    setConfig((prev) => ({
-      ...prev,
-      inquiries: prev.inquiries.filter((inq) => inq.id !== id),
-    }));
-  }, []);
+  const deleteInquiry = useCallback(
+    (id: string) => {
+      const next = applyLocalDraft((prev) => ({
+        ...prev,
+        inquiries: prev.inquiries.filter((inq) => inq.id !== id),
+      }));
+      void publishChanges(next);
+    },
+    [applyLocalDraft, publishChanges]
+  );
 
   const value = useMemo<SiteConfigContextValue>(
     () => ({
@@ -568,7 +888,12 @@ export function SiteConfigProvider({
       updateNewsImage,
       resetAllConfig,
       publishChanges,
+      refreshFromCloud,
       lastPublishedAt,
+      isPublishing,
+      hasUnsavedChanges,
+      lastSyncError,
+      clearSyncError,
       addCollection,
       updateCollection,
       deleteCollection,
@@ -603,7 +928,12 @@ export function SiteConfigProvider({
       updateNewsImage,
       resetAllConfig,
       publishChanges,
+      refreshFromCloud,
       lastPublishedAt,
+      isPublishing,
+      hasUnsavedChanges,
+      lastSyncError,
+      clearSyncError,
       addCollection,
       updateCollection,
       deleteCollection,

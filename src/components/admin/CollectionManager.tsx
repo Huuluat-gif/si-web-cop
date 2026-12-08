@@ -53,25 +53,35 @@ export function CollectionManager() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<Omit<Collection, "id">>(EMPTY_COL);
   const [isOptimizingCover, setIsOptimizingCover] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [coverNote, setCoverNote] = useState<string | null>(null);
+  const [coverError, setCoverError] = useState<string | null>(null);
 
   const handleUploadCover = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
     setIsOptimizingCover(true);
+    setCoverError(null);
     try {
       const result = await optimizeAndCropImage(file, {
         targetWidth: 1200,
         targetHeight: 675,
         quality: 0.8,
+        folder: "collections",
       });
-      setForm((prev) => ({ ...prev, imageUrl: result.dataUrl }));
+      setForm((prev) => ({ ...prev, imageUrl: result.url }));
+      const dimText =
+        result.width > 0 ? ` (${result.width}×${result.height})` : "";
       setCoverNote(
-        `Tự cắt 16:9 (${result.width}×${result.height}) • ${result.originalSizeKB}KB → ${result.optimizedSizeKB}KB`
+        `Đã tải lên Cloud${dimText} • ${result.originalSizeKB}KB → ${result.optimizedSizeKB}KB`
       );
-    } catch {
-      window.alert("Không thể xử lý ảnh bìa. Vui lòng thử file JPG/PNG/WebP.");
+    } catch (err) {
+      setCoverError(
+        err instanceof Error
+          ? err.message
+          : "Không thể tải ảnh bìa lên máy chủ. Vui lòng thử file JPG/PNG/WebP."
+      );
     } finally {
       setIsOptimizingCover(false);
     }
@@ -84,12 +94,14 @@ export function CollectionManager() {
     setEditingId(null);
     setForm(EMPTY_COL);
     setCoverNote(null);
+    setCoverError(null);
     setModalOpen(true);
   };
 
   const openEdit = (col: Collection) => {
     setEditingId(col.id);
     setCoverNote(null);
+    setCoverError(null);
     setForm({
       nameVi: col.nameVi,
       nameEn: col.nameEn,
@@ -100,20 +112,32 @@ export function CollectionManager() {
     setModalOpen(true);
   };
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.nameVi.trim()) return;
+    if (isOptimizingCover || isSaving) return;
+    if (!form.nameVi.trim()) {
+      setCoverError("Vui lòng nhập tên bộ sưu tập.");
+      return;
+    }
     const payload = {
       ...form,
       nameEn: form.nameEn.trim() || form.nameVi.trim(),
       descriptionEn: form.descriptionEn.trim() || form.descriptionVi.trim(),
     };
-    if (editingId) {
-      updateCollection(editingId, payload);
-    } else {
-      addCollection(payload);
+    setIsSaving(true);
+    setCoverError(null);
+    try {
+      const res = editingId
+        ? await updateCollection(editingId, payload)
+        : await addCollection(payload);
+      if (res.ok) {
+        setModalOpen(false);
+      } else {
+        setCoverError(res.error || "Lưu lên máy chủ thất bại. Vui lòng thử lại.");
+      }
+    } finally {
+      setIsSaving(false);
     }
-    setModalOpen(false);
   };
 
   const handleDelete = (col: Collection) => {
@@ -364,7 +388,7 @@ export function CollectionManager() {
                             accept="image/*"
                             disabled={isOptimizingCover}
                             onChange={handleUploadCover}
-                            className="hidden"
+                            className="sr-only"
                           />
                         </label>
                         {form.imageUrl && (
@@ -416,20 +440,36 @@ export function CollectionManager() {
                   </div>
                 </div>
 
+                {coverError && (
+                  <div className="rounded-sm border border-[#B8432E]/40 bg-[#B8432E]/10 px-3 py-2 text-xs font-medium text-[#B8432E]">
+                    {coverError}
+                  </div>
+                )}
+
                 <div className="flex items-center justify-end gap-3 border-t border-[#D5CFC4] pt-4">
                   <button
                     type="button"
                     onClick={() => setModalOpen(false)}
-                    className="rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-4 py-2 text-xs font-medium text-[#5E5B54] transition-colors hover:border-[#141413] hover:text-[#141413]"
+                    disabled={isSaving}
+                    className="rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-4 py-2 text-xs font-medium text-[#5E5B54] transition-colors hover:border-[#141413] hover:text-[#141413] disabled:opacity-50"
                   >
                     Hủy
                   </button>
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 rounded-sm bg-[#B8432E] px-5 py-2 text-xs font-medium text-[#FAF9F6] transition-colors hover:bg-[#963220] active:scale-[0.97]"
+                    disabled={isOptimizingCover || isSaving}
+                    className="inline-flex items-center gap-2 rounded-sm bg-[#B8432E] px-5 py-2 text-xs font-medium text-[#FAF9F6] transition-colors hover:bg-[#963220] active:scale-[0.97] disabled:opacity-60"
                   >
                     <Save className="h-4 w-4" strokeWidth={1.5} />
-                    <span>{editingId ? "Lưu thay đổi" : "Tạo Bộ sưu tập"}</span>
+                    <span>
+                      {isOptimizingCover
+                        ? "Đang tải ảnh lên Cloud..."
+                        : isSaving
+                        ? "Đang lưu lên web..."
+                        : editingId
+                        ? "Lưu & Đẩy lên web"
+                        : "Tạo & Đẩy lên web"}
+                    </span>
                   </button>
                 </div>
               </form>

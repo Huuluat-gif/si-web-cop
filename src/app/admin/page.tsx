@@ -23,7 +23,16 @@ import { ProductManager } from "@/components/admin/ProductManager";
 import { RfqInbox } from "@/components/admin/RfqInbox";
 
 export default function AdminDashboardPage() {
-  const { config, publishChanges, lastPublishedAt } = useSiteConfig();
+  const {
+    config,
+    publishChanges,
+    refreshFromCloud,
+    lastPublishedAt,
+    isPublishing,
+    hasUnsavedChanges,
+    lastSyncError,
+    clearSyncError,
+  } = useSiteConfig();
   const [adminUser, setAdminUser] = useState<{
     username: string;
     displayName: string;
@@ -37,27 +46,27 @@ export default function AdminDashboardPage() {
     text: string;
   } | null>(null);
 
-  const [publishing, setPublishing] = useState(false);
+  useEffect(() => {
+    if (lastSyncError) {
+      setPublishBanner({ type: "error", text: lastSyncError });
+    }
+  }, [lastSyncError]);
 
   const handlePublish = async () => {
-    if (publishing) return;
-    setPublishing(true);
-    try {
-      const res = await publishChanges();
-      if (res.ok) {
-        setPublishBanner({
-          type: "success",
-          text: `Đã lưu & xuất bản ra Web chính lúc ${res.publishedAt}`,
-        });
-        setTimeout(() => setPublishBanner(null), 4000);
-      } else {
-        setPublishBanner({
-          type: "error",
-          text: res.error || "Xuất bản thất bại.",
-        });
-      }
-    } finally {
-      setPublishing(false);
+    if (isPublishing) return;
+    clearSyncError();
+    const res = await publishChanges();
+    if (res.ok) {
+      setPublishBanner({
+        type: "success",
+        text: `Đã lưu lên máy chủ & xuất bản ra Web chính lúc ${res.publishedAt} (mọi thiết bị đều thấy ngay)`,
+      });
+      setTimeout(() => setPublishBanner(null), 5000);
+    } else {
+      setPublishBanner({
+        type: "error",
+        text: res.error || "Xuất bản thất bại.",
+      });
     }
   };
 
@@ -86,6 +95,7 @@ export default function AdminDashboardPage() {
 
   const handleLogin = (user: { username: string; displayName: string }) => {
     setAdminUser(user);
+    void refreshFromCloud();
   };
 
   const handleLogout = async () => {
@@ -201,20 +211,26 @@ export default function AdminDashboardPage() {
             <span className="hidden rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] px-2.5 py-1 font-mono text-[10px] font-medium text-[#141413] lg:inline-flex">
               {adminUser.displayName} ({adminUser.username})
             </span>
-            {lastPublishedAt && !publishBanner && (
+            {lastPublishedAt && !publishBanner && !hasUnsavedChanges && (
               <span className="hidden items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#2C4035] md:inline-flex">
                 <Check className="h-3 w-3" strokeWidth={1.5} />
-                <span>Đã xuất bản {lastPublishedAt}</span>
+                <span>Cloud • {lastPublishedAt}</span>
               </span>
             )}
             <button
               type="button"
               onClick={handlePublish}
-              disabled={publishing}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[#B8432E] px-3.5 py-2 font-sans text-[12px] font-medium text-[#FAF9F6] transition-colors hover:bg-[#963220] active:scale-[0.97] disabled:opacity-60"
+              disabled={isPublishing}
+              className="relative inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[#B8432E] px-3.5 py-2 font-sans text-[12px] font-medium text-[#FAF9F6] transition-colors hover:bg-[#963220] active:scale-[0.97] disabled:opacity-60"
             >
               <UploadCloud className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>{publishing ? "Đang lưu..." : "Lưu & Xuất bản"}</span>
+              <span>{isPublishing ? "Đang đẩy lên web..." : "Lưu & Xuất bản"}</span>
+              {hasUnsavedChanges && !isPublishing && (
+                <span
+                  title="Có thay đổi chưa xuất bản"
+                  className="ml-0.5 h-2 w-2 rounded-full bg-[#FDE68A]"
+                />
+              )}
             </button>
             <Link
               href="/"

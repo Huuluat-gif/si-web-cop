@@ -80,7 +80,9 @@ export function ProductManager() {
   const [galleryUrlInput, setGalleryUrlInput] = useState("");
   const [isOptimizingMain, setIsOptimizingMain] = useState(false);
   const [isOptimizingGallery, setIsOptimizingGallery] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [optimizeNote, setOptimizeNote] = useState<string | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   const handleUploadMainImage = async (
     e: React.ChangeEvent<HTMLInputElement>
@@ -89,18 +91,26 @@ export function ProductManager() {
     e.target.value = "";
     if (!file) return;
     setIsOptimizingMain(true);
+    setUploadError(null);
     try {
       const result = await optimizeAndCropImage(file, {
-        targetWidth: 800,
-        targetHeight: 600,
-        quality: 0.76,
+        targetWidth: 1000,
+        targetHeight: 750,
+        quality: 0.8,
+        folder: "products",
       });
-      setForm((prev) => ({ ...prev, imageUrl: result.dataUrl }));
+      setForm((prev) => ({ ...prev, imageUrl: result.url }));
+      const dimText =
+        result.width > 0 ? ` (${result.width}×${result.height})` : "";
       setOptimizeNote(
-        `Ảnh chính: tự cắt 4:3 (${result.width}×${result.height}) • ${result.originalSizeKB}KB → ${result.optimizedSizeKB}KB`
+        `Đã tải ảnh chính lên Cloud${dimText} • ${result.originalSizeKB}KB → ${result.optimizedSizeKB}KB`
       );
-    } catch {
-      window.alert("Không thể xử lý ảnh này. Vui lòng thử file JPG/PNG/WebP.");
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "Không thể tải ảnh lên máy chủ. Vui lòng thử file JPG/PNG/WebP.";
+      setUploadError(msg);
     } finally {
       setIsOptimizingMain(false);
     }
@@ -113,17 +123,19 @@ export function ProductManager() {
     e.target.value = "";
     if (files.length === 0) return;
     setIsOptimizingGallery(true);
+    setUploadError(null);
     try {
       const results = [];
       for (const file of files) {
         const res = await optimizeAndCropImage(file, {
-          targetWidth: 800,
-          targetHeight: 600,
-          quality: 0.74,
+          targetWidth: 1000,
+          targetHeight: 750,
+          quality: 0.78,
+          folder: "products",
         });
         results.push(res);
       }
-      const addedUrls = results.map((r) => r.dataUrl);
+      const addedUrls = results.map((r) => r.url);
       const totalOrig = results.reduce((s, r) => s + r.originalSizeKB, 0);
       const totalOpt = results.reduce((s, r) => s + r.optimizedSizeKB, 0);
       setForm((prev) => ({
@@ -131,10 +143,14 @@ export function ProductManager() {
         gallery: [...(prev.gallery ?? []), ...addedUrls],
       }));
       setOptimizeNote(
-        `Đã thêm ${results.length} ảnh phụ (tự cắt 4:3) • ${totalOrig}KB → ${totalOpt}KB`
+        `Đã tải ${results.length} ảnh phụ lên Cloud • ${totalOrig}KB → ${totalOpt}KB`
       );
-    } catch {
-      window.alert("Có lỗi khi xử lý ảnh phụ. Vui lòng thử lại.");
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "Có lỗi khi tải ảnh phụ lên máy chủ. Vui lòng thử lại.";
+      setUploadError(msg);
     } finally {
       setIsOptimizingGallery(false);
     }
@@ -194,6 +210,7 @@ export function ProductManager() {
     setForm(makeEmptyForm());
     setGalleryUrlInput("");
     setOptimizeNote(null);
+    setUploadError(null);
     setModalOpen(true);
   };
 
@@ -201,6 +218,7 @@ export function ProductManager() {
     setEditingId(p.id);
     setGalleryUrlInput("");
     setOptimizeNote(null);
+    setUploadError(null);
     setForm({
       name: p.name,
       nameEn: p.nameEn ?? "",
@@ -224,15 +242,29 @@ export function ProductManager() {
     setModalOpen(true);
   };
 
-  const handleSave = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.name.trim()) return;
-    if (editingId) {
-      updateProduct(editingId, form);
-    } else {
-      addProduct(form);
+  const handleSave = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (isOptimizingMain || isOptimizingGallery || isSaving) return;
+    if (!form.name.trim()) {
+      setUploadError("Vui lòng nhập tên sản phẩm trước khi lưu.");
+      return;
     }
-    setModalOpen(false);
+    setIsSaving(true);
+    setUploadError(null);
+    try {
+      const res = editingId
+        ? await updateProduct(editingId, form)
+        : await addProduct(form);
+      if (res.ok) {
+        setModalOpen(false);
+      } else {
+        setUploadError(
+          res.error || "Lưu lên máy chủ thất bại. Vui lòng thử lại."
+        );
+      }
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const handleDelete = (p: Product) => {
@@ -608,7 +640,7 @@ export function ProductManager() {
                               accept="image/*"
                               disabled={isOptimizingMain}
                               onChange={handleUploadMainImage}
-                              className="hidden"
+                              className="sr-only"
                             />
                           </label>
                           {form.imageUrl && (
@@ -684,7 +716,7 @@ export function ProductManager() {
                             multiple
                             disabled={isOptimizingGallery}
                             onChange={handleUploadGalleryImages}
-                            className="hidden"
+                            className="sr-only"
                           />
                         </label>
                         {(form.gallery ?? []).length > 0 && (
@@ -854,22 +886,39 @@ export function ProductManager() {
                 </label>
               </form>
 
-              <div className="flex items-center justify-end gap-3 border-t border-[#D5CFC4] bg-[#EAE6DF] px-6 py-4">
-                <button
-                  type="button"
-                  onClick={() => setModalOpen(false)}
-                  className="rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-4 py-2 text-xs font-medium text-[#5E5B54] transition-colors hover:border-[#141413] hover:text-[#141413]"
-                >
-                  Hủy
-                </button>
-                <button
-                  type="submit"
-                  form="product-crud-form"
-                  className="inline-flex items-center gap-2 rounded-sm bg-[#B8432E] px-5 py-2 text-xs font-medium text-[#FAF9F6] transition-colors hover:bg-[#963220] active:scale-[0.97]"
-                >
-                  <Save className="h-4 w-4" strokeWidth={1.5} />
-                  <span>{editingId ? "Lưu thay đổi" : "Tạo sản phẩm"}</span>
-                </button>
+              <div className="border-t border-[#D5CFC4] bg-[#EAE6DF] px-6 py-4">
+                {uploadError && (
+                  <div className="mb-3 rounded-sm border border-[#B8432E]/40 bg-[#B8432E]/10 px-3 py-2 text-xs font-medium text-[#B8432E]">
+                    {uploadError}
+                  </div>
+                )}
+                <div className="flex items-center justify-end gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setModalOpen(false)}
+                    disabled={isSaving}
+                    className="rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-4 py-2 text-xs font-medium text-[#5E5B54] transition-colors hover:border-[#141413] hover:text-[#141413] disabled:opacity-50"
+                  >
+                    Hủy
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleSave()}
+                    disabled={isOptimizingMain || isOptimizingGallery || isSaving}
+                    className="inline-flex items-center gap-2 rounded-sm bg-[#B8432E] px-5 py-2 text-xs font-medium text-[#FAF9F6] transition-colors hover:bg-[#963220] active:scale-[0.97] disabled:opacity-60"
+                  >
+                    <Save className="h-4 w-4" strokeWidth={1.5} />
+                    <span>
+                      {isOptimizingMain || isOptimizingGallery
+                        ? "Đang tải ảnh lên Cloud..."
+                        : isSaving
+                        ? "Đang lưu lên web..."
+                        : editingId
+                        ? "Lưu & Đẩy lên web"
+                        : "Tạo & Đẩy lên web"}
+                    </span>
+                  </button>
+                </div>
               </div>
             </motion.div>
           </div>

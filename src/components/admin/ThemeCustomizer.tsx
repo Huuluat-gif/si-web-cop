@@ -68,11 +68,16 @@ export function ThemeCustomizer() {
       const result = await optimizeAndCropImage(file, {
         ...dims,
         quality: 0.8,
+        folder: "homepage",
       });
-      onSuccess(result.dataUrl);
+      onSuccess(result.url);
       flashSaved();
-    } catch {
-      window.alert("Không thể xử lý ảnh. Vui lòng thử file JPG/PNG/WebP.");
+    } catch (err) {
+      window.alert(
+        err instanceof Error
+          ? err.message
+          : "Không thể tải ảnh lên máy chủ. Vui lòng thử file JPG/PNG/WebP."
+      );
     } finally {
       setUploadingSlot(null);
     }
@@ -314,26 +319,39 @@ export function ThemeCustomizer() {
                   <div className="flex flex-wrap items-center gap-2">
                     <label className="inline-flex cursor-pointer items-center gap-2 rounded-sm bg-[#B8432E] px-4 py-2 text-xs font-medium text-[#FAF9F6] transition-colors hover:bg-[#963220] active:scale-[0.97]">
                       <ImageIcon className="h-3.5 w-3.5" strokeWidth={1.5} />
-                      <span>Tải ảnh Logo từ máy tính</span>
+                      <span>
+                        {uploadingSlot === "logo"
+                          ? "Đang tải logo lên Cloud..."
+                          : "Tải ảnh Logo từ máy"}
+                      </span>
                       <input
                         type="file"
                         accept="image/png,image/jpeg,image/svg+xml,image/webp"
-                        className="hidden"
-                        onChange={(e) => {
+                        disabled={uploadingSlot === "logo"}
+                        className="sr-only"
+                        onChange={async (e) => {
                           const file = e.target.files?.[0];
+                          e.target.value = "";
                           if (!file) return;
-                          if (file.size > 1.5 * 1024 * 1024) {
-                            window.alert("Vui lòng chọn ảnh logo dưới 1.5MB.");
-                            return;
+                          setUploadingSlot("logo");
+                          try {
+                            const result = await optimizeAndCropImage(file, {
+                              targetWidth: 640,
+                              targetHeight: 640,
+                              preserveTransparency: true,
+                              folder: "brand",
+                            });
+                            updateBrand({ logoUrl: result.url });
+                            flashSaved();
+                          } catch (err) {
+                            window.alert(
+                              err instanceof Error
+                                ? err.message
+                                : "Không thể tải logo lên máy chủ."
+                            );
+                          } finally {
+                            setUploadingSlot(null);
                           }
-                          const reader = new FileReader();
-                          reader.onload = () => {
-                            if (typeof reader.result === "string") {
-                              updateBrand({ logoUrl: reader.result });
-                              flashSaved();
-                            }
-                          };
-                          reader.readAsDataURL(file);
                         }}
                       />
                     </label>
@@ -904,7 +922,7 @@ export function ThemeCustomizer() {
                       <input
                         type="file"
                         accept="image/*"
-                        className="hidden"
+                        className="sr-only"
                         onChange={(e) => {
                           const file = e.target.files?.[0];
                           e.target.value = "";
@@ -1011,7 +1029,7 @@ export function ThemeCustomizer() {
                       <input
                         type="file"
                         accept="image/*"
-                        className="hidden"
+                        className="sr-only"
                         onChange={(e) => {
                           const file = e.target.files?.[0];
                           e.target.value = "";
@@ -1081,7 +1099,7 @@ export function ThemeCustomizer() {
                         <input
                           type="file"
                           accept="image/*"
-                          className="hidden"
+                          className="sr-only"
                           onChange={(e) => {
                             const file = e.target.files?.[0];
                             e.target.value = "";
@@ -1144,7 +1162,7 @@ export function ThemeCustomizer() {
                         <input
                           type="file"
                           accept="image/*"
-                          className="hidden"
+                          className="sr-only"
                           onChange={(e) => {
                             const file = e.target.files?.[0];
                             e.target.value = "";
