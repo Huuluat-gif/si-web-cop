@@ -25,6 +25,12 @@ import {
 } from "@/types/site";
 import { DEFAULT_SITE_CONFIG, THEME_PRESETS } from "@/data/defaults";
 import { deriveSurfaceAndText, hexToRgbString, isDarkHex } from "@/lib/color";
+import {
+  deleteCmsConfig,
+  loadCmsConfig,
+  saveCmsConfig,
+  subscribeCmsSync,
+} from "@/lib/cmsStorage";
 
 const STORAGE_KEY = "si_export_cms_v24";
 const CART_KEY = "si_export_cart_v6";
@@ -56,7 +62,7 @@ interface SiteConfigContextValue {
   updateLogisticsImage: (index: number, imageUrl: string) => void;
   updateNewsImage: (index: number, imageUrl: string) => void;
   resetAllConfig: () => void;
-  publishChanges: () => { ok: boolean; error?: string; publishedAt?: string };
+  publishChanges: () => Promise<{ ok: boolean; error?: string; publishedAt?: string }>;
   lastPublishedAt: string | null;
   // Collections CRUD
   addCollection: (col: Omit<Collection, "id">) => void;
@@ -118,6 +124,49 @@ function applyCssVariables(theme: ThemeConfig) {
   root.style.setProperty("--muted-rgb", hexToRgbString(mutedHex));
 }
 
+function mergeSavedConfig(parsed: Partial<SiteConfig>): SiteConfig {
+  return {
+    theme: { ...DEFAULT_SITE_CONFIG.theme, ...parsed.theme },
+    brand: {
+      ...DEFAULT_SITE_CONFIG.brand,
+      ...parsed.brand,
+      socials: {
+        ...DEFAULT_SITE_CONFIG.brand.socials,
+        ...parsed.brand?.socials,
+      },
+    },
+    about: {
+      ...DEFAULT_SITE_CONFIG.about,
+      ...parsed.about,
+      stats:
+        Array.isArray(parsed.about?.stats) && parsed.about.stats.length > 0
+          ? parsed.about.stats
+          : DEFAULT_SITE_CONFIG.about.stats,
+    },
+    sections: { ...DEFAULT_SITE_CONFIG.sections, ...parsed.sections },
+    logisticsImages:
+      Array.isArray(parsed.logisticsImages) &&
+      parsed.logisticsImages.length > 0
+        ? parsed.logisticsImages
+        : DEFAULT_SITE_CONFIG.logisticsImages,
+    newsImages:
+      Array.isArray(parsed.newsImages) && parsed.newsImages.length > 0
+        ? parsed.newsImages
+        : DEFAULT_SITE_CONFIG.newsImages,
+    collections:
+      Array.isArray(parsed.collections) && parsed.collections.length > 0
+        ? parsed.collections
+        : DEFAULT_SITE_CONFIG.collections,
+    products:
+      Array.isArray(parsed.products) && parsed.products.length > 0
+        ? parsed.products
+        : DEFAULT_SITE_CONFIG.products,
+    inquiries: Array.isArray(parsed.inquiries)
+      ? parsed.inquiries
+      : DEFAULT_SITE_CONFIG.inquiries,
+  };
+}
+
 export function SiteConfigProvider({
   children,
 }: {
@@ -130,83 +179,51 @@ export function SiteConfigProvider({
   const [hydrated, setHydrated] = useState(false);
   const [lastPublishedAt, setLastPublishedAt] = useState<string | null>(null);
 
-  // Initial hydration from localStorage
+  // Initial hydration from IndexedDB (with seamless migration from localStorage)
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved) as Partial<SiteConfig>;
-        setConfig({
-          theme: { ...DEFAULT_SITE_CONFIG.theme, ...parsed.theme },
-          brand: {
-            ...DEFAULT_SITE_CONFIG.brand,
-            ...parsed.brand,
-            socials: {
-              ...DEFAULT_SITE_CONFIG.brand.socials,
-              ...parsed.brand?.socials,
-            },
-          },
-          about: {
-            ...DEFAULT_SITE_CONFIG.about,
-            ...parsed.about,
-            stats:
-              Array.isArray(parsed.about?.stats) && parsed.about.stats.length > 0
-                ? parsed.about.stats
-                : DEFAULT_SITE_CONFIG.about.stats,
-          },
-          sections: { ...DEFAULT_SITE_CONFIG.sections, ...parsed.sections },
-          logisticsImages:
-            Array.isArray(parsed.logisticsImages) &&
-            parsed.logisticsImages.length > 0
-              ? parsed.logisticsImages
-              : DEFAULT_SITE_CONFIG.logisticsImages,
-          newsImages:
-            Array.isArray(parsed.newsImages) && parsed.newsImages.length > 0
-              ? parsed.newsImages
-              : DEFAULT_SITE_CONFIG.newsImages,
-          collections:
-            Array.isArray(parsed.collections) && parsed.collections.length > 0
-              ? parsed.collections
-              : DEFAULT_SITE_CONFIG.collections,
-          products:
-            Array.isArray(parsed.products) && parsed.products.length > 0
-              ? parsed.products
-              : DEFAULT_SITE_CONFIG.products,
-          inquiries: Array.isArray(parsed.inquiries)
-            ? parsed.inquiries
-            : DEFAULT_SITE_CONFIG.inquiries,
-        });
-      } else {
-        setConfig(DEFAULT_SITE_CONFIG);
+    let active = true;
+    (async () => {
+      try {
+        const saved = await loadCmsConfig<Partial<SiteConfig>>(STORAGE_KEY);
+        if (active) {
+          if (saved) {
+            setConfig(mergeSavedConfig(saved));
+          } else {
+            setConfig(DEFAULT_SITE_CONFIG);
+          }
+        }
+        const savedCart = localStorage.getItem(CART_KEY);
+        if (active && savedCart) {
+          setCart(JSON.parse(savedCart));
+        }
+        const savedLocale = localStorage.getItem(LOCALE_KEY) as Locale | null;
+        if (active && (savedLocale === "vi" || savedLocale === "en")) {
+          setLocaleState(savedLocale);
+        }
+      } catch {
+        // Fallback to defaults
+      } finally {
+        if (active) setHydrated(true);
       }
-      const savedCart = localStorage.getItem(CART_KEY);
-      if (savedCart) {
-        setCart(JSON.parse(savedCart));
-      }
-      const savedLocale = localStorage.getItem(LOCALE_KEY) as Locale | null;
-      if (savedLocale === "vi" || savedLocale === "en") {
-        setLocaleState(savedLocale);
-      }
-    } catch {
-      // Fallback to defaults
-    } finally {
-      setHydrated(true);
-    }
+    })();
+    return () => {
+      active = false;
+    };
   }, []);
 
+  // Cross-tab sync when another tab saves/publishes CMS updates
   useEffect(() => {
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY && e.newValue) {
-        try {
-          const parsed = JSON.parse(e.newValue) as SiteConfig;
-          setConfig(parsed);
-        } catch {
+    return subscribeCmsSync(STORAGE_KEY, () => {
+      loadCmsConfig<Partial<SiteConfig>>(STORAGE_KEY)
+        .then((saved) => {
+          if (saved) {
+            setConfig(mergeSavedConfig(saved));
+          }
+        })
+        .catch(() => {
           // ignore
-        }
-      }
-    };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
+        });
+    });
   }, []);
 
   useEffect(() => {
@@ -215,11 +232,9 @@ export function SiteConfigProvider({
 
   useEffect(() => {
     if (!hydrated) return;
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
-    } catch {
-      // ignore
-    }
+    saveCmsConfig(STORAGE_KEY, config).catch(() => {
+      // ignore background auto-save error; explicit publish reports status
+    });
   }, [config, hydrated]);
 
   useEffect(() => {
@@ -330,17 +345,14 @@ export function SiteConfigProvider({
   const resetAllConfig = useCallback(() => {
     setConfig(DEFAULT_SITE_CONFIG);
     setLastPublishedAt(null);
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-    } catch {
+    deleteCmsConfig(STORAGE_KEY).catch(() => {
       // ignore
-    }
+    });
   }, []);
 
-  const publishChanges = useCallback(() => {
+  const publishChanges = useCallback(async () => {
     try {
-      const serialized = JSON.stringify(config);
-      localStorage.setItem(STORAGE_KEY, serialized);
+      await saveCmsConfig(STORAGE_KEY, config);
       const now = new Date().toLocaleTimeString("vi-VN", {
         hour: "2-digit",
         minute: "2-digit",
@@ -355,7 +367,7 @@ export function SiteConfigProvider({
       return {
         ok: false,
         error: isQuota
-          ? "Bộ nhớ trình duyệt đã đầy do quá nhiều ảnh tải lên. Hãy xóa bớt ảnh phụ không dùng hoặc dùng URL ảnh."
+          ? "Bộ nhớ thiết bị đã hết dung lượng lưu trữ. Hãy giải phóng bộ nhớ trình duyệt hoặc dùng URL ảnh."
           : "Không thể lưu dữ liệu vào trình duyệt. Vui lòng thử lại.",
       };
     }

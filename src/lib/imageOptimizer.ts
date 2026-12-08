@@ -40,9 +40,9 @@ export async function optimizeAndCropImage(
   file: File,
   options: OptimizeImageOptions = {}
 ): Promise<OptimizedImageResult> {
-  const targetWidth = options.targetWidth ?? 1000;
-  const targetHeight = options.targetHeight ?? 750;
-  const quality = options.quality ?? 0.8;
+  const targetWidth = options.targetWidth ?? 800;
+  const targetHeight = options.targetHeight ?? 600;
+  const quality = options.quality ?? 0.78;
 
   const img = await loadImageFromFile(file);
   const srcW = img.naturalWidth || img.width;
@@ -93,7 +93,10 @@ export async function optimizeAndCropImage(
     targetHeight
   );
 
-  const dataUrl = canvas.toDataURL("image/jpeg", quality);
+  const webpDataUrl = canvas.toDataURL("image/webp", quality);
+  const dataUrl = webpDataUrl.startsWith("data:image/webp")
+    ? webpDataUrl
+    : canvas.toDataURL("image/jpeg", quality);
   const optimizedBytes = Math.round((dataUrl.length * 3) / 4);
 
   return {

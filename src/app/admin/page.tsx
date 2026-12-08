@@ -37,19 +37,27 @@ export default function AdminDashboardPage() {
     text: string;
   } | null>(null);
 
-  const handlePublish = () => {
-    const res = publishChanges();
-    if (res.ok) {
-      setPublishBanner({
-        type: "success",
-        text: `Đã lưu & xuất bản ra Web chính lúc ${res.publishedAt}`,
-      });
-      setTimeout(() => setPublishBanner(null), 4000);
-    } else {
-      setPublishBanner({
-        type: "error",
-        text: res.error || "Xuất bản thất bại.",
-      });
+  const [publishing, setPublishing] = useState(false);
+
+  const handlePublish = async () => {
+    if (publishing) return;
+    setPublishing(true);
+    try {
+      const res = await publishChanges();
+      if (res.ok) {
+        setPublishBanner({
+          type: "success",
+          text: `Đã lưu & xuất bản ra Web chính lúc ${res.publishedAt}`,
+        });
+        setTimeout(() => setPublishBanner(null), 4000);
+      } else {
+        setPublishBanner({
+          type: "error",
+          text: res.error || "Xuất bản thất bại.",
+        });
+      }
+    } finally {
+      setPublishing(false);
     }
   };
 
@@ -202,10 +210,11 @@ export default function AdminDashboardPage() {
             <button
               type="button"
               onClick={handlePublish}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[#B8432E] px-3.5 py-2 font-sans text-[12px] font-medium text-[#FAF9F6] transition-colors hover:bg-[#963220] active:scale-[0.97]"
+              disabled={publishing}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[#B8432E] px-3.5 py-2 font-sans text-[12px] font-medium text-[#FAF9F6] transition-colors hover:bg-[#963220] active:scale-[0.97] disabled:opacity-60"
             >
               <UploadCloud className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>Lưu &amp; Xuất bản</span>
+              <span>{publishing ? "Đang lưu..." : "Lưu & Xuất bản"}</span>
             </button>
             <Link
               href="/"
