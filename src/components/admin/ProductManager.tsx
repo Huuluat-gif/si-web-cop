@@ -91,9 +91,9 @@ export function ProductManager() {
     setIsOptimizingMain(true);
     try {
       const result = await optimizeAndCropImage(file, {
-        targetWidth: 1000,
-        targetHeight: 750,
-        quality: 0.8,
+        targetWidth: 800,
+        targetHeight: 600,
+        quality: 0.76,
       });
       setForm((prev) => ({ ...prev, imageUrl: result.dataUrl }));
       setOptimizeNote(
@@ -114,15 +114,15 @@ export function ProductManager() {
     if (files.length === 0) return;
     setIsOptimizingGallery(true);
     try {
-      const results = await Promise.all(
-        files.map((file) =>
-          optimizeAndCropImage(file, {
-            targetWidth: 1000,
-            targetHeight: 750,
-            quality: 0.78,
-          })
-        )
-      );
+      const results = [];
+      for (const file of files) {
+        const res = await optimizeAndCropImage(file, {
+          targetWidth: 800,
+          targetHeight: 600,
+          quality: 0.74,
+        });
+        results.push(res);
+      }
       const addedUrls = results.map((r) => r.dataUrl);
       const totalOrig = results.reduce((s, r) => s + r.originalSizeKB, 0);
       const totalOpt = results.reduce((s, r) => s + r.optimizedSizeKB, 0);

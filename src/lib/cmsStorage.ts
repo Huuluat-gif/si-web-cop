@@ -4,9 +4,13 @@ const STORE_NAME = "kv";
 const SYNC_CHANNEL = "si_export_cms_sync";
 const PING_KEY = "si_export_cms_ping";
 
+let cachedDbPromise: Promise<IDBDatabase> | null = null;
+
 function openDb(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
+  if (cachedDbPromise) return cachedDbPromise;
+  cachedDbPromise = new Promise((resolve, reject) => {
     if (typeof window === "undefined" || !("indexedDB" in window)) {
+      cachedDbPromise = null;
       reject(new Error("IndexedDB unavailable"));
       return;
     }
@@ -17,9 +21,27 @@ function openDb(): Promise<IDBDatabase> {
         db.createObjectStore(STORE_NAME);
       }
     };
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error ?? new Error("Failed to open IndexedDB"));
+    req.onsuccess = () => {
+      const db = req.result;
+      db.onclose = () => {
+        cachedDbPromise = null;
+      };
+      db.onversionchange = () => {
+        db.close();
+        cachedDbPromise = null;
+      };
+      resolve(db);
+    };
+    req.onerror = () => {
+      cachedDbPromise = null;
+      reject(req.error ?? new Error("Failed to open IndexedDB"));
+    };
+    req.onblocked = () => {
+      cachedDbPromise = null;
+      reject(new Error("IndexedDB blocked"));
+    };
   });
+  return cachedDbPromise;
 }
 
 async function idbGet<T>(key: string): Promise<T | null> {
