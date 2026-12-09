@@ -18,6 +18,7 @@ import {
   CheckCircle2,
   Package,
   Award,
+  Scan,
 } from "lucide-react";
 import { useSiteConfig } from "@/context/SiteConfigContext";
 import { getText } from "@/data/i18n";
@@ -27,6 +28,11 @@ import { Header } from "@/components/storefront/Header";
 import { Footer } from "@/components/storefront/Footer";
 import { InquiryCartDrawer } from "@/components/storefront/InquiryCartDrawer";
 import { FloatingSocialDock } from "@/components/storefront/FloatingSocialDock";
+import { ProductCard } from "@/components/storefront/ProductCard";
+import {
+  SafeImage,
+  getCollectionFallbackImage,
+} from "@/components/shared/SafeImage";
 
 type DetailTab = "specs" | "logistics" | "certs";
 const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -34,7 +40,11 @@ const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export default function ProductDetailPage() {
   const params = useParams();
   const productId = typeof params?.id === "string" ? params.id : "";
-  const { config, locale, addToCart, setCartOpen } = useSiteConfig();
+  const { config, locale, cart, addToCart, setCartOpen } = useSiteConfig();
+  const inCartIds = useMemo(
+    () => new Set(cart.map((item) => item.productId)),
+    [cart]
+  );
   const t = getText(locale);
 
   const product = useMemo(
@@ -52,17 +62,16 @@ export default function ProductDetailPage() {
 
   const relatedProducts = useMemo(() => {
     if (!product) return [];
-    return config.products
-      .filter(
-        (p) => p.collectionId === product.collectionId && p.id !== product.id
-      )
-      .slice(0, 3);
+    const sameCol = config.products.filter(
+      (p) => p.collectionId === product.collectionId && p.id !== product.id
+    );
+    return sameCol.slice(0, 4);
   }, [config.products, product]);
 
   const galleryImages = useMemo(() => {
     if (!product) return [];
     const base = [
-      product.imageUrl || "/images/prod-coffee.jpg",
+      product.imageUrl || getCollectionFallbackImage(product.collectionId),
       ...(product.gallery ?? []),
     ];
     return Array.from(new Set(base.filter(Boolean)));
@@ -71,6 +80,7 @@ export default function ProductDetailPage() {
   const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [slideDir, setSlideDir] = useState(1);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [containMode, setContainMode] = useState(false);
   const [activeTab, setActiveTab] = useState<DetailTab>("specs");
   const [qty, setQty] = useState("");
   const [justAdded, setJustAdded] = useState(false);
@@ -78,6 +88,7 @@ export default function ProductDetailPage() {
   useEffect(() => {
     setActiveImgIdx(0);
     setSlideDir(1);
+    setContainMode(false);
     setActiveTab("specs");
     setQty("");
     setJustAdded(false);
@@ -139,7 +150,9 @@ export default function ProductDetailPage() {
     activeImgIdx,
     Math.max(0, galleryImages.length - 1)
   );
-  const currentImg = galleryImages[safeImgIdx] || "/images/prod-coffee.jpg";
+  const currentImg =
+    galleryImages[safeImgIdx] ||
+    getCollectionFallbackImage(product.collectionId);
 
   const handleNext = () => {
     setSlideDir(1);
@@ -238,22 +251,22 @@ export default function ProductDetailPage() {
       <SmoothScroll />
       <Header />
 
-      {/* 1. Top Breadcrumb Bar — IBM Plex Mono 11px, #53605A, 1px #E5E2DA hairline */}
+      {/* 1. Top Breadcrumb Bar — compact single-line scroll on mobile */}
       <div className="border-b border-[#E5E2DA] bg-[#F8F7F3]">
-        <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-4 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#53605A] sm:px-6 lg:px-8">
-          <Link href="/collections" className="transition-colors hover:text-[#1B2420]">
+        <nav className="no-scrollbar mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto whitespace-nowrap px-3.5 py-3 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#53605A] sm:px-6 sm:py-4 sm:text-[11px] lg:px-8">
+          <Link href="/collections" className="shrink-0 transition-colors hover:text-[#1B2420]">
             {locale === "vi" ? "DANH MỤC" : "CATALOG"}
           </Link>
-          <span className="text-[#808C86]">/</span>
+          <span className="shrink-0 text-[#808C86]">/</span>
           {collection && (
             <>
               <Link
                 href={`/collections?c=${collection.id}`}
-                className="transition-colors hover:text-[#1B2420]"
+                className="shrink-0 transition-colors hover:text-[#1B2420]"
               >
                 {locale === "vi" ? collection.nameVi : collection.nameEn}
               </Link>
-              <span className="text-[#808C86]">/</span>
+              <span className="shrink-0 text-[#808C86]">/</span>
             </>
           )}
           <span className="truncate text-[#1B2420]">{title}</span>
@@ -261,12 +274,12 @@ export default function ProductDetailPage() {
       </div>
 
       {/* 2. Split Editorial Hero Layout (Desktop 2-Column) */}
-      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* LEFT COLUMN: Sticky Visual Gallery (Directional Parallax Slide + Drag Swipe) */}
+      <main className="mx-auto max-w-7xl px-3.5 py-5 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+        <div className="grid items-start gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-14">
+          {/* LEFT COLUMN: Sticky Visual Gallery (Warm Ivory Studio Backdrop — crisp for PNGs too!) */}
           <div className="lg:sticky lg:top-28 lg:col-span-6">
-            <div className="group relative overflow-hidden rounded-xl border border-[#E5E2DA] bg-[#1B2420] shadow-none">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#1B2420]">
+            <div className="group relative overflow-hidden rounded-2xl border border-[#E5E2DA] bg-[#F6F4EE] shadow-[0_12px_32px_-20px_rgba(27,36,32,0.18)]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F6F4EE]">
                 <AnimatePresence initial={false} custom={slideDir}>
                   <motion.div
                     key={safeImgIdx}
@@ -276,47 +289,75 @@ export default function ProductDetailPage() {
                     animate="center"
                     exit="exit"
                     transition={{
-                      x: { duration: 0.48, ease: EDITORIAL_EASE },
-                      opacity: { duration: 0.35, ease: "easeOut" },
-                      scale: { duration: 0.48, ease: EDITORIAL_EASE },
+                      x: { duration: 0.42, ease: EDITORIAL_EASE },
+                      opacity: { duration: 0.3, ease: "easeOut" },
+                      scale: { duration: 0.42, ease: EDITORIAL_EASE },
                     }}
                     drag={galleryImages.length > 1 ? "x" : false}
                     dragConstraints={{ left: 0, right: 0 }}
-                    dragElastic={0.22}
+                    dragElastic={0.2}
                     onDragEnd={(_, info) => {
-                      if (info.offset.x < -50 || info.velocity.x < -300) {
+                      if (info.offset.x < -45 || info.velocity.x < -280) {
                         handleNext();
-                      } else if (info.offset.x > 50 || info.velocity.x > 300) {
+                      } else if (info.offset.x > 45 || info.velocity.x > 280) {
                         handlePrev();
                       }
                     }}
-                    className="absolute inset-0 cursor-grab active:cursor-grabbing will-change-transform"
+                    className="absolute inset-0 cursor-zoom-in will-change-transform"
                   >
-                    <img
+                    <SafeImage
                       src={currentImg}
+                      collectionId={product.collectionId}
+                      priority
                       alt={title}
                       draggable={false}
                       onClick={() => setLightboxOpen(true)}
-                      className="h-full w-full select-none object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      className={`h-full w-full select-none transition-transform duration-700 ease-out ${
+                        containMode
+                          ? "object-contain p-3 sm:p-4"
+                          : "object-cover group-hover:scale-[1.03]"
+                      }`}
                     />
                   </motion.div>
                 </AnimatePresence>
 
                 {galleryImages.length > 1 && (
-                  <span className="swiss-label pointer-events-none absolute left-3 top-3 z-10 rounded-xl border border-[#E5E2DA] bg-[#FFFFFF]/95 px-2.5 py-1 text-[#1B2420]">
+                  <span className="swiss-label pointer-events-none absolute left-3 top-3 z-10 rounded-full border border-[#E5E2DA] bg-white/92 px-2.5 py-1 text-[10px] text-[#1B2420] shadow-sm backdrop-blur-sm">
                     {String(safeImgIdx + 1).padStart(2, "0")} /{" "}
                     {String(galleryImages.length).padStart(2, "0")}
                   </span>
                 )}
 
-                <button
-                  type="button"
-                  onClick={() => setLightboxOpen(true)}
-                  title="Expand image"
-                  className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5E2DA] bg-[#FFFFFF]/95 text-[#1B2420] transition-colors hover:border-[#1F4334] hover:bg-[#1F4334] hover:text-[#FFFFFF] active:scale-[0.95]"
-                >
-                  <Maximize2 className="h-4 w-4" strokeWidth={1.5} />
-                </button>
+                <div className="absolute right-3 top-3 z-10 flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setContainMode((v) => !v)}
+                    title={
+                      containMode
+                        ? locale === "vi"
+                          ? "Phóng đầy khung ảnh"
+                          : "Fill frame"
+                        : locale === "vi"
+                        ? "Xem trọn toàn bộ ảnh (không cắt)"
+                        : "Fit full image"
+                    }
+                    className={`flex h-9 w-9 items-center justify-center rounded-xl border shadow-sm backdrop-blur-sm transition-colors active:scale-[0.95] ${
+                      containMode
+                        ? "border-[#1F4334] bg-[#1F4334] text-white"
+                        : "border-[#E5E2DA] bg-white/92 text-[#1B2420] hover:border-[#1F4334] hover:text-[#1F4334]"
+                    }`}
+                  >
+                    <Scan className="h-4 w-4" strokeWidth={1.6} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxOpen(true)}
+                    title={locale === "vi" ? "Phóng to ảnh" : "Expand image"}
+                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5E2DA] bg-white/92 text-[#1B2420] shadow-sm backdrop-blur-sm transition-colors hover:border-[#1F4334] hover:bg-[#1F4334] hover:text-white active:scale-[0.95]"
+                  >
+                    <Maximize2 className="h-4 w-4" strokeWidth={1.5} />
+                  </button>
+                </div>
 
                 {galleryImages.length > 1 && (
                   <>
@@ -343,7 +384,7 @@ export default function ProductDetailPage() {
 
             {/* Crisp Horizontal aspect-[4/3] Thumbnails with Sliding Active Frame */}
             {galleryImages.length > 1 && (
-              <div className="mt-3 grid grid-cols-4 gap-2.5 sm:grid-cols-5">
+              <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-5 sm:gap-2.5">
                 {galleryImages.map((imgUrl, idx) => {
                   const isActive = idx === safeImgIdx;
                   return (
@@ -351,14 +392,15 @@ export default function ProductDetailPage() {
                       key={`${imgUrl}-${idx}`}
                       type="button"
                       onClick={() => handleSelectThumb(idx)}
-                      className={`relative aspect-[4/3] overflow-hidden rounded-xl border bg-[#FFFFFF] transition-opacity duration-300 active:scale-[0.97] ${
+                      className={`relative aspect-[4/3] overflow-hidden rounded-xl border bg-[#F6F4EE] transition-opacity duration-300 active:scale-[0.97] ${
                         isActive
                           ? "border-transparent opacity-100"
-                          : "border-[#E5E2DA] opacity-65 hover:opacity-100"
+                          : "border-[#E5E2DA] opacity-70 hover:opacity-100"
                       }`}
                     >
-                      <img
+                      <SafeImage
                         src={imgUrl}
+                        collectionId={product.collectionId}
                         alt={`${title} ${idx + 1}`}
                         className="h-full w-full object-cover"
                       />
@@ -411,30 +453,30 @@ export default function ProductDetailPage() {
               {shortSummary}
             </p>
 
-            {/* Key Trade Metrics Strip — 3-Column Exposed 1px Grid */}
-            <div className="mt-7 grid grid-cols-1 border-l border-t border-[#E5E2DA] bg-[#FFFFFF] sm:grid-cols-3">
-              <div className="border-b border-r border-[#E5E2DA] p-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#808C86]">
+            {/* Key Trade Metrics Strip — Clean Rounded Cards (2-col mobile, 3-col desktop) */}
+            <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-7 sm:grid-cols-3 sm:gap-3">
+              <div className="rounded-xl border border-[#E5E2DA] bg-white p-3.5 sm:p-4">
+                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#808C86] sm:text-[11px]">
                   {t.collections.moq}
                 </p>
-                <p className="mt-1.5 font-mono text-[13px] font-medium text-[#1B2420] tabular-data">
+                <p className="mt-1 font-mono text-xs font-semibold text-[#1B2420] tabular-data sm:mt-1.5 sm:text-[13px]">
                   {product.moq}
                 </p>
               </div>
-              <div className="border-b border-r border-[#E5E2DA] p-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#808C86]">
-                  {t.collections.packaging}
-                </p>
-                <p className="mt-1.5 line-clamp-2 font-mono text-[12px] font-medium text-[#1B2420]">
-                  {product.packagingSpec}
-                </p>
-              </div>
-              <div className="border-b border-r border-[#E5E2DA] p-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#808C86]">
+              <div className="rounded-xl border border-[#E5E2DA] bg-white p-3.5 sm:p-4">
+                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#808C86] sm:text-[11px]">
                   {locale === "vi" ? "Cảng xuất" : "Port of Loading"}
                 </p>
-                <p className="mt-1.5 font-mono text-[13px] font-medium text-[#1B2420]">
+                <p className="mt-1 truncate font-mono text-xs font-semibold text-[#1B2420] sm:mt-1.5 sm:text-[13px]">
                   {product.specs?.portOfLoading || "Cat Lai, HCMC"}
+                </p>
+              </div>
+              <div className="col-span-2 rounded-xl border border-[#E5E2DA] bg-white p-3.5 sm:col-span-1 sm:p-4">
+                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#808C86] sm:text-[11px]">
+                  {t.collections.packaging}
+                </p>
+                <p className="mt-1 line-clamp-2 font-mono text-[11.5px] font-medium text-[#1B2420] sm:mt-1.5 sm:text-[12px]">
+                  {product.packagingSpec}
                 </p>
               </div>
             </div>
@@ -520,11 +562,11 @@ export default function ProductDetailPage() {
             </div>
 
             {/* 4A. Minimal Bordered Quality Certifications Strip */}
-            <div className="mt-7 grid grid-cols-2 border-l border-t border-[#E5E2DA] bg-[#FFFFFF] sm:grid-cols-4">
+            <div className="mt-6 grid grid-cols-2 overflow-hidden rounded-xl border border-[#E5E2DA] bg-white sm:grid-cols-4">
               {CERTIFICATIONS.slice(0, 4).map((cert) => (
                 <div
                   key={cert.code}
-                  className="flex items-center gap-2 border-b border-r border-[#E5E2DA] px-3 py-2.5"
+                  className="flex items-center gap-2 border-b border-r border-[#EFECE5] px-3 py-2.5"
                 >
                   <Award
                     className="h-3.5 w-3.5 shrink-0 text-[#1F4334]"
@@ -545,7 +587,7 @@ export default function ProductDetailPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-          className="mt-16 border border-[#E5E2DA] bg-[#FFFFFF] lg:mt-24"
+          className="mt-12 overflow-hidden rounded-2xl border border-[#E5E2DA] bg-white shadow-sm sm:mt-16 lg:mt-24"
         >
           {/* Tabs with sliding #1F4334 layoutId underline */}
           <div className="no-scrollbar flex flex-nowrap overflow-x-auto border-b border-[#E5E2DA] bg-[#EFECE5] px-4">
@@ -773,51 +815,30 @@ export default function ProductDetailPage() {
               )}
             </div>
 
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {relatedProducts.map((rel) => {
-                const relTitle =
-                  locale === "en" && rel.nameEn ? rel.nameEn : rel.name;
-                return (
-                  <Link
-                    key={rel.id}
-                    href={`/products/${rel.id}`}
-                    className="group flex flex-col rounded-xl border border-[#E5E2DA] bg-[#FFFFFF] transition-all duration-300 ease-editorial hover:-translate-y-1.5 hover:border-[#1F4334]"
-                  >
-                    <div className="relative aspect-[4/3] overflow-hidden border-b border-[#E5E2DA] bg-[#EFECE5]">
-                      <img
-                        src={rel.imageUrl || "/images/prod-coffee.jpg"}
-                        alt={relTitle}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
-                      <div className="absolute inset-x-0 bottom-0 translate-y-full border-t border-white/15 bg-[#1B2420]/92 px-3.5 py-2.5 text-[#FFFFFF] opacity-0 transition-all duration-300 ease-editorial group-hover:translate-y-0 group-hover:opacity-100">
-                        <div className="swiss-label flex items-center justify-between">
-                          <span className="truncate">MOQ {rel.moq}</span>
-                          <span className="text-[#1F4334]">
-                            {locale === "vi" ? "Xem nhanh →" : "Preview →"}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="p-5">
-                      <p className="swiss-label text-[#1F4334]">{rel.origin}</p>
-                      <h3 className="mt-2 font-sans text-base font-medium text-[#1B2420] transition-colors group-hover:text-[#1F4334]">
-                        {relTitle}
-                      </h3>
-                      <p className="mt-2 font-mono text-xs text-[#53605A] tabular-data">
-                        MOQ: {rel.moq}
-                      </p>
-                    </div>
-                  </Link>
-                );
-              })}
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 lg:grid-cols-4">
+              {relatedProducts.map((rel) => (
+                <ProductCard
+                  key={rel.id}
+                  product={rel}
+                  collectionName={
+                    collection
+                      ? locale === "vi"
+                        ? collection.nameVi
+                        : collection.nameEn
+                      : undefined
+                  }
+                  locale={locale}
+                  isAdded={inCartIds.has(rel.id)}
+                  onAdd={addToCart}
+                  compact
+                />
+              ))}
             </div>
           </motion.section>
         )}
       </main>
 
-      {/* Fullscreen Lightbox Modal */}
+      {/* Fullscreen Lightbox Modal with Prev/Next Navigation & Clean Studio Backing */}
       <AnimatePresence>
         {lightboxOpen && (
           <motion.div
@@ -825,33 +846,82 @@ export default function ProductDetailPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setLightboxOpen(false)}
-            className="fixed inset-0 z-[95] flex items-center justify-center bg-[#1B2420]/92 p-4"
+            className="fixed inset-0 z-[95] flex items-center justify-center bg-[#141C18]/92 p-3 backdrop-blur-sm sm:p-6"
           >
+            {galleryImages.length > 1 && (
+              <span className="pointer-events-none absolute left-4 top-4 rounded-full border border-white/20 bg-black/45 px-3 py-1 font-mono text-xs text-white sm:left-6 sm:top-6">
+                {String(safeImgIdx + 1).padStart(2, "0")} /{" "}
+                {String(galleryImages.length).padStart(2, "0")}
+              </span>
+            )}
             <button
               type="button"
               onClick={() => setLightboxOpen(false)}
-              className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-[#1B2420] text-[#FFFFFF] hover:border-[#1F4334] hover:bg-[#1F4334]"
+              aria-label="Close"
+              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-xl border border-white/25 bg-[#1B2420]/90 text-white hover:border-[#DFC4A3] hover:bg-[#1F4334] sm:right-6 sm:top-6 sm:h-11 sm:w-11"
             >
               <X className="h-5 w-5" strokeWidth={1.5} />
             </button>
-            <img
-              src={currentImg}
-              alt={title}
+
+            {galleryImages.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handlePrev();
+                  }}
+                  aria-label="Previous image"
+                  className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/50 text-white hover:bg-[#1F4334] sm:left-6 sm:h-11 sm:w-11"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleNext();
+                  }}
+                  aria-label="Next image"
+                  className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/50 text-white hover:bg-[#1F4334] sm:right-6 sm:h-11 sm:w-11"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </>
+            )}
+
+            <div
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[88vh] max-w-[92vw] border border-white/15 object-contain"
-            />
+              className="relative max-h-[85dvh] max-w-[92vw] overflow-hidden rounded-2xl border border-white/15 bg-[#F6F4EE] shadow-2xl"
+            >
+              <img
+                src={currentImg}
+                alt={title}
+                onError={(e) => {
+                  const fb = getCollectionFallbackImage(product.collectionId);
+                  if (e.currentTarget.src !== fb) e.currentTarget.src = fb;
+                }}
+                className="max-h-[85dvh] max-w-[92vw] object-contain"
+              />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Sticky Mobile Bottom Conversion Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-[#E5E2DA] bg-[#FFFFFF] p-3 lg:hidden">
+      {/* Sticky Mobile Bottom Conversion Bar with iPhone safe-area padding */}
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-[#E5E2DA] bg-white/95 px-3 pt-2.5 pb-[calc(0.65rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-12px_rgba(27,36,32,0.16)] backdrop-blur-md lg:hidden">
         <button
           type="button"
           onClick={handleAdd}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1F4334] py-3 font-sans text-[13px] font-medium text-[#FFFFFF] transition-colors hover:bg-[#163226] active:scale-[0.97]"
+          className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-3 font-sans text-[13px] font-semibold text-white transition-colors active:scale-[0.97] ${
+            justAdded ? "bg-[#9E6E3F]" : "bg-[#1F4334] hover:bg-[#163226]"
+          }`}
         >
-          <ShoppingBag className="h-4 w-4" strokeWidth={1.5} />
+          {justAdded ? (
+            <Check className="h-4 w-4" strokeWidth={2} />
+          ) : (
+            <ShoppingBag className="h-4 w-4" strokeWidth={1.6} />
+          )}
           <span>{justAdded ? t.collections.added : t.collections.addToCart}</span>
         </button>
         {config.brand.socials.whatsapp && (
@@ -859,16 +929,18 @@ export default function ProductDetailPage() {
             href={config.brand.socials.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-11 items-center justify-center gap-1.5 rounded-xl bg-[#1F4334] px-4 font-sans text-[13px] font-medium text-[#FFFFFF] active:scale-[0.97]"
+            className="flex h-[46px] items-center justify-center gap-1.5 rounded-xl border border-[#1F4334] bg-[#F8F7F3] px-4 font-sans text-[13px] font-semibold text-[#1F4334] active:scale-[0.97]"
           >
-            <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
+            <MessageCircle className="h-4 w-4" strokeWidth={1.7} />
             <span>WhatsApp</span>
           </a>
         )}
       </div>
 
       <Footer />
-      <FloatingSocialDock />
+      <div className="hidden lg:block">
+        <FloatingSocialDock />
+      </div>
       <InquiryCartDrawer />
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircle, Phone, Send, FileText, X, MessageSquare } from "lucide-react";
 import { useSiteConfig } from "@/context/SiteConfigContext";
@@ -10,7 +10,12 @@ const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export function FloatingSocialDock() {
   const { config, locale, isCartOpen, setCartOpen } = useSiteConfig();
   const { socials, contactPhone } = config.brand;
-  const [expanded, setExpanded] = useState(true);
+  // Collapsed to 1 tidy button on mobile so it never covers 2-col product cards
+  const [expanded, setExpanded] = useState(false);
+
+  useEffect(() => {
+    setExpanded(window.innerWidth >= 768);
+  }, []);
 
   if (isCartOpen) return null;
 
