@@ -5,6 +5,7 @@ import { SmoothScroll } from "@/components/storefront/SmoothScroll";
 import { Header } from "@/components/storefront/Header";
 import { Hero } from "@/components/storefront/Hero";
 import { FeaturedProducts } from "@/components/storefront/FeaturedProducts";
+import { BotanicalBridge } from "@/components/storefront/BotanicalBridge";
 import { AboutSection } from "@/components/storefront/AboutSection";
 import { CollectionsSection } from "@/components/storefront/CollectionsSection";
 import { SupplyChain } from "@/components/storefront/SupplyChain";
@@ -22,6 +23,7 @@ export default function StorefrontPage() {
       <main>
         <Hero />
         <FeaturedProducts />
+        <BotanicalBridge />
         <AboutSection />
         <CollectionsSection />
         <SupplyChain />

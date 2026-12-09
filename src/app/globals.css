@@ -130,3 +130,107 @@ font {
   background-color: transparent !important;
   box-shadow: none !important;
 }
+
+/* Organic 3D Botanical Bridge Motion Keyframes (GPU-composited) */
+@keyframes botanical-sway-left {
+  0%, 100% {
+    transform: rotate(-2.2deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(2.6deg) translateY(-5px);
+  }
+}
+
+@keyframes botanical-sway-right {
+  0%, 100% {
+    transform: rotate(2.4deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(-2.4deg) translateY(-6px);
+  }
+}
+
+@keyframes botanical-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes botanical-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes botanical-pollen {
+  0% {
+    transform: translate3d(0, 14px, 0) scale(0.8);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(12px, -36px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes botanical-ticker {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-botanical-sway-left {
+  transform-origin: bottom left;
+  animation: botanical-sway-left 7.5s ease-in-out infinite;
+}
+
+.animate-botanical-sway-right {
+  transform-origin: bottom right;
+  animation: botanical-sway-right 8.5s ease-in-out infinite;
+}
+
+.animate-botanical-float {
+  animation: botanical-float 6.2s ease-in-out infinite;
+}
+
+.animate-botanical-orbit {
+  animation: botanical-orbit 26s linear infinite;
+}
+
+.animate-botanical-orbit-reverse {
+  animation: botanical-orbit 34s linear infinite reverse;
+}
+
+.animate-botanical-ticker {
+  animation: botanical-ticker 38s linear infinite;
+}
+
+.botanical-ticker-wrap:hover .animate-botanical-ticker {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-botanical-sway-left,
+  .animate-botanical-sway-right,
+  .animate-botanical-float,
+  .animate-botanical-orbit,
+  .animate-botanical-orbit-reverse,
+  .animate-botanical-ticker {
+    animation: none !important;
+  }
+}

@@ -172,7 +172,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="scroll-mt-20 border-y border-[#E5E2DA] bg-[#EFECE5]/55 py-20 lg:py-28"
+      className="scroll-mt-20 border-b border-[#E5E2DA] bg-[#F3F1EB] pb-16 pt-10 sm:pb-20 sm:pt-14 lg:pb-28 lg:pt-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* PART 1: Corporate Story + Natural Rounded Collage */}

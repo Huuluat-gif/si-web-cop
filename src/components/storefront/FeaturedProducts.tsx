@@ -38,7 +38,7 @@ export function FeaturedProducts() {
   return (
     <section
       id="featured"
-      className="scroll-mt-20 bg-[#F8F7F3] py-14 sm:py-20 lg:py-28"
+      className="scroll-mt-20 bg-[#F8F7F3] pb-10 pt-14 sm:pb-14 sm:pt-20 lg:pb-16 lg:pt-24"
     >
       <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
         {/* Refined Natural Header */}
