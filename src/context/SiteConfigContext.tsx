@@ -32,9 +32,13 @@ import {
   saveCmsConfig,
   subscribeCmsSync,
 } from "@/lib/cmsStorage";
-import { uploadDataUrlToCloud } from "@/lib/imageOptimizer";
+import {
+  AdminAuthExpiredError,
+  uploadDataUrlToCloud,
+} from "@/lib/imageOptimizer";
 
-const STORAGE_KEY = "si_export_cms_v24";
+const STORAGE_KEY = "si_export_cms_v25";
+const BLOCKED_BLOB_HOST = "ttabee4msepufse0.public.blob.vercel-storage.com";
 const CART_KEY = "si_export_cart_v6";
 const LOCALE_KEY = "si_export_locale_v7";
 
@@ -76,7 +80,9 @@ interface SiteConfigContextValue {
   isPublishing: boolean;
   hasUnsavedChanges: boolean;
   lastSyncError: string | null;
+  sessionExpired: boolean;
   clearSyncError: () => void;
+  applyRestoredConfig: (restored: SiteConfig) => void;
   // Collections CRUD
   addCollection: (col: Omit<Collection, "id">) => Promise<PublishResult>;
   updateCollection: (
@@ -143,43 +149,113 @@ function applyCssVariables(theme: ThemeConfig) {
   root.style.setProperty("--muted-rgb", hexToRgbString(mutedHex));
 }
 
+function healBlockedUrl(url: string | undefined, fallback: string): string {
+  if (!url) return url ?? fallback;
+  return url.includes(BLOCKED_BLOB_HOST) ? fallback : url;
+}
+
 function mergeSavedConfig(parsed: Partial<SiteConfig>): SiteConfig {
+  const brand = {
+    ...DEFAULT_SITE_CONFIG.brand,
+    ...parsed.brand,
+    socials: {
+      ...DEFAULT_SITE_CONFIG.brand.socials,
+      ...parsed.brand?.socials,
+    },
+  };
+  brand.logoUrl = healBlockedUrl(
+    brand.logoUrl,
+    DEFAULT_SITE_CONFIG.brand.logoUrl
+  );
+  brand.heroImageUrl = healBlockedUrl(
+    brand.heroImageUrl,
+    DEFAULT_SITE_CONFIG.brand.heroImageUrl
+  );
+
+  const about = {
+    ...DEFAULT_SITE_CONFIG.about,
+    ...parsed.about,
+    stats:
+      Array.isArray(parsed.about?.stats) && parsed.about.stats.length > 0
+        ? parsed.about.stats
+        : DEFAULT_SITE_CONFIG.about.stats,
+  };
+  about.imageUrl = healBlockedUrl(
+    about.imageUrl,
+    DEFAULT_SITE_CONFIG.about.imageUrl
+  );
+  if (about.secondaryImage1?.includes(BLOCKED_BLOB_HOST)) {
+    about.secondaryImage1 = DEFAULT_SITE_CONFIG.about.secondaryImage1;
+  }
+  if (about.secondaryImage2?.includes(BLOCKED_BLOB_HOST)) {
+    about.secondaryImage2 = DEFAULT_SITE_CONFIG.about.secondaryImage2;
+  }
+
+  const logisticsImages = (
+    Array.isArray(parsed.logisticsImages) && parsed.logisticsImages.length > 0
+      ? parsed.logisticsImages
+      : DEFAULT_SITE_CONFIG.logisticsImages
+  ).map((u, idx) =>
+    healBlockedUrl(
+      u,
+      DEFAULT_SITE_CONFIG.logisticsImages[idx] ||
+        "/images/logistics-sourcing.jpg"
+    )
+  );
+
+  const newsImages = (
+    Array.isArray(parsed.newsImages) && parsed.newsImages.length > 0
+      ? parsed.newsImages
+      : DEFAULT_SITE_CONFIG.newsImages
+  ).map((u, idx) =>
+    healBlockedUrl(
+      u,
+      DEFAULT_SITE_CONFIG.newsImages[idx] || "/images/news-benzoin.jpg"
+    )
+  );
+
+  const collections = (
+    Array.isArray(parsed.collections) && parsed.collections.length > 0
+      ? parsed.collections
+      : DEFAULT_SITE_CONFIG.collections
+  ).map((col) => {
+    const def = DEFAULT_SITE_CONFIG.collections.find((d) => d.id === col.id);
+    return {
+      ...col,
+      imageUrl: healBlockedUrl(
+        col.imageUrl,
+        def?.imageUrl || "/images/prod-coconut.jpg"
+      ),
+    };
+  });
+
+  const products = (
+    Array.isArray(parsed.products) && parsed.products.length > 0
+      ? parsed.products
+      : DEFAULT_SITE_CONFIG.products
+  ).map((prod) => {
+    const def = DEFAULT_SITE_CONFIG.products.find((d) => d.id === prod.id);
+    return {
+      ...prod,
+      imageUrl: healBlockedUrl(
+        prod.imageUrl,
+        def?.imageUrl || "/images/prod-coconut.jpg"
+      ),
+      gallery: Array.isArray(prod.gallery)
+        ? prod.gallery.filter((u) => !u.includes(BLOCKED_BLOB_HOST))
+        : prod.gallery,
+    };
+  });
+
   return {
     theme: { ...DEFAULT_SITE_CONFIG.theme, ...parsed.theme },
-    brand: {
-      ...DEFAULT_SITE_CONFIG.brand,
-      ...parsed.brand,
-      socials: {
-        ...DEFAULT_SITE_CONFIG.brand.socials,
-        ...parsed.brand?.socials,
-      },
-    },
-    about: {
-      ...DEFAULT_SITE_CONFIG.about,
-      ...parsed.about,
-      stats:
-        Array.isArray(parsed.about?.stats) && parsed.about.stats.length > 0
-          ? parsed.about.stats
-          : DEFAULT_SITE_CONFIG.about.stats,
-    },
+    brand,
+    about,
     sections: { ...DEFAULT_SITE_CONFIG.sections, ...parsed.sections },
-    logisticsImages:
-      Array.isArray(parsed.logisticsImages) &&
-      parsed.logisticsImages.length > 0
-        ? parsed.logisticsImages
-        : DEFAULT_SITE_CONFIG.logisticsImages,
-    newsImages:
-      Array.isArray(parsed.newsImages) && parsed.newsImages.length > 0
-        ? parsed.newsImages
-        : DEFAULT_SITE_CONFIG.newsImages,
-    collections:
-      Array.isArray(parsed.collections) && parsed.collections.length > 0
-        ? parsed.collections
-        : DEFAULT_SITE_CONFIG.collections,
-    products:
-      Array.isArray(parsed.products) && parsed.products.length > 0
-        ? parsed.products
-        : DEFAULT_SITE_CONFIG.products,
+    logisticsImages,
+    newsImages,
+    collections,
+    products,
     inquiries: Array.isArray(parsed.inquiries)
       ? parsed.inquiries
       : DEFAULT_SITE_CONFIG.inquiries,
@@ -274,6 +350,7 @@ export function SiteConfigProvider({
   const [isPublishing, setIsPublishing] = useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [lastSyncError, setLastSyncError] = useState<string | null>(null);
+  const [sessionExpired, setSessionExpired] = useState(false);
 
   const setConfigSynced = useCallback(
     (updater: SiteConfig | ((prev: SiteConfig) => SiteConfig)): SiteConfig => {
@@ -386,7 +463,24 @@ export function SiteConfigProvider({
     }
   }, [cart, hydrated]);
 
-  const clearSyncError = useCallback(() => setLastSyncError(null), []);
+  const clearSyncError = useCallback(() => {
+    setLastSyncError(null);
+    setSessionExpired(false);
+  }, []);
+
+  const applyRestoredConfig = useCallback(
+    (restored: SiteConfig) => {
+      const merged = mergeSavedConfig(restored);
+      setConfigSynced(merged);
+      setHasUnsavedChanges(false);
+      setLastSyncError(null);
+      setLastPublishedAt(formatNowTime());
+      saveCmsConfig(STORAGE_KEY, merged).catch(() => {
+        // ignore
+      });
+    },
+    [setConfigSynced]
+  );
 
   const publishChanges = useCallback(
     async (overrideConfig?: SiteConfig): Promise<PublishResult> => {
@@ -395,7 +489,7 @@ export function SiteConfigProvider({
       setLastSyncError(null);
 
       try {
-        // Upload any legacy inline base64 images to Vercel Blob first
+        // Upload any legacy inline base64 images to Neon media table first
         const externalized = await migrateInlineDataUrlsClient(target);
 
         const res = await fetch("/api/cms", {
@@ -411,26 +505,26 @@ export function SiteConfigProvider({
           error?: string;
         } = {};
         try {
-          payload = (await res.json()) as {
-            ok?: boolean;
-            config?: SiteConfig;
-            error?: string;
-          };
+          payload = (await res.json()) as typeof payload;
         } catch {
           // non-JSON response
         }
 
         if (!res.ok || !payload.ok) {
+          if (res.status === 401) {
+            setSessionExpired(true);
+          }
           const errMsg =
             res.status === 401
               ? payload.error ||
-                "Phiên đăng nhập Admin đã hết hạn. Vui lòng tải lại trang và đăng nhập lại."
+                "Phiên đăng nhập Admin đã hết hạn. Vui lòng đăng nhập lại."
               : payload.error ||
                 `Không thể đẩy dữ liệu lên máy chủ (HTTP ${res.status}). Vui lòng thử lại.`;
           setLastSyncError(errMsg);
           return { ok: false, error: errMsg };
         }
 
+        setSessionExpired(false);
         const finalConfig = payload.config
           ? mergeSavedConfig(payload.config)
           : externalized;
@@ -438,15 +532,17 @@ export function SiteConfigProvider({
         setConfigSynced(finalConfig);
         setHasUnsavedChanges(false);
 
-        // Update lightweight local cache for instant loads & cross-tab sync
         saveCmsConfig(STORAGE_KEY, finalConfig).catch(() => {
-          // Non-fatal: already persisted safely in Vercel Blob cloud!
+          // Non-fatal: already persisted safely in Neon Postgres!
         });
 
         const now = formatNowTime();
         setLastPublishedAt(now);
         return { ok: true, publishedAt: now };
       } catch (err) {
+        if (err instanceof AdminAuthExpiredError) {
+          setSessionExpired(true);
+        }
         const msg =
           err instanceof Error
             ? err.message
@@ -534,7 +630,7 @@ export function SiteConfigProvider({
       // Auto-publish immediately when a new cloud-uploaded image is set or cleared
       const isCloudOrReset = (v: string | undefined) =>
         v !== undefined &&
-        (v === "" || v.startsWith("/images/") || v.includes(".blob.vercel-storage.com"));
+        (v === "" || v.startsWith("/images/") || v.startsWith("/api/media/"));
       if (isCloudOrReset(partial.logoUrl) || isCloudOrReset(partial.heroImageUrl)) {
         void publishChanges(next);
       }
@@ -563,7 +659,7 @@ export function SiteConfigProvider({
       }));
       const isCloudOrReset = (v: string | undefined) =>
         v !== undefined &&
-        (v === "" || v.startsWith("/images/") || v.includes(".blob.vercel-storage.com"));
+        (v === "" || v.startsWith("/images/") || v.startsWith("/api/media/"));
       if (
         isCloudOrReset(partial.imageUrl) ||
         isCloudOrReset(partial.secondaryImage1) ||
@@ -594,7 +690,7 @@ export function SiteConfigProvider({
         arr[index] = imageUrl;
         return { ...prev, logisticsImages: arr };
       });
-      if (imageUrl === "" || imageUrl.includes(".blob.vercel-storage.com")) {
+      if (imageUrl === "" || imageUrl.startsWith("/api/media/")) {
         void publishChanges(next);
       }
     },
@@ -608,7 +704,7 @@ export function SiteConfigProvider({
         arr[index] = imageUrl;
         return { ...prev, newsImages: arr };
       });
-      if (imageUrl === "" || imageUrl.includes(".blob.vercel-storage.com")) {
+      if (imageUrl === "" || imageUrl.startsWith("/api/media/")) {
         void publishChanges(next);
       }
     },
@@ -893,7 +989,9 @@ export function SiteConfigProvider({
       isPublishing,
       hasUnsavedChanges,
       lastSyncError,
+      sessionExpired,
       clearSyncError,
+      applyRestoredConfig,
       addCollection,
       updateCollection,
       deleteCollection,
@@ -933,7 +1031,9 @@ export function SiteConfigProvider({
       isPublishing,
       hasUnsavedChanges,
       lastSyncError,
+      sessionExpired,
       clearSyncError,
+      applyRestoredConfig,
       addCollection,
       updateCollection,
       deleteCollection,

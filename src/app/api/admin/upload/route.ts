@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { put } from "@vercel/blob";
 import { getAdminFromRequest } from "@/lib/adminAuth";
+import { hasDatabaseUrl, saveMediaFile } from "@/lib/cmsDb";
 
 export const dynamic = "force-dynamic";
 
@@ -14,27 +14,16 @@ const ALLOWED_TYPES = new Set([
   "image/avif",
 ]);
 
-const EXT_BY_TYPE: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/jpg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-  "image/gif": "gif",
-  "image/svg+xml": "svg",
-  "image/avif": "avif",
-};
-
-const MAX_BYTES = 4.2 * 1024 * 1024; // stay safely inside 4.5MB serverless body limit
+const MAX_BYTES = 4.2 * 1024 * 1024; // safely inside 4.5MB serverless body limit
 
 function sanitizeSlug(raw: string): string {
   return (
     raw
       .toLowerCase()
-      .replace(/\.[^/.]+$/, "")
       .replace(/[^a-z0-9-_]+/g, "-")
       .replace(/-+/g, "-")
       .replace(/^-|-$/g, "")
-      .slice(0, 48) || "img"
+      .slice(0, 48) || "products"
   );
 }
 
@@ -44,17 +33,18 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         ok: false,
+        code: "UNAUTHORIZED",
         error: "Phiên đăng nhập Admin đã hết hạn. Vui lòng đăng nhập lại.",
       },
       { status: 401 }
     );
   }
 
-  if (!process.env.BLOB_READ_WRITE_TOKEN && !process.env.VERCEL) {
+  if (!hasDatabaseUrl()) {
     return NextResponse.json(
       {
         ok: false,
-        error: "Chưa cấu hình Vercel Blob trên máy chủ (thiếu BLOB_READ_WRITE_TOKEN).",
+        error: "Chưa kết nối cơ sở dữ liệu Neon Postgres (thiếu DATABASE_URL).",
       },
       { status: 503 }
     );
@@ -84,6 +74,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (file.size === 0) {
+      return NextResponse.json(
+        { ok: false, error: "File ảnh trống (0 bytes). Vui lòng chọn lại." },
+        { status: 400 }
+      );
+    }
+
     if (file.size > MAX_BYTES) {
       return NextResponse.json(
         {
@@ -94,33 +91,32 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const ext = EXT_BY_TYPE[mime] || "jpg";
-    const baseName = sanitizeSlug(file.name || "photo");
-    const pathname = `media/${folder}/${baseName}-${Date.now()}.${ext}`;
-
-    const arrayBuffer = await file.arrayBuffer();
-    const blob = await put(pathname, arrayBuffer, {
-      access: "public",
-      contentType: mime,
-      addRandomSuffix: true,
-      cacheControlMaxAge: 60 * 60 * 24 * 365, // immutable 1-year CDN cache for uploaded images
+    const buffer = Buffer.from(await file.arrayBuffer());
+    const saved = await saveMediaFile({
+      buffer,
+      contentType: mime === "image/jpg" ? "image/jpeg" : mime,
+      filename: file.name || `photo-${Date.now()}.webp`,
+      folder,
+      uploadedBy: admin.username,
     });
 
     return NextResponse.json(
       {
         ok: true,
-        url: blob.url,
-        size: file.size,
+        id: saved.id,
+        url: saved.url,
+        size: saved.sizeBytes,
         contentType: mime,
+        deduplicated: saved.deduplicated,
       },
       { status: 200 }
     );
   } catch (err) {
     console.error("[api/admin/upload] failed:", err);
     const msg =
-      err instanceof Error ? err.message : "Lỗi máy chủ khi tải ảnh lên.";
+      err instanceof Error ? err.message : "Lỗi máy chủ khi lưu ảnh.";
     return NextResponse.json(
-      { ok: false, error: `Tải ảnh lên máy chủ thất bại: ${msg}` },
+      { ok: false, error: `Tải ảnh lên thất bại: ${msg}` },
       { status: 500 }
     );
   }

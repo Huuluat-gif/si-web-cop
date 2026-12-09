@@ -7,6 +7,7 @@ import {
   Layers,
   Package,
   Inbox,
+  Images,
   ExternalLink,
   PanelLeftClose,
   PanelLeftOpen,
@@ -14,7 +15,7 @@ import {
 } from "lucide-react";
 import { useSiteConfig } from "@/context/SiteConfigContext";
 
-export type AdminTab = "theme" | "collections" | "products" | "rfq";
+export type AdminTab = "theme" | "collections" | "products" | "media" | "rfq";
 
 interface AdminSidebarProps {
   activeTab: AdminTab;
@@ -52,6 +53,11 @@ export function AdminSidebar({
       label: "Quản lý Sản phẩm",
       icon: Package,
       badge: config.products.length,
+    },
+    {
+      id: "media",
+      label: "Kho ảnh & Sao lưu",
+      icon: Images,
     },
     {
       id: "rfq",

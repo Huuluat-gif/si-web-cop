@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { put } from "@vercel/blob";
 import { getAdminFromRequest } from "@/lib/adminAuth";
 import {
   clearCloudCmsConfig,
-  hasBlobCredentials,
+  hasDatabaseUrl,
   readCloudCmsConfig,
+  sanitizeBlockedBlobUrls,
+  saveMediaFile,
   writeCloudCmsConfig,
-} from "@/lib/cmsCloud";
+} from "@/lib/cmsDb";
 import { SiteConfig } from "@/types/site";
 
 export const dynamic = "force-dynamic";
@@ -15,88 +16,91 @@ const NO_STORE_HEADERS = {
   "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
 };
 
-async function uploadDataUrlIfNeeded(
+async function externalizeDataUrl(
   value: string | undefined,
-  folder: string
+  folder: string,
+  uploadedBy: string
 ): Promise<string | undefined> {
   if (!value || !value.startsWith("data:image/")) return value;
   const match = value.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
   if (!match) return value;
   const mime = match[1].toLowerCase();
-  const base64 = match[2];
-  const buffer = Buffer.from(base64, "base64");
-  const extMap: Record<string, string> = {
-    "image/jpeg": "jpg",
-    "image/jpg": "jpg",
-    "image/png": "png",
-    "image/webp": "webp",
-    "image/svg+xml": "svg",
-    "image/gif": "gif",
-  };
-  const ext = extMap[mime] || "jpg";
-  const blob = await put(
-    `media/${folder}/migrated-${Date.now()}.${ext}`,
+  const buffer = Buffer.from(match[2], "base64");
+  const ext = mime.includes("png")
+    ? "png"
+    : mime.includes("webp")
+    ? "webp"
+    : mime.includes("svg")
+    ? "svg"
+    : "jpg";
+  const saved = await saveMediaFile({
     buffer,
-    {
-      access: "public",
-      contentType: mime,
-      addRandomSuffix: true,
-      cacheControlMaxAge: 60 * 60 * 24 * 365,
-    }
-  );
-  return blob.url;
+    contentType: mime === "image/jpg" ? "image/jpeg" : mime,
+    filename: `migrated-${Date.now()}.${ext}`,
+    folder,
+    uploadedBy,
+  });
+  return saved.url;
 }
 
 /**
  * Safety net: converts any stray inline base64 data:image URLs inside SiteConfig
- * into hosted Vercel Blob CDN URLs so site-config-v1.json always stays small & fast.
+ * into Neon cms_media URLs (/api/media/m_...) so JSON config stays tiny & fast.
  */
-async function externalizeInlineImages(config: SiteConfig): Promise<SiteConfig> {
-  const next: SiteConfig = structuredClone(config);
+async function externalizeInlineImages(
+  config: SiteConfig,
+  uploadedBy: string
+): Promise<SiteConfig> {
+  const next: SiteConfig = sanitizeBlockedBlobUrls(config);
 
   if (next.brand) {
     next.brand.logoUrl =
-      (await uploadDataUrlIfNeeded(next.brand.logoUrl, "brand")) ??
+      (await externalizeDataUrl(next.brand.logoUrl, "brand", uploadedBy)) ??
       next.brand.logoUrl;
     next.brand.heroImageUrl =
-      (await uploadDataUrlIfNeeded(next.brand.heroImageUrl, "brand")) ??
+      (await externalizeDataUrl(next.brand.heroImageUrl, "brand", uploadedBy)) ??
       next.brand.heroImageUrl;
   }
 
   if (next.about) {
     next.about.imageUrl =
-      (await uploadDataUrlIfNeeded(next.about.imageUrl, "about")) ??
+      (await externalizeDataUrl(next.about.imageUrl, "about", uploadedBy)) ??
       next.about.imageUrl;
-    next.about.secondaryImage1 = await uploadDataUrlIfNeeded(
+    next.about.secondaryImage1 = await externalizeDataUrl(
       next.about.secondaryImage1,
-      "about"
+      "about",
+      uploadedBy
     );
-    next.about.secondaryImage2 = await uploadDataUrlIfNeeded(
+    next.about.secondaryImage2 = await externalizeDataUrl(
       next.about.secondaryImage2,
-      "about"
+      "about",
+      uploadedBy
     );
   }
 
   if (Array.isArray(next.logisticsImages)) {
-    next.logisticsImages = await Promise.all(
-      next.logisticsImages.map(
-        async (url) => (await uploadDataUrlIfNeeded(url, "logistics")) ?? url
-      )
-    );
+    for (let i = 0; i < next.logisticsImages.length; i++) {
+      next.logisticsImages[i] =
+        (await externalizeDataUrl(
+          next.logisticsImages[i],
+          "logistics",
+          uploadedBy
+        )) ?? next.logisticsImages[i];
+    }
   }
 
   if (Array.isArray(next.newsImages)) {
-    next.newsImages = await Promise.all(
-      next.newsImages.map(
-        async (url) => (await uploadDataUrlIfNeeded(url, "news")) ?? url
-      )
-    );
+    for (let i = 0; i < next.newsImages.length; i++) {
+      next.newsImages[i] =
+        (await externalizeDataUrl(next.newsImages[i], "news", uploadedBy)) ??
+        next.newsImages[i];
+    }
   }
 
   if (Array.isArray(next.collections)) {
     for (const col of next.collections) {
       col.imageUrl =
-        (await uploadDataUrlIfNeeded(col.imageUrl, "collections")) ??
+        (await externalizeDataUrl(col.imageUrl, "collections", uploadedBy)) ??
         col.imageUrl;
     }
   }
@@ -104,14 +108,17 @@ async function externalizeInlineImages(config: SiteConfig): Promise<SiteConfig> 
   if (Array.isArray(next.products)) {
     for (const prod of next.products) {
       prod.imageUrl =
-        (await uploadDataUrlIfNeeded(prod.imageUrl, "products")) ??
+        (await externalizeDataUrl(prod.imageUrl, "products", uploadedBy)) ??
         prod.imageUrl;
       if (Array.isArray(prod.gallery) && prod.gallery.length > 0) {
-        prod.gallery = await Promise.all(
-          prod.gallery.map(
-            async (url) => (await uploadDataUrlIfNeeded(url, "products")) ?? url
-          )
-        );
+        for (let i = 0; i < prod.gallery.length; i++) {
+          prod.gallery[i] =
+            (await externalizeDataUrl(
+              prod.gallery[i],
+              "products",
+              uploadedBy
+            )) ?? prod.gallery[i];
+        }
       }
     }
   }
@@ -121,24 +128,47 @@ async function externalizeInlineImages(config: SiteConfig): Promise<SiteConfig> 
 
 export async function GET(req: NextRequest) {
   const admin = getAdminFromRequest(req);
-  const stored = await readCloudCmsConfig();
+  try {
+    const stored = await readCloudCmsConfig();
 
-  if (!stored) {
+    if (!stored) {
+      return NextResponse.json(
+        {
+          ok: true,
+          config: null,
+          cloudConfigured: hasDatabaseUrl(),
+          provider: "neon-postgres",
+        },
+        { status: 200, headers: NO_STORE_HEADERS }
+      );
+    }
+
+    // Protect customer RFQ contact details from public unauthenticated access
+    const safeConfig: Partial<SiteConfig> = admin
+      ? stored
+      : { ...stored, inquiries: [] };
+
     return NextResponse.json(
-      { ok: true, config: null, cloudConfigured: hasBlobCredentials() },
+      {
+        ok: true,
+        config: safeConfig,
+        cloudConfigured: true,
+        provider: "neon-postgres",
+      },
+      { status: 200, headers: NO_STORE_HEADERS }
+    );
+  } catch (err) {
+    console.error("[api/cms] GET error:", err);
+    return NextResponse.json(
+      {
+        ok: true,
+        config: null,
+        cloudConfigured: hasDatabaseUrl(),
+        provider: "neon-postgres",
+      },
       { status: 200, headers: NO_STORE_HEADERS }
     );
   }
-
-  // Only expose customer RFQ inquiries to authenticated admins
-  const safeConfig: Partial<SiteConfig> = admin
-    ? stored
-    : { ...stored, inquiries: [] };
-
-  return NextResponse.json(
-    { ok: true, config: safeConfig, cloudConfigured: true },
-    { status: 200, headers: NO_STORE_HEADERS }
-  );
 }
 
 export async function PUT(req: NextRequest) {
@@ -147,17 +177,18 @@ export async function PUT(req: NextRequest) {
     return NextResponse.json(
       {
         ok: false,
+        code: "UNAUTHORIZED",
         error: "Phiên đăng nhập Admin đã hết hạn. Vui lòng đăng nhập lại.",
       },
       { status: 401, headers: NO_STORE_HEADERS }
     );
   }
 
-  if (!hasBlobCredentials()) {
+  if (!hasDatabaseUrl()) {
     return NextResponse.json(
       {
         ok: false,
-        error: "Chưa kết nối kho lưu trữ đám mây Vercel Blob.",
+        error: "Chưa kết nối cơ sở dữ liệu đám mây Neon Postgres.",
       },
       { status: 503, headers: NO_STORE_HEADERS }
     );
@@ -172,16 +203,23 @@ export async function PUT(req: NextRequest) {
       );
     }
 
-    const cleanedConfig = await externalizeInlineImages(body.config);
-    const blob = await writeCloudCmsConfig(cleanedConfig);
+    const cleanedConfig = await externalizeInlineImages(
+      body.config,
+      admin.username
+    );
+    const { updatedAt } = await writeCloudCmsConfig(
+      cleanedConfig,
+      admin.username,
+      true
+    );
 
     return NextResponse.json(
       {
         ok: true,
         config: cleanedConfig,
-        url: blob.url,
-        updatedAt: new Date().toISOString(),
+        updatedAt,
         updatedBy: admin.username,
+        provider: "neon-postgres",
       },
       { status: 200, headers: NO_STORE_HEADERS }
     );
@@ -202,17 +240,24 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json(
       {
         ok: false,
+        code: "UNAUTHORIZED",
         error: "Phiên đăng nhập Admin đã hết hạn. Vui lòng đăng nhập lại.",
       },
       { status: 401, headers: NO_STORE_HEADERS }
     );
   }
 
-  if (!hasBlobCredentials()) {
-    return NextResponse.json({ ok: true }, { status: 200, headers: NO_STORE_HEADERS });
+  try {
+    await clearCloudCmsConfig();
+    return NextResponse.json(
+      { ok: true },
+      { status: 200, headers: NO_STORE_HEADERS }
+    );
+  } catch (err) {
+    console.error("[api/cms] DELETE failed:", err);
+    return NextResponse.json(
+      { ok: false, error: "Khôi phục mặc định thất bại." },
+      { status: 500, headers: NO_STORE_HEADERS }
+    );
   }
-
-  await clearCloudCmsConfig();
-
-  return NextResponse.json({ ok: true }, { status: 200, headers: NO_STORE_HEADERS });
 }

@@ -12,10 +12,14 @@ import {
   Image as ImageIcon,
   Upload,
   Check,
+  Camera,
+  FolderOpen,
+  Loader2,
 } from "lucide-react";
 import { useSiteConfig } from "@/context/SiteConfigContext";
 import { Collection } from "@/types/site";
 import { optimizeAndCropImage } from "@/lib/imageOptimizer";
+import { MediaPickerModal } from "./MediaPickerModal";
 
 const COVER_PRESETS = [
   { label: "Dừa", url: "/images/prod-coconut.jpg" },
@@ -40,7 +44,7 @@ const EMPTY_COL: Omit<Collection, "id"> = {
   nameEn: "",
   descriptionVi: "",
   descriptionEn: "",
-  imageUrl: "/images/prod-coffee.jpg",
+  imageUrl: "/images/prod-coconut.jpg",
 };
 
 const INPUT_CLASS =
@@ -56,6 +60,28 @@ export function CollectionManager() {
   const [isSaving, setIsSaving] = useState(false);
   const [coverNote, setCoverNote] = useState<string | null>(null);
   const [coverError, setCoverError] = useState<string | null>(null);
+  const [quickColId, setQuickColId] = useState<string | null>(null);
+  const [pickerOpen, setPickerOpen] = useState(false);
+
+  const handleQuickSwapCover = async (col: Collection, file?: File) => {
+    if (!file || quickColId) return;
+    setQuickColId(col.id);
+    try {
+      const result = await optimizeAndCropImage(file, {
+        targetWidth: 1200,
+        targetHeight: 675,
+        quality: 0.8,
+        folder: "collections",
+      });
+      await updateCollection(col.id, { imageUrl: result.url });
+    } catch (err) {
+      window.alert(
+        err instanceof Error ? err.message : "Đổi ảnh bìa thất bại."
+      );
+    } finally {
+      setQuickColId(null);
+    }
+  };
 
   const handleUploadCover = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -187,10 +213,11 @@ export function CollectionManager() {
             key={col.id}
             className="flex flex-col overflow-hidden rounded-sm border border-[#D5CFC4] bg-[#FAF9F6]"
           >
-            <div className="relative aspect-[16/9] border-b border-[#D5CFC4] bg-[#EAE6DF]">
+            <div className="group relative aspect-[16/9] border-b border-[#D5CFC4] bg-[#EAE6DF]">
               <img
-                src={col.imageUrl || "/images/prod-coffee.jpg"}
+                src={col.imageUrl || "/images/prod-coconut.jpg"}
                 alt={col.nameVi}
+                loading="lazy"
                 className="h-full w-full object-cover"
               />
               <span className="absolute left-3 top-3 rounded-sm bg-[#141413]/85 px-2 py-0.5 font-mono text-[10px] font-medium text-[#FAF9F6] tabular-nums">
@@ -199,6 +226,30 @@ export function CollectionManager() {
               <span className="absolute right-3 top-3 rounded-sm border border-[#D5CFC4] bg-[#FAF9F6]/95 px-2 py-0.5 font-mono text-[10px] font-medium text-[#141413] tabular-nums">
                 {countProducts(col.id)} SKU
               </span>
+              <label className="absolute bottom-2.5 right-2.5 inline-flex cursor-pointer items-center gap-1 rounded-sm bg-[#141413]/85 px-2.5 py-1 text-[11px] font-medium text-[#FAF9F6] backdrop-blur-sm transition-colors hover:bg-[#B8432E]">
+                {quickColId === col.id ? (
+                  <>
+                    <Loader2 className="h-3 w-3 animate-spin" />
+                    <span>Đang tải...</span>
+                  </>
+                ) : (
+                  <>
+                    <Camera className="h-3 w-3" />
+                    <span>Đổi ảnh bìa</span>
+                  </>
+                )}
+                <input
+                  type="file"
+                  accept="image/*"
+                  disabled={Boolean(quickColId)}
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    e.target.value = "";
+                    void handleQuickSwapCover(col, f);
+                  }}
+                  className="sr-only"
+                />
+              </label>
             </div>
 
             <div className="flex flex-1 flex-col p-5">
@@ -250,7 +301,7 @@ export function CollectionManager() {
               initial={{ opacity: 0, scale: 0.97, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 12 }}
-              className="relative z-10 w-full max-w-xl overflow-hidden rounded-sm border border-[#D5CFC4] bg-[#FAF9F6]"
+              className="relative z-10 flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-sm border border-[#D5CFC4] bg-[#FAF9F6]"
             >
               <div className="flex items-center justify-between border-b border-[#D5CFC4] bg-[#EAE6DF] px-6 py-4">
                 <div className="flex items-center gap-2">
@@ -271,7 +322,10 @@ export function CollectionManager() {
                 </button>
               </div>
 
-              <form onSubmit={handleSave} className="space-y-4 p-6">
+              <form
+                onSubmit={handleSave}
+                className="flex-1 space-y-4 overflow-y-auto p-4 sm:p-6"
+              >
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label className="mb-1.5 block text-xs font-medium text-[#5E5B54]">
@@ -391,6 +445,14 @@ export function CollectionManager() {
                             className="sr-only"
                           />
                         </label>
+                        <button
+                          type="button"
+                          onClick={() => setPickerOpen(true)}
+                          className="inline-flex items-center gap-1 rounded-sm border border-[#141413] bg-[#FAF9F6] px-2.5 py-1.5 text-xs font-medium text-[#141413] hover:bg-[#141413] hover:text-[#FAF9F6]"
+                        >
+                          <FolderOpen className="h-3.5 w-3.5" strokeWidth={1.5} />
+                          <span>Kho ảnh</span>
+                        </button>
                         {form.imageUrl && (
                           <button
                             type="button"
@@ -477,6 +539,20 @@ export function CollectionManager() {
           </div>
         )}
       </AnimatePresence>
+
+      <MediaPickerModal
+        open={pickerOpen}
+        onClose={() => setPickerOpen(false)}
+        multiple={false}
+        folder="collections"
+        title="Chọn ảnh bìa Bộ sưu tập từ Kho ảnh Cloud"
+        onSelect={(urls) => {
+          if (urls[0]) {
+            setForm((prev) => ({ ...prev, imageUrl: urls[0] }));
+            setCoverNote("Đã chọn ảnh bìa từ Kho ảnh Cloud.");
+          }
+        }}
+      />
     </div>
   );
 }

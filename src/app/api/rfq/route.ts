@@ -1,12 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { readCloudCmsConfig, writeCloudCmsConfig } from "@/lib/cmsCloud";
+import {
+  hasDatabaseUrl,
+  readCloudCmsConfig,
+  writeCloudCmsConfig,
+} from "@/lib/cmsDb";
 import { DEFAULT_SITE_CONFIG } from "@/data/defaults";
 import { RfqInquiry, SiteConfig } from "@/types/site";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
-  if (!process.env.BLOB_READ_WRITE_TOKEN && !process.env.VERCEL) {
+  if (!hasDatabaseUrl()) {
     return NextResponse.json({ ok: true, persisted: false }, { status: 200 });
   }
 
@@ -50,7 +54,8 @@ export async function POST(req: NextRequest) {
       ],
     };
 
-    await writeCloudCmsConfig(base);
+    // Don't clutter publish history when a buyer submits an RFQ
+    await writeCloudCmsConfig(base, "buyer-rfq", false);
 
     return NextResponse.json({ ok: true, persisted: true }, { status: 200 });
   } catch (err) {
