@@ -90,6 +90,10 @@ interface SiteConfigContextValue {
     updates: Partial<Collection>
   ) => Promise<PublishResult>;
   deleteCollection: (id: string) => Promise<PublishResult>;
+  reorderCollection: (
+    id: string,
+    action: "top" | "up" | "down"
+  ) => Promise<PublishResult>;
   // Products CRUD
   addProduct: (product: Omit<Product, "id">) => Promise<PublishResult>;
   updateProduct: (
@@ -98,6 +102,11 @@ interface SiteConfigContextValue {
   ) => Promise<PublishResult>;
   duplicateProduct: (id: string) => Promise<PublishResult>;
   deleteProduct: (id: string) => Promise<PublishResult>;
+  reorderProduct: (
+    id: string,
+    action: "top" | "up" | "down",
+    scope?: { collectionId?: string; onlyFeatured?: boolean }
+  ) => Promise<PublishResult>;
   // Cart
   cart: CartItem[];
   isCartOpen: boolean;
@@ -791,6 +800,31 @@ export function SiteConfigProvider({
     [applyLocalDraft, publishChanges]
   );
 
+  const reorderCollection = useCallback(
+    async (
+      id: string,
+      action: "top" | "up" | "down"
+    ): Promise<PublishResult> => {
+      const next = applyLocalDraft((prev) => {
+        const arr = [...prev.collections];
+        const idx = arr.findIndex((c) => c.id === id);
+        if (idx === -1) return prev;
+        if (action === "top") {
+          if (idx === 0) return prev;
+          const [item] = arr.splice(idx, 1);
+          arr.unshift(item);
+        } else {
+          const targetIdx = action === "up" ? idx - 1 : idx + 1;
+          if (targetIdx < 0 || targetIdx >= arr.length) return prev;
+          [arr[idx], arr[targetIdx]] = [arr[targetIdx], arr[idx]];
+        }
+        return { ...prev, collections: arr };
+      });
+      return publishChanges(next);
+    },
+    [applyLocalDraft, publishChanges]
+  );
+
   // Products CRUD — immediately publish to cloud
   const addProduct = useCallback(
     async (product: Omit<Product, "id">): Promise<PublishResult> => {
@@ -849,6 +883,54 @@ export function SiteConfigProvider({
         products: prev.products.filter((p) => p.id !== id),
       }));
       setCart((prev) => prev.filter((item) => item.productId !== id));
+      return publishChanges(next);
+    },
+    [applyLocalDraft, publishChanges]
+  );
+
+  const reorderProduct = useCallback(
+    async (
+      id: string,
+      action: "top" | "up" | "down",
+      scope?: { collectionId?: string; onlyFeatured?: boolean }
+    ): Promise<PublishResult> => {
+      const next = applyLocalDraft((prev) => {
+        const arr = [...prev.products];
+        const idx = arr.findIndex((p) => p.id === id);
+        if (idx === -1) return prev;
+
+        const matchesScope = (p: Product) => {
+          if (
+            scope?.collectionId &&
+            scope.collectionId !== "all" &&
+            p.collectionId !== scope.collectionId
+          ) {
+            return false;
+          }
+          if (scope?.onlyFeatured && !p.featured) return false;
+          return true;
+        };
+
+        if (action === "top") {
+          const [item] = arr.splice(idx, 1);
+          arr.unshift(item);
+          return { ...prev, products: arr };
+        }
+
+        // Find the nearest sibling inside the active filter scope so Up/Down always visibly moves 1 row
+        const step = action === "up" ? -1 : 1;
+        let targetIdx = idx + step;
+        while (
+          targetIdx >= 0 &&
+          targetIdx < arr.length &&
+          !matchesScope(arr[targetIdx])
+        ) {
+          targetIdx += step;
+        }
+        if (targetIdx < 0 || targetIdx >= arr.length) return prev;
+        [arr[idx], arr[targetIdx]] = [arr[targetIdx], arr[idx]];
+        return { ...prev, products: arr };
+      });
       return publishChanges(next);
     },
     [applyLocalDraft, publishChanges]
@@ -995,10 +1077,12 @@ export function SiteConfigProvider({
       addCollection,
       updateCollection,
       deleteCollection,
+      reorderCollection,
       addProduct,
       updateProduct,
       duplicateProduct,
       deleteProduct,
+      reorderProduct,
       cart,
       isCartOpen,
       setCartOpen,
@@ -1037,10 +1121,12 @@ export function SiteConfigProvider({
       addCollection,
       updateCollection,
       deleteCollection,
+      reorderCollection,
       addProduct,
       updateProduct,
       duplicateProduct,
       deleteProduct,
+      reorderProduct,
       cart,
       isCartOpen,
       addToCart,

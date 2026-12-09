@@ -15,6 +15,9 @@ import {
   Camera,
   FolderOpen,
   Loader2,
+  ArrowUp,
+  ArrowDown,
+  ArrowUpToLine,
 } from "lucide-react";
 import { useSiteConfig } from "@/context/SiteConfigContext";
 import { Collection } from "@/types/site";
@@ -51,8 +54,13 @@ const INPUT_CLASS =
   "w-full rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] px-3.5 py-2 text-sm text-[#141413] placeholder:text-[#8A857C] transition-colors focus:border-[#B8432E] focus:bg-[#FAF9F6] focus:outline-none";
 
 export function CollectionManager() {
-  const { config, addCollection, updateCollection, deleteCollection } =
-    useSiteConfig();
+  const {
+    config,
+    addCollection,
+    updateCollection,
+    deleteCollection,
+    reorderCollection,
+  } = useSiteConfig();
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<Omit<Collection, "id">>(EMPTY_COL);
@@ -263,23 +271,56 @@ export function CollectionManager() {
                 {col.descriptionVi}
               </p>
 
-              <div className="mt-4 flex items-center justify-end gap-2 border-t border-[#D5CFC4] pt-3.5">
-                <button
-                  type="button"
-                  onClick={() => openEdit(col)}
-                  className="inline-flex items-center gap-1.5 rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] px-3 py-1.5 text-xs font-medium text-[#141413] transition-colors hover:border-[#141413] hover:bg-[#141413] hover:text-[#FAF9F6]"
-                >
-                  <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  <span>Chỉnh sửa</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleDelete(col)}
-                  className="inline-flex items-center gap-1.5 rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-3 py-1.5 text-xs font-medium text-[#5E5B54] transition-colors hover:border-[#B8432E] hover:text-[#B8432E]"
-                >
-                  <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  <span>Xóa</span>
-                </button>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#D5CFC4] pt-3.5">
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    disabled={idx === 0}
+                    onClick={() => void reorderCollection(col.id, "top")}
+                    title="Đưa Bộ sưu tập này lên vị trí #01"
+                    className="inline-flex items-center gap-0.5 rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-2 py-1 text-[11px] font-medium text-[#141413] hover:border-[#2C4035] hover:text-[#2C4035] disabled:opacity-30"
+                  >
+                    <ArrowUpToLine className="h-3 w-3" />
+                    <span>Đầu</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={idx === 0}
+                    onClick={() => void reorderCollection(col.id, "up")}
+                    title="Lên trước"
+                    className="rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] p-1 text-[#141413] hover:border-[#141413] disabled:opacity-30"
+                  >
+                    <ArrowUp className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={idx === config.collections.length - 1}
+                    onClick={() => void reorderCollection(col.id, "down")}
+                    title="Xuống sau"
+                    className="rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] p-1 text-[#141413] hover:border-[#141413] disabled:opacity-30"
+                  >
+                    <ArrowDown className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => openEdit(col)}
+                    className="inline-flex items-center gap-1.5 rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] px-2.5 py-1.5 text-xs font-medium text-[#141413] transition-colors hover:border-[#141413] hover:bg-[#141413] hover:text-[#FAF9F6]"
+                  >
+                    <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span>Sửa</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(col)}
+                    className="inline-flex items-center gap-1 rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-2.5 py-1.5 text-xs font-medium text-[#5E5B54] transition-colors hover:border-[#B8432E] hover:text-[#B8432E]"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span>Xóa</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>

@@ -16,10 +16,10 @@ export function FeaturedProducts() {
 
   const featuredList = useMemo(() => {
     const marked = config.products.filter((p) => p.featured);
-    const pool = marked.length > 0 ? marked : config.products;
-    // Keep even count (4 or 8) so 2-col mobile & 4-col desktop grids stay symmetrical
-    const limit = pool.length >= 8 ? 8 : 4;
-    return pool.slice(0, limit);
+    if (marked.length > 0) {
+      return marked.slice(0, 8);
+    }
+    return config.products.slice(0, 4);
   }, [config.products]);
 
   const inCartIds = useMemo(

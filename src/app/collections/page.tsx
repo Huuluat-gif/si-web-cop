@@ -25,7 +25,7 @@ import { FloatingSocialDock } from "@/components/storefront/FloatingSocialDock";
 import { ProductCard } from "@/components/storefront/ProductCard";
 import { SafeImage } from "@/components/shared/SafeImage";
 
-type SortMode = "featured" | "name-asc" | "collection";
+type SortMode = "manual" | "featured" | "name-asc" | "collection";
 type ViewMode = "grid" | "list";
 
 const PAGE_SIZE = 24;
@@ -40,7 +40,7 @@ function CollectionsCatalogContent() {
   const [selectedCollectionId, setSelectedCollectionId] =
     useState<string>(initialCol);
   const [query, setQuery] = useState("");
-  const [sortBy, setSortBy] = useState<SortMode>("featured");
+  const [sortBy, setSortBy] = useState<SortMode>("manual");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -262,6 +262,9 @@ function CollectionsCatalogContent() {
                   onChange={(e) => setSortBy(e.target.value as SortMode)}
                   className="bg-transparent py-2 pl-1.5 pr-1 font-sans text-xs font-medium text-[#1B2420] focus:outline-none sm:text-[13px]"
                 >
+                  <option value="manual">
+                    {locale === "vi" ? "Mặc định" : "Default"}
+                  </option>
                   <option value="featured">
                     {locale === "vi" ? "Nổi bật" : "Featured"}
                   </option>

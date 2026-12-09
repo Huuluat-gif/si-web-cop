@@ -20,6 +20,9 @@ import {
   ChevronRight,
   Loader2,
   Images,
+  ArrowUp,
+  ArrowDown,
+  ArrowUpToLine,
 } from "lucide-react";
 import { useSiteConfig } from "@/context/SiteConfigContext";
 import { Product } from "@/types/site";
@@ -58,6 +61,7 @@ export function ProductManager() {
     updateProduct,
     duplicateProduct,
     deleteProduct,
+    reorderProduct,
   } = useSiteConfig();
 
   const defaultColId = config.collections[0]?.id ?? "";
@@ -445,6 +449,26 @@ export function ProductManager() {
     }
   };
 
+  const handleMoveProduct = async (
+    product: Product,
+    action: "top" | "up" | "down"
+  ) => {
+    const res = await reorderProduct(product.id, action, {
+      collectionId: colFilter,
+      onlyFeatured: quickFilter === "featured",
+    });
+    if (res.ok) {
+      if (action === "top") {
+        showRowToast(
+          "success",
+          `Đã đưa "${product.name}" lên vị trí đầu tiên & cập nhật ra web chính!`
+        );
+      }
+    } else if (res.error) {
+      showRowToast("error", res.error);
+    }
+  };
+
   const isUploadingAny = isOptimizingMain || Boolean(galleryProgress);
 
   return (
@@ -556,7 +580,9 @@ export function ProductManager() {
           </div>
           <p className="flex items-center gap-1 font-mono text-[10px] text-[#5E5B54]">
             <Camera className="h-3 w-3 text-[#B8432E]" strokeWidth={1.5} />
-            <span>Mẹo: Chạm trực tiếp vào ảnh nhỏ để đổi ảnh nhanh 1 chạm</span>
+            <span>
+              Mẹo: Chạm ảnh để đổi nhanh • Bấm ★ chọn Nổi bật • Bấm ↑/⤒ để đưa lên đầu bộ sưu tập
+            </span>
           </p>
         </div>
       </div>
@@ -568,7 +594,7 @@ export function ProductManager() {
             Không có sản phẩm nào phù hợp bộ lọc.
           </div>
         ) : (
-          filtered.map((p) => {
+          filtered.map((p, idx) => {
             const uploadingThis = quickUploadingId === p.id;
             const doneThis = quickDoneId === p.id;
             const needsPhoto = isPlaceholderPhoto(p);
@@ -667,23 +693,56 @@ export function ProductManager() {
                     </div>
                   </div>
 
-                  <div className="mt-2 flex items-center justify-end gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => openEdit(p)}
-                      className="inline-flex items-center gap-1 rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] px-2.5 py-1 text-[11px] font-medium text-[#141413]"
-                    >
-                      <Pencil className="h-3 w-3" />
-                      <span>Sửa / Ảnh phụ</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => void handleDelete(p)}
-                      className="rounded-sm border border-[#B8432E]/30 p-1 text-[#B8432E]"
-                      aria-label="Xóa"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-1.5">
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        disabled={idx === 0}
+                        onClick={() => void handleMoveProduct(p, "top")}
+                        title="Đưa lên đầu"
+                        className="inline-flex items-center gap-0.5 rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] px-1.5 py-1 text-[10px] font-medium text-[#141413] disabled:opacity-30"
+                      >
+                        <ArrowUpToLine className="h-3 w-3" />
+                        <span>Đầu</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={idx === 0}
+                        onClick={() => void handleMoveProduct(p, "up")}
+                        title="Lên 1 bậc"
+                        className="rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] p-1 text-[#141413] disabled:opacity-30"
+                      >
+                        <ArrowUp className="h-3 w-3" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={idx === filtered.length - 1}
+                        onClick={() => void handleMoveProduct(p, "down")}
+                        title="Xuống 1 bậc"
+                        className="rounded-sm border border-[#D5CFC4] bg-[#FAF9F6] p-1 text-[#141413] disabled:opacity-30"
+                      >
+                        <ArrowDown className="h-3 w-3" />
+                      </button>
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => openEdit(p)}
+                        className="inline-flex items-center gap-1 rounded-sm border border-[#D5CFC4] bg-[#F3F1EC] px-2.5 py-1 text-[11px] font-medium text-[#141413]"
+                      >
+                        <Pencil className="h-3 w-3" />
+                        <span>Sửa</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void handleDelete(p)}
+                        className="rounded-sm border border-[#B8432E]/30 p-1 text-[#B8432E]"
+                        aria-label="Xóa"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -718,7 +777,7 @@ export function ProductManager() {
                   </td>
                 </tr>
               ) : (
-                filtered.map((p) => {
+                filtered.map((p, idx) => {
                   const uploadingThis = quickUploadingId === p.id;
                   const doneThis = quickDoneId === p.id;
                   const needsPhoto = isPlaceholderPhoto(p);
@@ -836,12 +895,40 @@ export function ProductManager() {
                         </button>
                       </td>
                       <td className="px-5 py-3">
-                        <div className="flex items-center justify-end gap-1">
+                        <div className="flex items-center justify-end gap-0.5">
+                          <button
+                            type="button"
+                            disabled={idx === 0}
+                            onClick={() => void handleMoveProduct(p, "top")}
+                            title="Đưa lên đầu bộ sưu tập / mục Nổi bật"
+                            className="rounded-sm p-1.5 text-[#5E5B54] transition-colors hover:bg-[#EAE6DF] hover:text-[#2C4035] disabled:opacity-25"
+                          >
+                            <ArrowUpToLine className="h-3.5 w-3.5" strokeWidth={1.7} />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={idx === 0}
+                            onClick={() => void handleMoveProduct(p, "up")}
+                            title="Lên 1 vị trí"
+                            className="rounded-sm p-1.5 text-[#5E5B54] transition-colors hover:bg-[#EAE6DF] hover:text-[#141413] disabled:opacity-25"
+                          >
+                            <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.7} />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={idx === filtered.length - 1}
+                            onClick={() => void handleMoveProduct(p, "down")}
+                            title="Xuống 1 vị trí"
+                            className="rounded-sm p-1.5 text-[#5E5B54] transition-colors hover:bg-[#EAE6DF] hover:text-[#141413] disabled:opacity-25"
+                          >
+                            <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.7} />
+                          </button>
+                          <span className="mx-1 h-4 w-[1px] bg-[#D5CFC4]" />
                           <button
                             type="button"
                             onClick={() => openEdit(p)}
                             title="Chỉnh sửa & quản lý ảnh"
-                            className="rounded-sm p-2 text-[#5E5B54] transition-colors hover:bg-[#EAE6DF] hover:text-[#141413]"
+                            className="rounded-sm p-1.5 text-[#5E5B54] transition-colors hover:bg-[#EAE6DF] hover:text-[#141413]"
                           >
                             <Pencil className="h-4 w-4" strokeWidth={1.5} />
                           </button>
@@ -849,7 +936,7 @@ export function ProductManager() {
                             type="button"
                             onClick={() => void duplicateProduct(p.id)}
                             title="Nhân bản"
-                            className="rounded-sm p-2 text-[#5E5B54] transition-colors hover:bg-[#EAE6DF] hover:text-[#141413]"
+                            className="rounded-sm p-1.5 text-[#5E5B54] transition-colors hover:bg-[#EAE6DF] hover:text-[#141413]"
                           >
                             <Copy className="h-4 w-4" strokeWidth={1.5} />
                           </button>
@@ -857,7 +944,7 @@ export function ProductManager() {
                             type="button"
                             onClick={() => void handleDelete(p)}
                             title="Xóa"
-                            className="rounded-sm p-2 text-[#5E5B54] transition-colors hover:bg-[#B8432E]/10 hover:text-[#B8432E]"
+                            className="rounded-sm p-1.5 text-[#5E5B54] transition-colors hover:bg-[#B8432E]/10 hover:text-[#B8432E]"
                           >
                             <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                           </button>
